@@ -484,6 +484,20 @@ def parse_topics(page: str) -> list[str]:
             seen.append(topic)
     return seen[:3]
 
+def fetch_topics(repo: Repo) -> list[str]:
+    """走 GitHub API 取 topics（页面 HTML 里已不含该信息）。失败返回空。"""
+    try:
+        raw = http_get(
+            f"https://api.github.com/repos/{repo.full_name}/topics",
+            headers={"Accept": "application/vnd.github+json", "User-Agent": "github-daily-bot"},
+        )
+        names = json.loads(raw).get("names") or []
+        return [str(n) for n in names[:3]]
+    except Exception as exc:  # noqa: BLE001 - topics 拿不到不影响发布
+        print(f"[warn] {repo.full_name} topics 获取失败：{exc}", file=sys.stderr)
+        return []
+
+
 OG_RE = re.compile(r'<meta property="og:image" content="([^"]+)"')
 
 
@@ -497,7 +511,7 @@ def fetch_repo_meta(
         print(f"[warn] {repo.full_name} 页面抓取失败：{exc}", file=sys.stderr)
         page = ""
 
-    topics = parse_topics(page)
+    topics = fetch_topics(repo)
 
     if not with_image:
         return None, "image/png", topics
