@@ -47,7 +47,7 @@ jobs:
           MIN_STARS_GAINED: "50"
           DEDUP_DAYS: "3"
           TRENDING_SINCE: "daily"
-          WITH_IMAGE: "true"
+          WITH_IMAGE: "false"
           MANUAL_LINK: ${{ vars.MANUAL_LINK }}
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
           CHANNEL_HANDLE: ${{ vars.CHANNEL_HANDLE }}
