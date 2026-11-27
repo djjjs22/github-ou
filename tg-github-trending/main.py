@@ -507,26 +507,31 @@ def fetch_repo_meta(
 
 
 def format_post(repo: Repo, index: int, total: int, topics: list[str], cfg: Config) -> str:
-    """一条项目 = 一条可点消息：名称、star、标签都是链接，下面挂操作按钮。"""
-    name = f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>'
-
-    meta = []
-    if repo.language:
-        meta.append(esc(repo.language))
-    meta.append(f'<a href="{repo.url}/stargazers">★ {repo.stars_total:,}</a>')
-    if repo.stars_gained:
-        meta.append(f"<b>今日 +{repo.stars_gained:,}</b>")
-
-    lines = [f"<b>{index:02d}</b> / {total:02d}　{name}", "", " · ".join(meta)]
-
-    if intro := intro_text(repo, cfg):
-        lines += ["", f"<blockquote>{esc(intro)}</blockquote>"]
+    """把卡片的信息结构翻译成 Telegram 原生富文本：全部可点、可反应、可搜索。"""
+    lines = [
+        f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>',
+        "",
+        f"📦 项目名称　{esc(repo.full_name)}",
+        f"💻 开发语言　{esc(repo.language or '未知')} · 开源免费",
+        f'⭐ 热度　　　<a href="{repo.url}/stargazers">{repo.stars_total:,} Stars</a>'
+        + (f" · 今日 <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
+        f'🔗 项目链接　<a href="{repo.url}">点击访问 GitHub</a>',
+    ]
 
     if topics:
-        chips = "  ".join(
-            f'<a href="https://github.com/topics/{t}">#{esc(t)}</a>' for t in topics
+        chips = "　".join(
+            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics
         )
-        lines += ["", chips]
+        lines.append(f"🏷 标签　　　{chips}")
+
+    if intro := intro_text(repo, cfg):
+        lines += ["", "<b>📖 项目简介</b>", f"<blockquote>{esc(intro)}</blockquote>"]
+
+    links = [f'<a href="{repo.url}">打开仓库</a>']
+    links.append(f'<a href="https://star-history.com/#{repo.full_name}&Date">Star 趋势</a>')
+    if cfg.manual_link:
+        links.append(f'<a href="{cfg.manual_link}">频道手册</a>')
+    lines += ["", "  |  ".join(links)]
 
     return "\n".join(lines)
 
