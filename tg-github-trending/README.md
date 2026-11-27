@@ -9,17 +9,30 @@
 
 ## 推出来长这样
 
-> 🖼 **1080×1400 白底圆角卡片**：左边大号仓库名，右上角 owner 方块图标，
-> 五条字段行（📦 名称 / 💻 语言 / ⭐ 热度 / 🔗 链接 / 🏷️ 标签），
-> 一块浅绿底的项目简介，底部一排反应胶囊。
+```
+01 / 10　elementalsouls/Claude-BugHunter      ← 点名字进仓库
 
-**一条消息就是一张图，没有图说、没有按钮。** 卡片里已经有名称、语言、热度、链接和标签，再加一行文字只是重复，还会让两套排版打架。
+Python · ★ 25,722 · 今日 +1,615                ← ★ 点进 stargazers
 
-设计上的几条取舍：
+┃ 面向 Claude Code 的漏洞挖掘技能包，内置 85 个技能……   ← 引用块，可整段选中
 
-- **卡片是固定模板，不是每张现画**。尺寸、字号、对齐全部锁死，10 张图放在一起才像同一个栏目。
-- **简介必须中文、80–110 字**。超过 4 行会挤压底部，模板会溢出。
-- **简介没写好就不发卡片**。README 原文直接上图会很丑（中英混排），所以留了 `curated.json` 和 AI 两条补法。
+#ai-security  #anthropic  #application-security   ← 点标签看同类项目
+
+┌──────────────┬────────────┐
+│ 📦 打开仓库   │ ⭐ Star    │                    ← 真按钮
+├──────────────┼────────────┤
+│ 📊 今日榜单   │ 📖 频道手册 │
+└──────────────┴────────────┘
+👍 1                                            ← 预置表情，读者可接力
+```
+
+**每条消息本身就是可点的**：项目名、star 数、标签全是链接，底部两条按钮，再预置一个 `👍`。
+
+设计上的取舍：
+
+- **不用图片**。图片里的按钮点不动、链接点不了，再好看也只是张海报。富文本的每个元素都能点，还能被搜索、被转发时保留链接。
+- **简介用引用块**。Telegram 的 `<blockquote>` 自带左侧竖线，等于一个免费的卡片容器，比纯段落更像「栏目」。
+- **仍然保留卡片模式**。设 `WITH_IMAGE=true` 就切回 `templates/` 那套 1080×1400 出图，两套共用同一份数据和简介。
 
 ---
 
@@ -49,7 +62,7 @@ Telegram 里找 **@BotFather** → `/newbot` → 拿到 token。
 ```bash
 cp .env.example .env      # 填 token 和 chat_id
 python3 main.py --check   # 自检 token / 频道 / 权限
-python3 main.py --dry-run # 只出图到 templates/out/，不发送
+python3 main.py --dry-run # 只打印消息，不发送
 python3 main.py           # 真发
 python3 main.py --post-manual  # 发并置顶频道手册（只做一次）
 ```
@@ -98,8 +111,9 @@ python3 main.py --post-manual  # 发并置顶频道手册（只做一次）
 | `MIN_STARS_GAINED` | `0` | 本周期新增 star 低于此值不发 |
 | `DEDUP_DAYS` | `3` | 同一项目多少天内不重复。`0` 关闭 |
 | `TRENDING_SINCE` | `daily` | `daily` / `weekly` / `monthly` |
-| `WITH_IMAGE` | `true` | 关掉则只发文字 |
-| `CHROME_PATH` | 自动探测 | 渲染用的浏览器路径 |
+| `WITH_IMAGE` | `false` | `true` 则改用 `templates/` 渲染 1080×1400 卡片 |
+| `CHROME_PATH` | 自动探测 | 渲染卡片用的浏览器路径（仅 `WITH_IMAGE=true` 需要） |
+| `MANUAL_LINK` | 空 | 「频道手册」按钮指向的消息链接 |
 | `AI_API_KEY` | 空 | 填了才自动生成中文简介 |
 
 ---

@@ -61,8 +61,9 @@ class Config:
     dedup_days: int = 3
     send_header: bool = False
     dry_run: bool = False
-    with_image: bool = True
+    with_image: bool = False
     handle: str = "@github_ou"
+    manual_link: str = ""
     # 可选：用 OpenAI 兼容接口生成中文一句话简介，不填就用仓库原文描述
     ai_api_key: str = ""
     ai_base_url: str = "https://api.openai.com/v1"
@@ -99,8 +100,9 @@ class Config:
             min_stars_today=env_int("MIN_STARS_GAINED", env_int("MIN_STARS_TODAY", 0)),
             dedup_days=env_int("DEDUP_DAYS", 3),
             send_header=env_bool("SEND_HEADER", False),
-            with_image=env_bool("WITH_IMAGE", True),
+            with_image=env_bool("WITH_IMAGE", False),
             handle=env("CHANNEL_HANDLE", "@github_ou"),
+            manual_link=env("MANUAL_LINK"),
             ai_api_key=env("AI_API_KEY"),
             ai_base_url=env("AI_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
             ai_model=env("AI_MODEL", "gpt-4o-mini"),
@@ -500,24 +502,40 @@ def fetch_repo_meta(
     return image, content_type, topics
 
 
-def format_caption(repo: Repo, index: int, total: int, cfg: Config) -> str:
-    """图说只放数据，简介在卡片里，不重复。"""
+def format_post(repo: Repo, index: int, total: int, topics: list[str], cfg: Config) -> str:
+    """一条项目 = 一条可点消息：名称、star、标签都是链接，下面挂操作按钮。"""
+    name = f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>'
+
     meta = []
     if repo.language:
-        meta.append(f"<code>{esc(repo.language)}</code>")
-    meta.append(f"★ {repo.stars_total:,}")
+        meta.append(esc(repo.language))
+    meta.append(f'<a href="{repo.url}/stargazers">★ {repo.stars_total:,}</a>')
     if repo.stars_gained:
-        meta.append(f"今日 <b>+{repo.stars_gained:,}</b>")
+        meta.append(f"<b>今日 +{repo.stars_gained:,}</b>")
 
-    return "\n".join(
-        [
-            f"<b>{index:02d}</b> / {total:02d} ｜ <b>{esc(repo.full_name)}</b>",
-            "",
-            " · ".join(meta),
-            "",
-            f"每天 09:00 · {cfg.handle}",
-        ]
-    )
+    lines = [f"<b>{index:02d}</b> / {total:02d}　{name}", "", " · ".join(meta)]
+
+    if intro := intro_text(repo, cfg):
+        lines += ["", f"<blockquote>{esc(intro)}</blockquote>"]
+
+    if topics:
+        chips = "  ".join(
+            f'<a href="https://github.com/topics/{t}">#{esc(t)}</a>' for t in topics
+        )
+        lines += ["", chips]
+
+    return "\n".join(lines)
+
+
+def post_buttons(repo: Repo, cfg: Config) -> list[list[dict]]:
+    row1 = [
+        {"text": "📦 打开仓库", "url": repo.url},
+        {"text": "⭐ Star", "url": f"{repo.url}/stargazers"},
+    ]
+    row2 = [{"text": "📊 今日榜单", "url": "https://github.com/trending"}]
+    if cfg.manual_link:
+        row2.append({"text": "📖 频道手册", "url": cfg.manual_link})
+    return [row1, row2]
 
 
 # --------------------------------------------------------------------------
@@ -633,17 +651,35 @@ def tg_pin(cfg: Config, message_id: int) -> None:
 
 
 
-def send_telegram(cfg: Config, text: str) -> None:
-    tg_api(
-        cfg,
-        "sendMessage",
-        {
-            "chat_id": cfg.chat_id,
-            "text": text,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": "true",
-        },
-    )
+def send_telegram(
+    cfg: Config, text: str, buttons: list[list[dict]] | None = None
+) -> dict:
+    params = {
+        "chat_id": cfg.chat_id,
+        "text": text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": "true",
+    }
+    if buttons:
+        params["reply_markup"] = json.dumps({"inline_keyboard": buttons}, ensure_ascii=False)
+    return tg_api(cfg, "sendMessage", params)
+
+
+def tg_react(cfg: Config, message_id: int, emoji: str = "👍") -> None:
+    """给刚发的消息预置一个表情，读者点一下就能接力。失败不致命。"""
+    try:
+        tg_api(
+            cfg,
+            "setMessageReaction",
+            {
+                "chat_id": cfg.chat_id,
+                "message_id": str(message_id),
+                "reaction": json.dumps([{"type": "emoji", "emoji": emoji}]),
+            },
+        )
+    except RuntimeError as exc:
+        print(f"[warn] 预置表情失败：{exc}", file=sys.stderr)
+
 
 
 def check_setup(cfg: Config) -> int:
@@ -835,7 +871,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[warn] 卡片渲染失败，改用仓库预览图：{exc}", file=sys.stderr)
 
     for index, (repo, topics) in enumerate(zip(picked, metas), 1):
-        caption = format_caption(repo, index, total, cfg)
+        text = format_post(repo, index, total, topics, cfg)
         content_type = "image/png"
 
         if cfg.with_image and repo.full_name in rendered:
@@ -847,23 +883,22 @@ def main(argv: list[str] | None = None) -> int:
 
         if cfg.dry_run:
             print("\n" + "─" * 50)
-            print(caption)
-            print(
-                f"[图] {'有' if image else '无'} {len(image) // 1024 if image else 0} KB",
-                file=sys.stderr,
-            )
+            print(text)
+            if image:
+                print(f"[图] 有 {len(image) // 1024} KB", file=sys.stderr)
             posted[repo.full_name] = now
             sent += 1
             continue
 
         try:
             if image:
-                # 卡片自带全部信息，不再附图说和按钮，避免和模板内容重复
-                tg_send_photo(cfg, image, "", None, content_type)
+                result = tg_send_photo(cfg, image, "", None, content_type)
             else:
-                send_telegram(cfg, format_caption(repo, index, total, cfg))
+                result = send_telegram(cfg, text, post_buttons(repo, cfg))
             posted[repo.full_name] = now
             sent += 1
+            if message_id := result.get("message_id"):
+                tg_react(cfg, message_id)
             print(f"✅ {repo.full_name}", file=sys.stderr)
         except RuntimeError as exc:
             failed += 1

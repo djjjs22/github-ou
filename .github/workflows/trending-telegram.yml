@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: 安装 Chrome（渲染卡片用）
+      - name: 安装 Chrome（仅 WITH_IMAGE=true 时需要）
         id: chrome
         uses: browser-actions/setup-chrome@v1
         with:
@@ -47,7 +47,8 @@ jobs:
           MIN_STARS_GAINED: "50"
           DEDUP_DAYS: "3"
           TRENDING_SINCE: "daily"
-          WITH_IMAGE: "true"
+          WITH_IMAGE: "false"
+          MANUAL_LINK: ${{ vars.MANUAL_LINK }}
           CHANNEL_HANDLE: ${{ vars.CHANNEL_HANDLE }}
           # 不填就退回 README 原文当简介，中英混排会很丑
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
