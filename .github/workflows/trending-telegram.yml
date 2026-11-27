@@ -1,0 +1,57 @@
+name: GitHub Trending → Telegram
+
+on:
+  schedule:
+    # UTC 01:00 = 北京时间 09:00。GitHub 的 cron 只认 UTC，且高峰期可能延迟几分钟到几十分钟。
+    - cron: "0 1 * * *"
+  workflow_dispatch: {} # 也可以在网页上手动点一下立即运行
+
+permissions:
+  contents: write # 需要回写 state.json 做去重
+
+concurrency:
+  group: trending-to-telegram
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: tg-github-trending
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 抓取并发送
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LIMIT: "5"
+          MIN_STARS_GAINED: "50"
+          DEDUP_DAYS: "3"
+          TRENDING_SINCE: "daily"
+          SEND_HEADER: "false"
+          # 可选：填了才会用 AI 生成中文简介，不填就用仓库原文描述
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+        run: python main.py
+
+      - name: 回写去重状态
+        if: always() # 即使上面有失败也保存，避免重复推送已经发出去的项目
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          if [ -n "$(git status --porcelain tg-github-trending/state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add tg-github-trending/state.json
+            git commit -m "chore: 更新已推送项目记录"
+            git push
+          else
+            echo "state.json 没有变化"
+          fi
