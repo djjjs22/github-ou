@@ -61,7 +61,7 @@ class Config:
     dedup_days: int = 3
     send_header: bool = False
     dry_run: bool = False
-    with_image: bool = False
+    with_image: bool = True
     handle: str = "@github_ou"
     manual_link: str = ""
     # 可选：用 OpenAI 兼容接口生成中文一句话简介，不填就用仓库原文描述
@@ -100,7 +100,7 @@ class Config:
             min_stars_today=env_int("MIN_STARS_GAINED", env_int("MIN_STARS_TODAY", 0)),
             dedup_days=env_int("DEDUP_DAYS", 3),
             send_header=env_bool("SEND_HEADER", False),
-            with_image=env_bool("WITH_IMAGE", False),
+            with_image=env_bool("WITH_IMAGE", True),
             handle=env("CHANNEL_HANDLE", "@github_ou"),
             manual_link=env("MANUAL_LINK"),
             ai_api_key=env("AI_API_KEY"),
