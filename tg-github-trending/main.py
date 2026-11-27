@@ -549,6 +549,37 @@ def format_post(repo: Repo, index: int, total: int, topics: list[str], cfg: Conf
     return "\n".join(lines)
 
 
+def format_caption(repo: Repo, topics: list[str], cfg: Config) -> str:
+    """图片消息的图说：结构同卡片，但不用 blockquote（caption 不支持），总长 ≤1024。"""
+    lines = [
+        f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>',
+        "",
+        f"📦 项目名称　{esc(repo.full_name)}",
+        f"💻 开发语言　{esc(repo.language or '未知')} · 开源免费",
+        f'⭐ 热度　　　<a href="{repo.url}/stargazers">{repo.stars_total:,} Stars</a>'
+        + (f" · 今日 <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
+        f'🔗 项目链接　<a href="{repo.url}">点击访问 GitHub</a>',
+    ]
+
+    if topics:
+        chips = "　".join(
+            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics
+        )
+        lines.append(f"🏷 标签　　　{chips}")
+
+    intro = intro_text(repo, cfg)
+    if intro:
+        # 预留 300 字符给其他字段与链接，超长截断
+        budget = max(120, 900 - len("\n".join(lines)))
+        if len(intro) > budget:
+            cut = intro[:budget]
+            idx = max(cut.rfind("。"), cut.rfind("！"), cut.rfind("？"))
+            intro = cut[: idx + 1] if idx >= 60 else cut
+        lines += ["", "<b>📖 项目简介</b>", esc(intro)]
+
+    return "\n".join(lines).strip()
+
+
 def post_buttons(repo: Repo, topics: list[str], cfg: Config) -> list[list[dict]]:
     """卡片上每一项都对应一个可点操作，一个都不留成死图。"""
     owner = repo.owner
@@ -896,13 +927,8 @@ def main(argv: list[str] | None = None) -> int:
     # 卡片数据（出图和网页版都要用）
     cards = [build_card(repo, topics, cfg) for repo, topics in zip(picked, metas)]
 
+    # 用仓库自带的社交预览图（og:image），不再渲染卡片图
     rendered: dict[str, Path] = {}
-    if cfg.with_image:
-        try:
-            rendered = render_cards(cards)
-            print(f"✅ 卡片渲染完成：{len(rendered)} 张", file=sys.stderr)
-        except Exception as exc:  # noqa: BLE001 - 渲染挂了也要能把内容发出去
-            print(f"[warn] 卡片渲染失败，改用仓库预览图：{exc}", file=sys.stderr)
 
     # 网页版（可交互），一条卡片一个页面
     page_urls: dict[str, str] = {}
@@ -922,17 +948,20 @@ def main(argv: list[str] | None = None) -> int:
     for index, (repo, topics) in enumerate(zip(picked, metas), 1):
         text = format_post(repo, index, total, topics, cfg)
         content_type = "image/png"
+        caption = ""
+        image = None
 
-        if cfg.with_image and repo.full_name in rendered:
-            image = rendered[repo.full_name].read_bytes()
-        elif cfg.with_image:
-            image, content_type, _ = fetch_repo_meta(repo, with_image=True)
-        else:
-            image = None
+        if cfg.with_image:
+            try:
+                image, content_type, _ = fetch_repo_meta(repo, with_image=True)
+                caption = format_caption(repo, topics, cfg)
+            except Exception as exc:  # noqa: BLE001 - 取图失败就退回纯文字
+                print(f"[warn] {repo.full_name} 预览图失败，改发纯文字：{exc}", file=sys.stderr)
+                image = None
 
         if cfg.dry_run:
             print("\n" + "─" * 50)
-            print(text)
+            print(caption or text)
             if image:
                 print(f"[图] 有 {len(image) // 1024} KB", file=sys.stderr)
             posted[repo.full_name] = now
@@ -940,13 +969,12 @@ def main(argv: list[str] | None = None) -> int:
             continue
 
         try:
-            page_url = page_urls.get(repo.full_name)
-            buttons = [[{"text": "🌐 打开交互版", "url": page_url}]] if page_url else None
+            buttons = post_buttons(repo, topics, cfg)
 
             if image:
-                result = tg_send_photo(cfg, image, "", buttons, content_type)
+                result = tg_send_photo(cfg, image, caption, buttons, content_type)
             else:
-                result = send_telegram(cfg, text, buttons or post_buttons(repo, topics, cfg))
+                result = send_telegram(cfg, text, buttons)
             posted[repo.full_name] = now
             sent += 1
             if message_id := result.get("message_id"):
