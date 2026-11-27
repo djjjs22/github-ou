@@ -305,6 +305,8 @@ def ai_complete(prompt: str, cfg: Config, max_tokens: int = 400, temperature: fl
             "Authorization": f"Bearer {cfg.ai_api_key}",
             # 部分网关（如 OpenCode/Cloudflare）会拦掉默认 urllib UA
             "User-Agent": "github-daily-bot/1.0",
+            # OpenCode Go 要求稳定的 session 头，否则 400 MissingSessionID
+            "x-opencode-session": os.environ.get("AI_SESSION_ID", "github-daily-bot"),
         },
     )
     with urllib.request.urlopen(req, timeout=45) as resp:
@@ -326,17 +328,26 @@ def ai_intro(repo: Repo, cfg: Config) -> str | None:
         "5. 不用「赋能」「一站式」「颠覆」这类词\n"
         "6. 只输出正文，不要标题、不要引号、不要换行\n"
         f"<repo>{repo.full_name}</repo>\n"
-        f"<description>{repo.description}</description>\n"
+        f"<description>{(repo.description or '')[:300]}</description>\n"
         f"<language>{repo.language}</language>"
     )
     try:
-        text = ai_complete(prompt, cfg, max_tokens=400, temperature=0.4)
+        text = ai_complete(prompt, cfg, max_tokens=1500, temperature=0.4)
     except Exception as exc:  # noqa: BLE001 - 网络/额度问题都不该拖垮推送
         print(f"[warn] AI 简介生成失败：{exc}", file=sys.stderr)
         return None
-    text = re.sub(r"\s+", "", text).strip("「」“”\"'")
-    if not text or len(text) > 150:
+    text = re.sub(r"\s+", " ", text).strip().strip("「」“”\"'")
+    # 只去掉「中文 中文」之间的空格，保留英文单词间的空格
+    text = re.sub(r"(?<=[\u4e00-\u9fa5])\s+(?=[\u4e00-\u9fa5])", "", text)
+    text = re.sub(r"(?<=[\u4e00-\u9fa5])\s+(?=[，。！？；：、])", "", text)
+    text = re.sub(r"(?<=[，。！？；：、])\s+(?=[\u4e00-\u9fa5])", "", text)
+    if not text:
         return None
+    if len(text) > 150:
+        # 超长时按句号截到 150 字以内，而不是整条丢弃
+        cut = text[:150]
+        idx = max(cut.rfind("。"), cut.rfind("！"), cut.rfind("？"))
+        text = cut[: idx + 1] if idx >= 40 else cut
     return text
 
 

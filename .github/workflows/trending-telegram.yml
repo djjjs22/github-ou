@@ -49,7 +49,7 @@ jobs:
           TRENDING_SINCE: "daily"
           WITH_IMAGE: "false"
           MANUAL_LINK: ${{ vars.MANUAL_LINK }}
-          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
+          SITE_BASE_URL: ""
           CHANNEL_HANDLE: ${{ vars.CHANNEL_HANDLE }}
           # 不填就退回 README 原文当简介，中英混排会很丑
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
