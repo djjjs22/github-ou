@@ -303,6 +303,8 @@ def ai_complete(prompt: str, cfg: Config, max_tokens: int = 400, temperature: fl
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {cfg.ai_api_key}",
+            # 部分网关（如 OpenCode/Cloudflare）会拦掉默认 urllib UA
+            "User-Agent": "github-daily-bot/1.0",
         },
     )
     with urllib.request.urlopen(req, timeout=45) as resp:
