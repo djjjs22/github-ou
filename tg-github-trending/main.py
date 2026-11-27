@@ -525,10 +525,20 @@ def fetch_repo_meta(
 
     image: bytes | None = None
     content_type = "image/png"
-    try:
-        image, content_type = http_get_bytes(image_url)
-    except RuntimeError as exc:
-        print(f"[warn] {repo.full_name} 预览图下载失败：{exc}", file=sys.stderr)
+    # 429 多半是并发太高，退避重试；再不行换标准卡片 URL 兜底
+    candidates = [image_url]
+    standard = f"https://opengraph.githubassets.com/1/{repo.full_name}"
+    if standard not in candidates:
+        candidates.append(standard)
+
+    for attempt, url in enumerate(candidates, 1):
+        try:
+            image, content_type = http_get_bytes(url)
+            break
+        except RuntimeError as exc:
+            print(f"[warn] {repo.full_name} 预览图第 {attempt} 次失败：{exc}", file=sys.stderr)
+            if attempt < len(candidates):
+                time.sleep(3)  # 退避，避开 429
 
     return image, content_type, topics
 
