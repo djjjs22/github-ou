@@ -1,0 +1,10 @@
+{
+  "repo": "HKUDS/CLI-Anything",
+  "logo": "Open<br>DataScience",
+  "language": "Python · 开源免费",
+  "stars": "66,822",
+  "delta": "+668",
+  "url": "https://github.com/HKUDS/CLI-Anything",
+  "tags": "<span class=\"chip\">#AI Agent</span><span class=\"chip\">#CLI</span><span class=\"chip\">#开发工具</span>",
+  "intro": "让所有软件都能被 Agent 直接调用。CLI-Anything 把传统命令行工具自动封装成 AI Agent 可以理解和调用的接口，开发者不必为每个软件单独写集成代码。你只需描述软件能做什么，Agent 就能自动操作它，大幅降低把现有工具接入 AI 工作流的门槛。"
+}

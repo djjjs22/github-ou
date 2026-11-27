@@ -1,30 +1,26 @@
 # GitHub Trending → Telegram 频道机器人
 
-每天定时抓 GitHub 热门项目，**一个项目一条**，图用仓库自己的社交预览图。
-去重后推送到你的 Telegram 频道。零依赖（只用 Python 标准库），跑在 GitHub Actions 上，不需要服务器。
+每天定时抓 GitHub 热门项目，**一个项目一条图文卡**，推送到你的 Telegram 频道。
+零 Python 依赖（只用标准库），跑在 GitHub Actions 上，不需要服务器。
+
+卡片由 `templates/` 里的 HTML 模板 + 系统 Chrome 无头模式渲染，1080×1400。
 
 ---
 
 ## 推出来长这样
 
-> 🖼（仓库页面 `og:image` 里那张 1200×600 预览图，有自定义图的仓库会直接用作者自己做的）
+> 🖼 **1080×1400 白底圆角卡片**：左边大号仓库名，右上角 owner 方块图标，
+> 五条字段行（📦 名称 / 💻 语言 / ⭐ 热度 / 🔗 链接 / 🏷️ 标签），
+> 一块浅绿底的项目简介，底部一排反应胶囊。
 >
-> **01 / 05 ｜ elementalsouls/Claude-BugHunter**
->
-> 85 个漏洞挖掘技能，红队可以直接抄作业
->
-> `Python` · ★ 25,624 · 今日 **+1,615**
-> 🏷 #security #redteam
->
-> 每天 09:00 · @github_ou
->
-> `[ 📦 打开仓库 ]  [ 📊 今日榜单 ]`
+> 图说只放编号和数据：
+> `01 / 10 ｜ firecrawl/firecrawl` · `TypeScript · ★211,506 · 今日 +833`
 
-几条设计上的取舍：
+设计上的几条取舍：
 
-- **图从仓库页面取，不自己画**。作者做的社交预览比通用模板强得多；没设预览的仓库，自动兜底成 GitHub 生成的标准卡片。
-- **没有中文简介时不显示英文**。README 原文截断读起来像机器翻译，宁可不写。想补中文就填 `content/curated.json`，或配 `AI_API_KEY` 自动生成。
-- **一条一个项目**。刷屏是缺点，但每个项目都有自己的图和位置，读者可以只看感兴趣的。
+- **卡片是固定模板，不是每张现画**。尺寸、字号、对齐全部锁死，10 张图放在一起才像同一个栏目。
+- **简介必须中文、80–110 字**。超过 4 行会挤压底部，模板会溢出。
+- **简介没写好就不发卡片**。README 原文直接上图会很丑（中英混排），所以留了 `curated.json` 和 AI 两条补法。
 
 ---
 
@@ -52,43 +48,46 @@ Telegram 里找 **@BotFather** → `/newbot` → 拿到 token。
 ### 5. 本地跑通
 
 ```bash
-cp .env.example .env      # 填两个值
+cp .env.example .env      # 填 token 和 chat_id
 python3 main.py --check   # 自检 token / 频道 / 权限
-python3 main.py --dry-run # 只打印，图存到 preview/，不发送
+python3 main.py --dry-run # 只出图到 templates/out/，不发送
 python3 main.py           # 真发
-python3 main.py --post-manual  # 发并置顶频道手册（只需要做一次）
+python3 main.py --post-manual  # 发并置顶频道手册（只做一次）
 ```
 
-> **中国大陆**：本机直连会报「连不上 Telegram」，开代理或设 `TELEGRAM_API_BASE`。Actions 在海外，不受影响。
+> 渲染需要本机有 **Chrome / Edge / Chromium**。找不到就设 `CHROME_PATH` 指向它。
+> **中国大陆**：本机直连会报「连不上 Telegram」，开代理或设 `TELEGRAM_API_BASE`。
 
 ---
 
 ## 放到 GitHub 自动跑
 
-1. 推到 GitHub。workflow 在**仓库根目录** `.github/workflows/trending-telegram.yml`——GitHub 只认根目录，别挪进子文件夹
-2. Settings → Secrets and variables → Actions，加 `TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`
-3. Actions → Run workflow 手动跑一次验证
-4. 之后每天自动跑（默认北京时间 09:00，改 `cron`，它用的是 UTC）
+1. 推到 GitHub。workflow 在**仓库根目录** `.github/workflows/trending-telegram.yml`——GitHub 只认根目录
+2. workflow 会自动装 Chrome 和 `fonts-noto-cjk`（没有中文字体，卡片全是方框）
+3. Settings → Secrets，加 `TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`
+4. Actions → Run workflow 手动跑一次验证
+5. 之后每天自动跑（默认北京时间 09:00，`cron` 用的是 UTC）
 
 去重靠仓库里的 `state.json`，每次发完自动提交回来。**别加进 `.gitignore`。**
 
 ---
 
-## 中文简介：两种补法
+## 简介：两种补法
 
-优先级：`content/curated.json` > `AI_API_KEY` > 留空
+优先级：`content/curated.json` > AI（`AI_API_KEY`）> README 原文兜底
 
-**手工**（适合少而精）
+**手工**（质量最稳）
 
 ```json
 {
-  "jingyaogong/minimind": "两小时从零训出 64M 小模型"
+  "firecrawl/firecrawl": "把网页变成 Agent 能直接使用的结构化数据……（80–110 字）"
 }
 ```
 
-**自动**（适合每天无人值守）
+**自动**（无人值守推荐）
 
-配 `AI_API_KEY` + `AI_BASE_URL` + `AI_MODEL`，任何 OpenAI 兼容接口都行（DeepSeek 也可以）。生成失败会自动退回留空，不会让整条推送挂掉。
+配 `AI_API_KEY` + `AI_BASE_URL` + `AI_MODEL`，任何 OpenAI 兼容接口都行（DeepSeek 也可以）。
+提示词在 `main.py` 的 `ai_intro()`，与 `templates/PROMPTS.md` 一致。
 
 ---
 
@@ -96,13 +95,25 @@ python3 main.py --post-manual  # 发并置顶频道手册（只需要做一次�
 
 | 变量 | 默认 | 说明 |
 |---|---|---|
-| `LIMIT` | `5` | 每天最多发几条 |
+| `LIMIT` | `10` | 每天最多发几条 |
 | `MIN_STARS_GAINED` | `0` | 本周期新增 star 低于此值不发 |
 | `DEDUP_DAYS` | `3` | 同一项目多少天内不重复。`0` 关闭 |
 | `TRENDING_SINCE` | `daily` | `daily` / `weekly` / `monthly` |
 | `WITH_IMAGE` | `true` | 关掉则只发文字 |
-| `CHANNEL_HANDLE` | `@github_ou` | 图说末尾的频道名 |
-| `AI_API_KEY` | 空 | 填了才生成中文简介 |
+| `CHROME_PATH` | 自动探测 | 渲染用的浏览器路径 |
+| `AI_API_KEY` | 空 | 填了才自动生成中文简介 |
+
+---
+
+## 目录
+
+```
+main.py                  抓取 / 去重 / 组装 / 发送
+templates/card.template.html   卡片版式（改这里换皮肤）
+templates/render.py            批量渲染，调 Chrome 无头模式
+content/curated.json           手写中文简介
+state.json                     已推送记录（要提交）
+```
 
 ---
 
@@ -114,13 +125,14 @@ python3 main.py --post-manual  # 发并置顶频道手册（只需要做一次�
 | `400 chat not found` | chat_id 错 / 机器人不在频道 | 私有频道要用 `-100...` |
 | `403 not enough rights` | 机器人不是管理员 | 第 3 步没做 |
 | `没有解析到任何项目` | GitHub 改版，HTML 变了 | 更新 `main.py` 里的正则 |
-| 图片没发出来 | 预览图下载失败 | 会自动退回纯文字，不影响推送 |
+| `找不到 Edge / Chrome` | 没装浏览器 | 装一个，或设 `CHROME_PATH` |
+| 卡片文字变方框 | 缺中文字体 | 装 `fonts-noto-cjk` |
 
 ---
 
 ## 已知限制
 
-- **GitHub 没有 Trending API**，这里解析的是网页 HTML。改版会失效，所以解析到 0 条会直接报错而不是静默发空。
+- **GitHub 没有 Trending API**，解析的是网页 HTML，改版会失效（解析到 0 条会直接报错而不是静默发空）。
 - **Actions 定时不准**，高峰期可能延迟几十分钟。
-- **频道限速**约 20 条/分钟，脚本按 3 秒一条发。
+- **频道限速**约 20 条/分钟，脚本按 3 秒一条发，10 条约 30 秒。
 - 公共仓库的 Actions 免费；私有仓库会消耗额度。

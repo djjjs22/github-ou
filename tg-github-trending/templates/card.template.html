@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>{{title}}</title>
+<style>
+  /* ────────────────────────────────────────────────
+     变量区：改这里就能统一换皮
+     ──────────────────────────────────────────────── */
+  :root{
+    --wall:#A8C99B;          /* 卡片外层背景（绿壁纸），导出时会被裁掉 */
+    --card:#FFFFFF;          /* 卡片底色 */
+    --ink:#1A1A1A;           /* 主文字 */
+    --sub:#3D3D3D;           /* 次要文字 */
+    --link:#3B82F6;          /* 链接蓝 */
+    --up:#1FA85C;            /* 上涨绿 */
+    --pad:96px;              /* 左右统一内边距 = 全卡对齐线，所有元素压这条线 */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--wall)}
+  body{
+    width:1080px;height:1400px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:40px;
+  }
+  .card{
+    width:100%;height:100%;
+    background:var(--card);
+    border-radius:36px;
+    padding:56px var(--pad) 0;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+
+  /* ── 顶部：大标题 + 右上 logo ── */
+  .head{flex:none}
+  .title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:28px}
+  .title{
+    font-size:70px;font-weight:800;line-height:1.18;
+    color:var(--ink);letter-spacing:-.015em;overflow-wrap:anywhere;
+  }
+  .logo{
+    flex:none;width:128px;height:128px;border-radius:26px;
+    background:#1B2838;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;font-size:21px;font-weight:700;line-height:1.32;
+    padding:10px;
+  }
+
+  /* ── 字段区：emoji 方块左边缘 = --pad ── */
+  .fields{margin-top:44px;flex:none}
+  .row{display:flex;align-items:center;gap:22px;margin-bottom:20px}
+  .row .em{
+    flex:none;width:56px;height:56px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;font-size:30px;
+  }
+  /* 每个字段一个浅色底，按顺序循环使用 */
+  .row:nth-child(5n+1) .em{background:#F1E3D9}
+  .row:nth-child(5n+2) .em{background:#F6E7DB}
+  .row:nth-child(5n+3) .em{background:#FFF4D4}
+  .row:nth-child(5n+4) .em{background:#DFF2E5}
+  .row:nth-child(5n+5) .em{background:#F0E5FA}
+  .row .txt{font-size:38px;line-height:1.45;color:var(--ink)}
+  .row .k{font-weight:700}
+  .row .v{color:var(--sub)}
+  .row a{color:var(--link);text-decoration:none}
+  .row .up{color:var(--up);font-weight:800}
+  .chip{
+    display:inline-block;background:#E8F2FE;color:#1D5FBF;
+    font-size:30px;font-weight:700;padding:6px 18px;border-radius:10px;margin-right:10px;
+  }
+
+  /* ── 项目简介块 ── */
+  .intro{margin-top:14px;background:#F1F5F1;border-radius:24px;padding:28px 32px;flex:none}
+  .intro h3{
+    font-size:38px;font-weight:800;color:var(--ink);
+    display:flex;align-items:center;gap:14px;margin-bottom:14px;
+  }
+  .intro h3 .em{
+    width:48px;height:48px;border-radius:14px;background:#DFF2E5;
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+  }
+  .intro p{font-size:36px;line-height:1.62;color:var(--sub)}
+
+  /* ── 底部反应条（静态展示用；真互动见 telegram-reactions.md） ── */
+  .foot{
+    margin-top:auto;border-top:2px solid #EEEEEE;
+    padding:28px 0 40px;display:flex;gap:16px;align-items:center;
+  }
+  .reaction{
+    display:inline-flex;align-items:center;gap:10px;
+    background:#E8F2FE;border-radius:999px;padding:9px 24px;
+    font-size:30px;font-weight:700;color:#2E6FC4;
+  }
+  .reaction .em{font-size:32px;line-height:1}
+</style>
+</head>
+<body>
+  <article class="card">
+
+    <header class="head">
+      <div class="title-row">
+        <h1 class="title">{{repo}}</h1>
+        <div class="logo">{{logo}}</div>
+      </div>
+    </header>
+
+    <section class="fields">
+      <div class="row">
+        <span class="em">📦</span>
+        <span class="txt"><span class="k">项目名称：</span><span class="v">{{repo}}</span></span>
+      </div>
+      <div class="row">
+        <span class="em">💻</span>
+        <span class="txt"><span class="k">开发语言：</span><span class="v">{{language}}</span></span>
+      </div>
+      <div class="row">
+        <span class="em">⭐</span>
+        <span class="txt"><span class="k">热度：</span><span class="v">{{stars}} Stars · </span><span class="up">今日 {{delta}}</span></span>
+      </div>
+      <div class="row">
+        <span class="em">🔗</span>
+        <span class="txt"><span class="k">项目链接：</span><a href="{{url}}">点击访问 GitHub</a></span>
+      </div>
+      <div class="row">
+        <span class="em">🏷️</span>
+        <span class="txt">{{tags}}</span>
+      </div>
+    </section>
+
+    <section class="intro">
+      <h3><span class="em">📖</span>项目简介</h3>
+      <p>{{intro}}</p>
+    </section>
+
+    <footer class="foot">
+      <span class="reaction"><span class="em">👍</span> 2</span>
+      <span class="reaction"><span class="em">❤️</span> 1</span>
+      <span class="reaction"><span class="em">🤌</span> 1</span>
+    </footer>
+
+  </article>
+</body>
+</html>

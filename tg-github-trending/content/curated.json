@@ -1,7 +1,12 @@
 {
-  "elementalsouls/Claude-BugHunter": "85 个漏洞挖掘技能，红队可以直接抄作业",
-  "obra/superpowers": "Agent 技能框架，一条命令装完",
-  "HKUDS/CLI-Anything": "让所有软件都能被 Agent 直接调用",
-  "jingyaogong/minimind": "两小时从零训出 64M 小模型",
-  "cursor/plugins": "Cursor 官方插件规范"
+  "elementalsouls/Claude-BugHunter": "面向 Claude Code 的漏洞挖掘技能包，内置 85 个技能、16 个斜杠命令和 681 条已披露报告模式，覆盖 24 类核心漏洞。红队和外部渗透测试可以把它直接接进现有工作流，从信息收集、验证到报告撰写串成一条流水线。",
+  "obra/superpowers": "一套给 AI 编程代理用的技能框架和开发方法论。装上之后，Agent 会按固定流程拆任务、写测试、做代码评审，而不是每次即兴发挥。适合想把 AI 写代码变成稳定流水线的个人和团队，减少反复返工。",
+  "HKUDS/CLI-Anything": "让所有软件都能被 Agent 直接调用。CLI-Anything 把传统命令行工具自动封装成 AI Agent 可以理解和调用的接口，开发者不必为每个软件单独写集成代码。你只需描述软件能做什么，Agent 就能自动操作它，大幅降低把现有工具接入 AI 工作流的门槛。",
+  "jingyaogong/minimind": "从零手写一个大模型的完整教程和代码，两小时、一张消费级显卡就能跑完预训练到微调的全流程。适合想搞懂 Transformer 内部到底怎么运作、又不满足于只会调接口的人，每个环节都有对应源码可对照。",
+  "cursor/plugins": "Cursor 官方维护的插件规范与示例仓库。想给 Cursor 写扩展、或者想搞清楚它的插件体系怎么设计，可以从这里的接口定义和官方插件读起，比自己翻源码快得多，也更容易对齐官方推荐的写法。",
+  "firecrawl/firecrawl": "把网页变成 Agent 能直接使用的结构化数据。Firecrawl 用一套统一 API 负责搜索、抓取和解析，并接入五百多个数据源，交给模型的是干净内容而不是原始 HTML。做检索增强或需要实时联网的代理，都能省掉大段清洗代码。",
+  "nginx/nginx": "NGINX 官方开源仓库。这个反向代理和 Web 服务器承担了大量站点的入口流量、负载均衡和静态资源分发，配置简单、内存占用低。仓库存放的是源码本体，想读实现细节或者自己编译，都从这份代码开始。",
+  "openvinotoolkit/openvino": "Intel 开源的推理优化与部署工具包。它能把训练好的模型转换、量化和压缩，再跑在 CPU、核显和神经加速棒上，让同一份模型在本地设备上跑得更快。适合要在终端部署 AI、又不想依赖云端 GPU 的场景。",
+  "cathrynlavery/diagram-design": "给 AI 编程工具用的一套图表设计规范，覆盖 52 种图表类型，输出自包含的 HTML 加 SVG，不依赖 Mermaid。它解决的痛点是 AI 画的架构图常常线条杂乱、阴影堆叠，用它生成出来的图更接近正式出版物里的样子。",
+  "mvanhorn/last30days-skill": "一个让 AI 跨平台做调研的技能。它会同时检索 Reddit、X、YouTube、Hacker News、Polymarket 和网页，把最近三十天的讨论抓回来，再整理成一份带出处的摘要。适合在动手做选题或决策之前，先摸清一个话题的风向。"
 }

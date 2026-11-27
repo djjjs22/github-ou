@@ -20,6 +20,7 @@ import html as htmllib
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -280,6 +281,57 @@ def recently_posted(posted: dict[str, str], full_name: str, days: int) -> bool:
 # --------------------------------------------------------------------------
 
 
+def ai_complete(prompt: str, cfg: Config, max_tokens: int = 400, temperature: float = 0.3) -> str:
+    """调 OpenAI 兼容接口。失败抛异常，由调用方决定怎么兜底。"""
+    payload = json.dumps(
+        {
+            "model": cfg.ai_model,
+            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        f"{cfg.ai_base_url}/chat/completions",
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {cfg.ai_api_key}",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    return (data["choices"][0]["message"]["content"] or "").strip()
+
+
+def ai_intro(repo: Repo, cfg: Config) -> str | None:
+    """80–110 字中文简介，给卡片用。提示词对齐 templates/PROMPTS.md。"""
+    if not cfg.ai_api_key:
+        return None
+    prompt = (
+        "你是「GitHub 每日热门」频道的编辑。为下面这个仓库写一段中文简介，用于频道卡片。\n"
+        "要求：\n"
+        "1. 一句话说清「这个项目解决什么问题」，不要罗列功能清单\n"
+        "2. 80–110 字，控制在 4 行以内\n"
+        "3. 说人话，不复制 README 的营销腔，不堆形容词\n"
+        "4. 开头先说它是什么、能干什么，再说怎么用、省了什么\n"
+        "5. 不用「赋能」「一站式」「颠覆」这类词\n"
+        "6. 只输出正文，不要标题、不要引号、不要换行\n"
+        f"<repo>{repo.full_name}</repo>\n"
+        f"<description>{repo.description}</description>\n"
+        f"<language>{repo.language}</language>"
+    )
+    try:
+        text = ai_complete(prompt, cfg, max_tokens=400, temperature=0.4)
+    except Exception as exc:  # noqa: BLE001 - 网络/额度问题都不该拖垮推送
+        print(f"[warn] AI 简介生成失败：{exc}", file=sys.stderr)
+        return None
+    text = re.sub(r"\s+", "", text).strip("「」“”\"'")
+    if not text or len(text) > 150:
+        return None
+    return text
+
+
 def ai_summary(repo: Repo, cfg: Config) -> str | None:
     """生成一句话中文简介。任何失败都返回 None，由调用方回退到原描述。"""
     if not cfg.ai_api_key:
@@ -357,25 +409,119 @@ def load_curated() -> dict[str, str]:
     return _curated_cache
 
 
-def caption_line(repo: Repo, cfg: Config) -> str:
-    """一句话中文简介：人工/AI 优先；都没有就留空，不放英文原文。"""
-    curated = load_curated().get(repo.full_name)
-    if curated:
+def logo_text(owner: str) -> str:
+    """把 owner 压成 2 行以内的英文 logo（卡片右上角那个方块）。"""
+    spaced = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", owner).replace("_", " ").replace("-", " ")
+    parts = [p for p in spaced.split() if p] or [owner]
+
+    if len(parts) == 1:
+        word = parts[0]
+        if len(word) > 8:
+            mid = len(word) // 2
+            return f"{word[:mid]}<br>{word[mid:]}"
+        return word[:1].upper() + word[1:]
+
+    total = len(" ".join(parts))
+    line1 = line2 = ""
+    for part in parts:
+        if len(line1) + len(part) <= total / 2 or not line1:
+            line1 = f"{line1} {part}".strip()
+        else:
+            line2 = f"{line2} {part}".strip()
+    line1 = line1[:1].upper() + line1[1:]
+    line2 = line2[:1].upper() + line2[1:]
+    return f"{line1}<br>{line2}" if line2 else line1
+
+
+def intro_text(repo: Repo, cfg: Config) -> str:
+    """卡片里的简介：手写 > AI > README 原文兜底。目标 80–110 字。"""
+    if curated := load_curated().get(repo.full_name):
         return curated
-    return ai_summary(repo, cfg) or ""
+    if text := ai_intro(repo, cfg):
+        return text
+    desc = re.sub(r"\s+", " ", repo.description or "").strip()
+    if desc:
+        return f"{desc} 开源项目，具体用法见仓库 README。"
+    return "作者没有提供简介，点开仓库能看到完整说明。"
 
 
-TOPIC_RE = re.compile(r'class="topic-tag[^"]*"[^>]*>\s*([^<]+?)\s*<')
+def build_card(repo: Repo, topics: list[str], cfg: Config) -> dict:
+    tags = topics[:3] or ["开源"]
+    return {
+        "repo": repo.full_name,
+        "logo": logo_text(repo.owner),
+        "language": f"{repo.language or '未知'} · 开源免费",
+        "stars": f"{repo.stars_total:,}",
+        "delta": f"+{repo.stars_gained:,}",
+        "url": repo.url,
+        "tags": "".join(f'<span class="chip">#{t}</span>' for t in tags),
+        "intro": intro_text(repo, cfg),
+    }
+
+
+RENDER_SCRIPT = ROOT / "templates" / "render.py"
+RENDER_OUT = ROOT / "templates" / "out"
+
+
+def render_cards(cards: list[dict]) -> dict[str, Path]:
+    """调 templates/render.py 批量出图，返回 {repo: png 路径}。"""
+    if not RENDER_SCRIPT.exists():
+        raise RuntimeError("找不到 templates/render.py")
+
+    RENDER_OUT.mkdir(parents=True, exist_ok=True)
+    for old in RENDER_OUT.glob("*.png"):
+        old.unlink()
+
+    data_file = ROOT / "cards.json"
+    data_file.write_text(json.dumps(cards, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    proc = subprocess.run(
+        [sys.executable, str(RENDER_SCRIPT), str(data_file)],
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError((proc.stderr or proc.stdout).strip()[:300] or "render.py 执行失败")
+
+    files = sorted(RENDER_OUT.glob("[0-9][0-9]-*.png"))
+    if len(files) < len(cards):
+        raise RuntimeError(f"只出了 {len(files)} 张图，期望 {len(cards)} 张")
+    return {card["repo"]: path for card, path in zip(cards, files)}
+
+
+TOPIC_GROUP_RE = re.compile(r'prc-TopicTag-TopicTagGroup[^>]*>(.*?)</div>', re.S)
+TOPIC_RE = re.compile(r'href="/topics/([^"]+)"')
+
+
+def parse_topics(page: str) -> list[str]:
+    """只从仓库的 Topics 分组里取，避免把页脚的导航标签当成主题。"""
+    block = TOPIC_GROUP_RE.search(page)
+    if not block:
+        return []
+    seen: list[str] = []
+    for topic in TOPIC_RE.findall(block.group(1)):
+        if topic not in seen:
+            seen.append(topic)
+    return seen[:3]
+
 OG_RE = re.compile(r'<meta property="og:image" content="([^"]+)"')
 
 
-def fetch_repo_meta(repo: Repo) -> tuple[bytes | None, str, list[str]]:
-    """抓仓库页面，拿到它自己的社交预览图 + topics。任何一步失败都不致命。"""
+def fetch_repo_meta(
+    repo: Repo, with_image: bool = True
+) -> tuple[bytes | None, str, list[str]]:
+    """抓仓库页面，拿 topics（可选：社交预览图）。任何一步失败都不致命。"""
     try:
         page = http_get(repo.url)
     except RuntimeError as exc:
         print(f"[warn] {repo.full_name} 页面抓取失败：{exc}", file=sys.stderr)
         page = ""
+
+    topics = parse_topics(page)
+
+    if not with_image:
+        return None, "image/png", topics
 
     image_url = ""
     if m := OG_RE.search(page):
@@ -383,13 +529,6 @@ def fetch_repo_meta(repo: Repo) -> tuple[bytes | None, str, list[str]]:
     # 没设自定义预览时 GitHub 会返回组织头像，那种情况下换成标准生成的卡片
     if not image_url or "avatars.githubusercontent.com" in image_url:
         image_url = f"https://opengraph.githubassets.com/1/{repo.full_name}"
-
-    topics: list[str] = []
-    for topic in TOPIC_RE.findall(page):
-        if topic not in topics:
-            topics.append(topic)
-        if len(topics) >= 3:
-            break
 
     image: bytes | None = None
     content_type = "image/png"
@@ -401,27 +540,24 @@ def fetch_repo_meta(repo: Repo) -> tuple[bytes | None, str, list[str]]:
     return image, content_type, topics
 
 
-def format_caption(
-    repo: Repo, index: int, total: int, topics: list[str], cfg: Config
-) -> str:
-    lines = [f"<b>{index:02d}</b> / {total:02d} ｜ <b>{esc(repo.full_name)}</b>", ""]
-
-    if line := caption_line(repo, cfg):
-        lines += [esc(line), ""]
-
+def format_caption(repo: Repo, index: int, total: int, cfg: Config) -> str:
+    """图说只放数据，简介在卡片里，不重复。"""
     meta = []
     if repo.language:
         meta.append(f"<code>{esc(repo.language)}</code>")
     meta.append(f"★ {repo.stars_total:,}")
     if repo.stars_gained:
         meta.append(f"今日 <b>+{repo.stars_gained:,}</b>")
-    lines.append(" · ".join(meta))
 
-    if topics:
-        lines.append("🏷 " + " ".join(f"#{esc(t)}" for t in topics))
-
-    lines += ["", f"每天 09:00 · {cfg.handle}"]
-    return "\n".join(lines)
+    return "\n".join(
+        [
+            f"<b>{index:02d}</b> / {total:02d} ｜ <b>{esc(repo.full_name)}</b>",
+            "",
+            " · ".join(meta),
+            "",
+            f"每天 09:00 · {cfg.handle}",
+        ]
+    )
 
 
 def repo_buttons(repo: Repo) -> list[list[dict]]:
@@ -731,29 +867,40 @@ def main(argv: list[str] | None = None) -> int:
         except RuntimeError as exc:
             print(f"⚠️ 标题发送失败，继续发正文：{exc}", file=sys.stderr)
 
-    for index, repo in enumerate(picked, 1):
-        image: bytes | None = None
+    # 第一轮：抓 topics（顺带拿到页面），拼卡片数据
+    metas: list[list[str]] = []
+    for repo in picked:
+        _, _, topics = fetch_repo_meta(repo, with_image=False)
+        metas.append(topics)
+
+    # 第二轮：批量渲染卡片。失败就退回仓库自带的预览图
+    rendered: dict[str, Path] = {}
+    if cfg.with_image:
+        cards = [build_card(repo, topics, cfg) for repo, topics in zip(picked, metas)]
+        try:
+            rendered = render_cards(cards)
+            print(f"✅ 卡片渲染完成：{len(rendered)} 张", file=sys.stderr)
+        except Exception as exc:  # noqa: BLE001 - 渲染挂了也要能把内容发出去
+            print(f"[warn] 卡片渲染失败，改用仓库预览图：{exc}", file=sys.stderr)
+
+    for index, (repo, topics) in enumerate(zip(picked, metas), 1):
+        caption = format_caption(repo, index, total, cfg)
         content_type = "image/png"
-        topics: list[str] = []
 
-        if cfg.with_image:
-            image, content_type, topics = fetch_repo_meta(repo)
-
-        caption = format_caption(repo, index, total, topics, cfg)
+        if cfg.with_image and repo.full_name in rendered:
+            image = rendered[repo.full_name].read_bytes()
+        elif cfg.with_image:
+            image, content_type, _ = fetch_repo_meta(repo, with_image=True)
+        else:
+            image = None
 
         if cfg.dry_run:
             print("\n" + "─" * 50)
             print(caption)
             print(
-                f"[图] {'有' if image else '无'} {content_type} "
-                f"{len(image) // 1024 if image else 0} KB",
+                f"[图] {'有' if image else '无'} {len(image) // 1024 if image else 0} KB",
                 file=sys.stderr,
             )
-            if image:
-                preview_dir = ROOT / "preview"
-                preview_dir.mkdir(exist_ok=True)
-                ext = "jpg" if "jpeg" in content_type else "png"
-                (preview_dir / f"repo_{repo.name}.{ext}").write_bytes(image)
             posted[repo.full_name] = now
             sent += 1
             continue
