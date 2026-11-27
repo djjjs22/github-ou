@@ -49,6 +49,7 @@ jobs:
           TRENDING_SINCE: "daily"
           WITH_IMAGE: "true"
           MANUAL_LINK: ${{ vars.MANUAL_LINK }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
           CHANNEL_HANDLE: ${{ vars.CHANNEL_HANDLE }}
           # 不填就退回 README 原文当简介，中英混排会很丑
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
@@ -60,10 +61,10 @@ jobs:
         if: always() # 即使上面有失败也保存，避免重复推送已经发出去的项目
         run: |
           cd "$GITHUB_WORKSPACE"
-          if [ -n "$(git status --porcelain tg-github-trending/state.json)" ]; then
+          if [ -n "$(git status --porcelain tg-github-trending/state.json docs/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add tg-github-trending/state.json
+            git add tg-github-trending/state.json docs/
             git commit -m "chore: 更新已推送项目记录"
             git push
           else

@@ -27,6 +27,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+
+import webpage
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -64,6 +66,7 @@ class Config:
     with_image: bool = True
     handle: str = "@github_ou"
     manual_link: str = ""
+    site_base_url: str = ""
     # 可选：用 OpenAI 兼容接口生成中文一句话简介，不填就用仓库原文描述
     ai_api_key: str = ""
     ai_base_url: str = "https://api.openai.com/v1"
@@ -103,6 +106,7 @@ class Config:
             with_image=env_bool("WITH_IMAGE", True),
             handle=env("CHANNEL_HANDLE", "@github_ou"),
             manual_link=env("MANUAL_LINK"),
+            site_base_url=env("SITE_BASE_URL"),
             ai_api_key=env("AI_API_KEY"),
             ai_base_url=env("AI_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
             ai_model=env("AI_MODEL", "gpt-4o-mini"),
@@ -871,15 +875,31 @@ def main(argv: list[str] | None = None) -> int:
         _, _, topics = fetch_repo_meta(repo, with_image=False)
         metas.append(topics)
 
-    # 第二轮：批量渲染卡片。失败就退回仓库自带的预览图
+    # 卡片数据（出图和网页版都要用）
+    cards = [build_card(repo, topics, cfg) for repo, topics in zip(picked, metas)]
+
     rendered: dict[str, Path] = {}
     if cfg.with_image:
-        cards = [build_card(repo, topics, cfg) for repo, topics in zip(picked, metas)]
         try:
             rendered = render_cards(cards)
             print(f"✅ 卡片渲染完成：{len(rendered)} 张", file=sys.stderr)
         except Exception as exc:  # noqa: BLE001 - 渲染挂了也要能把内容发出去
             print(f"[warn] 卡片渲染失败，改用仓库预览图：{exc}", file=sys.stderr)
+
+    # 网页版（可交互），一条卡片一个页面
+    page_urls: dict[str, str] = {}
+    if cfg.site_base_url:
+        items = [
+            {**card, "topics": topics, "channel": f"https://t.me/{cfg.handle.lstrip('@')}"}
+            for card, topics in zip(cards, metas)
+        ]
+        try:
+            page_urls = webpage.build_pages(items, date_label, cfg.site_base_url, ROOT.parent)
+            webpage.build_index(items, page_urls, date_label, ROOT.parent)
+            print(f"✅ 网页版生成：{len(page_urls)} 页", file=sys.stderr)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] 网页版生成失败：{exc}", file=sys.stderr)
+
 
     for index, (repo, topics) in enumerate(zip(picked, metas), 1):
         text = format_post(repo, index, total, topics, cfg)
@@ -902,12 +922,13 @@ def main(argv: list[str] | None = None) -> int:
             continue
 
         try:
+            page_url = page_urls.get(repo.full_name)
+            buttons = [[{"text": "🌐 打开交互版", "url": page_url}]] if page_url else None
+
             if image:
-                result = tg_send_photo(
-                    cfg, image, "", post_buttons(repo, topics, cfg), content_type
-                )
+                result = tg_send_photo(cfg, image, "", buttons, content_type)
             else:
-                result = send_telegram(cfg, text, post_buttons(repo, topics, cfg))
+                result = send_telegram(cfg, text, buttons or post_buttons(repo, topics, cfg))
             posted[repo.full_name] = now
             sent += 1
             if message_id := result.get("message_id"):
