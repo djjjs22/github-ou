@@ -527,15 +527,26 @@ def format_post(repo: Repo, index: int, total: int, topics: list[str], cfg: Conf
     return "\n".join(lines)
 
 
-def post_buttons(repo: Repo, cfg: Config) -> list[list[dict]]:
+def post_buttons(repo: Repo, topics: list[str], cfg: Config) -> list[list[dict]]:
+    """卡片上每一项都对应一个可点操作，一个都不留成死图。"""
+    owner = repo.owner
     row1 = [
         {"text": "📦 打开仓库", "url": repo.url},
-        {"text": "⭐ Star", "url": f"{repo.url}/stargazers"},
+        {"text": "📈 Star 趋势", "url": f"https://star-history.com/#{repo.full_name}&Date"},
     ]
-    row2 = [{"text": "📊 今日榜单", "url": "https://github.com/trending"}]
+
+    if topics:
+        row2 = [{"text": "🏷 同类项目", "url": f"https://github.com/topics/{topics[0]}"}]
+    else:
+        row2 = [{"text": "🔍 搜同类", "url": f"https://github.com/search?q={owner}&type=repositories"}]
+
+    row2.append({"text": "👤 作者主页", "url": f"https://github.com/{owner}"})
+
+    row3 = [{"text": "📊 今日榜单", "url": "https://github.com/trending"}]
     if cfg.manual_link:
-        row2.append({"text": "📖 频道手册", "url": cfg.manual_link})
-    return [row1, row2]
+        row3.append({"text": "📖 频道手册", "url": cfg.manual_link})
+
+    return [row1, row2, row3]
 
 
 # --------------------------------------------------------------------------
@@ -892,9 +903,11 @@ def main(argv: list[str] | None = None) -> int:
 
         try:
             if image:
-                result = tg_send_photo(cfg, image, "", None, content_type)
+                result = tg_send_photo(
+                    cfg, image, "", post_buttons(repo, topics, cfg), content_type
+                )
             else:
-                result = send_telegram(cfg, text, post_buttons(repo, cfg))
+                result = send_telegram(cfg, text, post_buttons(repo, topics, cfg))
             posted[repo.full_name] = now
             sent += 1
             if message_id := result.get("message_id"):
