@@ -1,20 +1,30 @@
 # GitHub Trending → Telegram 频道机器人
 
-每天定时抓 GitHub 热门项目，去重后推送到你的 Telegram 频道。
-**不需要服务器，不需要付费，跑在 GitHub Actions 上。**
-
-零依赖：只有 Python 标准库，不用 `pip install`。
+每天定时抓 GitHub 热门项目，**一个项目一条**，图用仓库自己的社交预览图。
+去重后推送到你的 Telegram 频道。零依赖（只用 Python 标准库），跑在 GitHub Actions 上，不需要服务器。
 
 ---
 
 ## 推出来长这样
 
-> **elementalsouls/Claude-BugHunter**
-> *Python · ⭐ 25,542 · 今日 +1,615*
+> 🖼（仓库页面 `og:image` 里那张 1200×600 预览图，有自定义图的仓库会直接用作者自己做的）
 >
-> A Claude Code skill bundle for bug hunting and external red-team work…
+> **01 / 05 ｜ elementalsouls/Claude-BugHunter**
+>
+> 85 个漏洞挖掘技能，红队可以直接抄作业
+>
+> `Python` · ★ 25,624 · 今日 **+1,615**
+> 🏷 #security #redteam
+>
+> 每天 09:00 · @github_ou
+>
+> `[ 📦 打开仓库 ]  [ 📊 今日榜单 ]`
 
-一条一个项目，标题可点，简介会自动截断到合适长度。
+几条设计上的取舍：
+
+- **图从仓库页面取，不自己画**。作者做的社交预览比通用模板强得多；没设预览的仓库，自动兜底成 GitHub 生成的标准卡片。
+- **没有中文简介时不显示英文**。README 原文截断读起来像机器翻译，宁可不写。想补中文就填 `content/curated.json`，或配 `AI_API_KEY` 自动生成。
+- **一条一个项目**。刷屏是缺点，但每个项目都有自己的图和位置，读者可以只看感兴趣的。
 
 ---
 
@@ -22,107 +32,95 @@
 
 ### 1. 建机器人
 
-在 Telegram 里找 **@BotFather** → 发 `/newbot` → 起名字 → 拿到 token（形如 `8123456789:AAH...`）。
+Telegram 里找 **@BotFather** → `/newbot` → 拿到 token。
 
 ### 2. 建频道
 
-公开频道（有 `@用户名`）或私有频道都可以。
+公开频道（有 `@用户名`）或私有频道都行。
 
-### 3. 把机器人设成管理员 ⚠️ 最容易漏的一步
+### 3. 把机器人设成管理员 ⚠️ 最容易漏
 
-频道 → 管理员 → 添加管理员 → 搜索你的机器人 → 勾上**发送消息**。
-
-不设这一步，后面会报 `chat_write_forbidden`。机器人只是个普通成员是发不了言的。
+频道 → 管理员 → 添加 → 搜你的机器人 → 勾上**发送消息**。
 
 ### 4. 拿到 chat_id
 
-- **公开频道**：直接填 `@你的频道用户名`
-- **私有频道**：把机器人加进频道后，**在频道里随便发一条消息**，然后浏览器打开
-  ```
-  https://api.telegram.org/bot你的TOKEN/getUpdates
-  ```
-  在返回的 JSON 里找 `"chat":{"id":-1001234567890}`，这个负数就是 chat_id。
+- 公开频道：直接填 `@你的频道用户名`
+- 私有频道：机器人进频道后发一条消息，打开
+  `https://api.telegram.org/bot你的TOKEN/getUpdates`
+  找 `"chat":{"id":-1001234567890}`
 
-### 5. 本地跑通再上线
+### 5. 本地跑通
 
 ```bash
-cp .env.example .env      # 填入上面两个值
-python3 main.py --check   # 自检：token、频道、发一条测试消息
-python3 main.py --dry-run # 只打印，不发送，看格式对不对
+cp .env.example .env      # 填两个值
+python3 main.py --check   # 自检 token / 频道 / 权限
+python3 main.py --dry-run # 只打印，图存到 preview/，不发送
 python3 main.py           # 真发
+python3 main.py --post-manual  # 发并置顶频道手册（只需要做一次）
 ```
 
-`--check` 会明确告诉你卡在哪一步，不用猜。
-
-> **如果你在中国大陆**：本机直连 `api.telegram.org` 会报「连不上 Telegram」（连接被重置），这是网络问题不是代码问题。开代理后重试，或把 `TELEGRAM_API_BASE` 设成你自己的反代地址。GitHub Actions 跑在海外，线上不受影响。
+> **中国大陆**：本机直连会报「连不上 Telegram」，开代理或设 `TELEGRAM_API_BASE`。Actions 在海外，不受影响。
 
 ---
 
 ## 放到 GitHub 自动跑
 
-1. 把仓库推到 GitHub。workflow 已经在**仓库根目录** `.github/workflows/trending-telegram.yml`——GitHub 只认根目录下的 workflow，别把它挪进子文件夹，否则不会触发。
-2. 仓库 **Settings → Secrets and variables → Actions → New repository secret**，加两个：
+1. 推到 GitHub。workflow 在**仓库根目录** `.github/workflows/trending-telegram.yml`——GitHub 只认根目录，别挪进子文件夹
+2. Settings → Secrets and variables → Actions，加 `TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`
+3. Actions → Run workflow 手动跑一次验证
+4. 之后每天自动跑（默认北京时间 09:00，改 `cron`，它用的是 UTC）
 
-   | Name | Value |
-   |---|---|
-   | `TELEGRAM_BOT_TOKEN` | 第 1 步的 token |
-   | `TELEGRAM_CHAT_ID` | 第 4 步的 chat_id |
+去重靠仓库里的 `state.json`，每次发完自动提交回来。**别加进 `.gitignore`。**
 
-3. 进 **Actions** 标签页 → 允许 workflow → 点 **Run workflow** 手动跑一次，确认能发出来
-4. 之后每天自动跑（默认北京时间 09:00，改 `trending-telegram.yml` 里的 `cron`）
+---
 
-> `cron` 用的是 **UTC**。北京时间 09:00 = UTC 01:00。
+## 中文简介：两种补法
 
-> 想把这个机器人单独放一个仓库？把 `tg-github-trending/` 整个目录拷出去，再把根目录的 workflow 放到新仓库的 `.github/workflows/` 下，去掉里面的 `working-directory` 和 `cd "$GITHUB_WORKSPACE"` 两行即可。
+优先级：`content/curated.json` > `AI_API_KEY` > 留空
 
-去重靠仓库里的 `state.json`：每次发完自动提交回来，下次就不会重复推同一个项目。**别把它加进 `.gitignore`。**
+**手工**（适合少而精）
+
+```json
+{
+  "jingyaogong/minimind": "两小时从零训出 64M 小模型"
+}
+```
+
+**自动**（适合每天无人值守）
+
+配 `AI_API_KEY` + `AI_BASE_URL` + `AI_MODEL`，任何 OpenAI 兼容接口都行（DeepSeek 也可以）。生成失败会自动退回留空，不会让整条推送挂掉。
 
 ---
 
 ## 可调参数
 
-改 `.env`（本地）或 `trending-telegram.yml` 的 `env:`（线上）：
-
 | 变量 | 默认 | 说明 |
 |---|---|---|
 | `LIMIT` | `5` | 每天最多发几条 |
-| `MIN_STARS_GAINED` | `0` | 本周期新增 star 低于此值的不发，用来过滤小项目（旧名 `MIN_STARS_TODAY` 仍可用） |
-| `DEDUP_DAYS` | `3` | 同一个项目多少天内不重复推。设 `0` 关闭去重 |
+| `MIN_STARS_GAINED` | `0` | 本周期新增 star 低于此值不发 |
+| `DEDUP_DAYS` | `3` | 同一项目多少天内不重复。`0` 关闭 |
 | `TRENDING_SINCE` | `daily` | `daily` / `weekly` / `monthly` |
-| `SEND_HEADER` | `false` | 是否先发一条「今日热门 · 11/27」的标题 |
-| `TELEGRAM_API_BASE` | 官方地址 | 需要走反代时填自己的地址 |
-| `AI_API_KEY` | 空 | 填了就用 AI 写一句中文简介；不填直接用仓库原文描述 |
-| `AI_BASE_URL` | OpenAI | 任何 OpenAI 兼容接口都行（DeepSeek 等） |
-| `AI_MODEL` | `gpt-4o-mini` | 配合上面一起改 |
+| `WITH_IMAGE` | `true` | 关掉则只发文字 |
+| `CHANNEL_HANDLE` | `@github_ou` | 图说末尾的频道名 |
+| `AI_API_KEY` | 空 | 填了才生成中文简介 |
 
 ---
 
-## 常见报错对照
+## 常见报错
 
 | 报错 | 原因 | 怎么办 |
 |---|---|---|
-| `401 Unauthorized` | token 错 | 重新从 BotFather 复制，注意别带上空格 |
-| `400 chat not found` | chat_id 错 / 机器人不在频道里 | 私有频道要用 `-100...` 那个数字 |
-| `403 not enough rights` | 机器人不是管理员 | 第 3 步没做，或者没勾「发送消息」 |
-| `429 Too Many Requests` | 发太快 | 脚本会自动等，一般不用管 |
-| `没有解析到任何项目` | GitHub 改版，HTML 结构变了 | 更新 `main.py` 里的正则（见下） |
-| `连不上 Telegram` | 网络问题 | 本地需要代理；Actions 上一般不会 |
+| `401 Unauthorized` | token 错 | 重新复制，注意别带空格 |
+| `400 chat not found` | chat_id 错 / 机器人不在频道 | 私有频道要用 `-100...` |
+| `403 not enough rights` | 机器人不是管理员 | 第 3 步没做 |
+| `没有解析到任何项目` | GitHub 改版，HTML 变了 | 更新 `main.py` 里的正则 |
+| 图片没发出来 | 预览图下载失败 | 会自动退回纯文字，不影响推送 |
 
 ---
 
-## 已知限制（先说清楚，免得踩坑）
+## 已知限制
 
-- **GitHub 官方没有 Trending API。** 这里解析的是 `github.com/trending` 的网页 HTML。GitHub 哪天改版，正则就要跟着改——所以脚本在解析到 0 条时会直接报错，而不是静默发空消息。
-- **Actions 定时不准。** 高峰期可能延迟几分钟到几十分钟，不保证 09:00 整。
-- **频道限速**约 20 条/分钟。脚本按 3 秒一条发，`LIMIT` 开到 20 也没问题。
-- **Telegram 在中国大陆不可直连**，本地调试需要代理；GitHub Actions 在海外，不受影响。
-- 公共仓库的 Actions 免费，私有仓库会消耗额度（每天 1 次跑不了多少）。
-
----
-
-## 想再加点什么
-
-- 按语言过滤（只要 Python / Rust）：在 `main()` 的筛选循环里加一句 `if repo.language != "Python": continue`
-- 只要「真新」的项目：把 `fetch_trending` 换成 GitHub Search API
-  `https://api.github.com/search/repositories?q=created:>2026-11-20+stars:>100&sort=stars`
-- 发到多个频道：把 `TELEGRAM_CHAT_ID` 改成逗号分隔，循环发
+- **GitHub 没有 Trending API**，这里解析的是网页 HTML。改版会失效，所以解析到 0 条会直接报错而不是静默发空。
+- **Actions 定时不准**，高峰期可能延迟几十分钟。
+- **频道限速**约 20 条/分钟，脚本按 3 秒一条发。
+- 公共仓库的 Actions 免费；私有仓库会消耗额度。

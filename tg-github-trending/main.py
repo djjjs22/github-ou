@@ -25,6 +25,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -59,6 +60,8 @@ class Config:
     dedup_days: int = 3
     send_header: bool = False
     dry_run: bool = False
+    with_image: bool = True
+    handle: str = "@github_ou"
     # 可选：用 OpenAI 兼容接口生成中文一句话简介，不填就用仓库原文描述
     ai_api_key: str = ""
     ai_base_url: str = "https://api.openai.com/v1"
@@ -80,7 +83,10 @@ class Config:
                 return default
 
         def env_bool(name: str, default: bool = False) -> bool:
-            return env(name).lower() in ("1", "true", "yes", "on")
+            raw = env(name)
+            if not raw:
+                return default
+            return raw.lower() in ("1", "true", "yes", "on")
 
         return cls(
             bot_token=env("TELEGRAM_BOT_TOKEN"),
@@ -92,6 +98,8 @@ class Config:
             min_stars_today=env_int("MIN_STARS_GAINED", env_int("MIN_STARS_TODAY", 0)),
             dedup_days=env_int("DEDUP_DAYS", 3),
             send_header=env_bool("SEND_HEADER", False),
+            with_image=env_bool("WITH_IMAGE", True),
+            handle=env("CHANNEL_HANDLE", "@github_ou"),
             ai_api_key=env("AI_API_KEY"),
             ai_base_url=env("AI_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
             ai_model=env("AI_MODEL", "gpt-4o-mini"),
@@ -115,6 +123,21 @@ def http_get(url: str, headers: dict[str, str] | None = None, retries: int = 3) 
             if attempt < retries - 1:
                 time.sleep(2**attempt)
     raise RuntimeError(f"请求失败：{url}（{last}）") from last
+
+
+def http_get_bytes(url: str, retries: int = 2) -> tuple[bytes, str]:
+    """下载二进制（图片）。返回 (data, content_type)。"""
+    last: Exception | None = None
+    for attempt in range(retries):
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=40) as resp:
+                return resp.read(), resp.headers.get_content_type() or "image/png"
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            if attempt < retries - 1:
+                time.sleep(2)
+    raise RuntimeError(f"下载失败：{url}（{last}）") from last
 
 
 # --------------------------------------------------------------------------
@@ -307,37 +330,108 @@ def esc(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def summarize(repo: Repo, cfg: Config) -> str:
-    text = ai_summary(repo, cfg)
-    if text:
-        return text
-    desc = repo.description or "作者没有写描述。"
-    return desc if len(desc) <= 120 else desc[:117] + "…"
-
-
-def format_message(repo: Repo, cfg: Config) -> str:
-    parts = [f'<b><a href="{repo.url}">{esc(repo.full_name)}</a></b>']
-
-    meta = []
-    if repo.language:
-        meta.append(esc(repo.language))
-    meta.append(f"⭐ {repo.stars_total:,}")
-    if repo.stars_gained:
-        label = {"daily": "今日", "weekly": "本周", "monthly": "本月"}.get(cfg.since, "新增")
-        meta.append(f"{label} +{repo.stars_gained:,}")
-    parts.append("<i>" + " · ".join(meta) + "</i>")
-
-    parts.append(esc(summarize(repo, cfg)))
-
-    # Telegram 单条上限 4096，留足余量
-    msg = "\n".join(parts)
-    return msg if len(msg) <= 3800 else msg[:3797] + "…"
-
-
 def format_header(cfg: Config, count: int) -> str:
     label = {"daily": "今日", "weekly": "本周", "monthly": "本月"}.get(cfg.since, "")
     today = datetime.now().strftime("%m/%d")
     return f"<b>GitHub {label}热门 · {today}</b>\n共 {count} 个项目"
+
+
+CURATED_FILE = ROOT / "content" / "curated.json"
+_curated_cache: dict[str, str] | None = None
+
+
+def load_curated() -> dict[str, str]:
+    """人工/AI 写的中文一句话简介，优先于 README 原文。"""
+    global _curated_cache
+    if _curated_cache is None:
+        try:
+            data = json.loads(CURATED_FILE.read_text(encoding="utf-8"))
+            _curated_cache = {
+                k: v.strip() for k, v in data.items() if isinstance(v, str) and v.strip()
+            }
+        except FileNotFoundError:
+            _curated_cache = {}
+        except (json.JSONDecodeError, OSError) as exc:
+            print(f"[warn] curated.json 读取失败：{exc}", file=sys.stderr)
+            _curated_cache = {}
+    return _curated_cache
+
+
+def caption_line(repo: Repo, cfg: Config) -> str:
+    """一句话中文简介：人工/AI 优先；都没有就留空，不放英文原文。"""
+    curated = load_curated().get(repo.full_name)
+    if curated:
+        return curated
+    return ai_summary(repo, cfg) or ""
+
+
+TOPIC_RE = re.compile(r'class="topic-tag[^"]*"[^>]*>\s*([^<]+?)\s*<')
+OG_RE = re.compile(r'<meta property="og:image" content="([^"]+)"')
+
+
+def fetch_repo_meta(repo: Repo) -> tuple[bytes | None, str, list[str]]:
+    """抓仓库页面，拿到它自己的社交预览图 + topics。任何一步失败都不致命。"""
+    try:
+        page = http_get(repo.url)
+    except RuntimeError as exc:
+        print(f"[warn] {repo.full_name} 页面抓取失败：{exc}", file=sys.stderr)
+        page = ""
+
+    image_url = ""
+    if m := OG_RE.search(page):
+        image_url = htmllib.unescape(m.group(1))
+    # 没设自定义预览时 GitHub 会返回组织头像，那种情况下换成标准生成的卡片
+    if not image_url or "avatars.githubusercontent.com" in image_url:
+        image_url = f"https://opengraph.githubassets.com/1/{repo.full_name}"
+
+    topics: list[str] = []
+    for topic in TOPIC_RE.findall(page):
+        if topic not in topics:
+            topics.append(topic)
+        if len(topics) >= 3:
+            break
+
+    image: bytes | None = None
+    content_type = "image/png"
+    try:
+        image, content_type = http_get_bytes(image_url)
+    except RuntimeError as exc:
+        print(f"[warn] {repo.full_name} 预览图下载失败：{exc}", file=sys.stderr)
+
+    return image, content_type, topics
+
+
+def format_caption(
+    repo: Repo, index: int, total: int, topics: list[str], cfg: Config
+) -> str:
+    lines = [f"<b>{index:02d}</b> / {total:02d} ｜ <b>{esc(repo.full_name)}</b>", ""]
+
+    if line := caption_line(repo, cfg):
+        lines += [esc(line), ""]
+
+    meta = []
+    if repo.language:
+        meta.append(f"<code>{esc(repo.language)}</code>")
+    meta.append(f"★ {repo.stars_total:,}")
+    if repo.stars_gained:
+        meta.append(f"今日 <b>+{repo.stars_gained:,}</b>")
+    lines.append(" · ".join(meta))
+
+    if topics:
+        lines.append("🏷 " + " ".join(f"#{esc(t)}" for t in topics))
+
+    lines += ["", f"每天 09:00 · {cfg.handle}"]
+    return "\n".join(lines)
+
+
+def repo_buttons(repo: Repo) -> list[list[dict]]:
+    return [
+        [
+            {"text": "📦 打开仓库", "url": repo.url},
+            {"text": "📊 今日榜单", "url": "https://github.com/trending"},
+        ]
+    ]
+
 
 
 # --------------------------------------------------------------------------
@@ -356,14 +450,22 @@ ERROR_HINTS = {
 
 
 def tg_api(cfg: Config, method: str, params: dict[str, str] | None = None) -> dict:
-    """调用 Telegram Bot API，返回 result 字段。失败抛出带中文提示的 RuntimeError。"""
+    """调用 Telegram Bot API（表单），返回 result 字段。"""
+    return _tg_post(
+        cfg,
+        method,
+        urllib.parse.urlencode(params or {}).encode("utf-8"),
+        "application/x-www-form-urlencoded",
+    )
+
+
+def _tg_post(cfg: Config, method: str, body: bytes, content_type: str) -> dict:
     url = f"{cfg.api_base}/bot{cfg.bot_token}/{method}"
-    data = urllib.parse.urlencode(params or {}).encode("utf-8")
 
     for attempt in range(3):
-        req = urllib.request.Request(url, data=data)
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": content_type})
         try:
-            with urllib.request.urlopen(req, timeout=20) as resp:
+            with urllib.request.urlopen(req, timeout=40) as resp:
                 return json.loads(resp.read().decode("utf-8", "replace")).get("result", {})
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", "replace")
@@ -392,6 +494,56 @@ def tg_api(cfg: Config, method: str, params: dict[str, str] | None = None) -> di
             time.sleep(2 * (attempt + 1))
 
     raise RuntimeError("Telegram 请求失败：重试次数用尽（可能持续被限流）")
+
+
+def tg_send_photo(
+    cfg: Config,
+    image: bytes,
+    caption: str,
+    buttons: list[list[dict]] | None = None,
+    content_type: str = "image/png",
+) -> dict:
+    """发一张图 + 图说（multipart，用标准库手搓）。返回 result（含 message_id）。"""
+    boundary = "----trending" + uuid.uuid4().hex
+    chunks: list[bytes] = []
+    ext = "jpg" if "jpeg" in content_type else "png"
+
+    def field(name: str, value: str) -> None:
+        chunks.append(
+            f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n'.encode()
+            + value.encode("utf-8")
+            + b"\r\n"
+        )
+
+    field("chat_id", cfg.chat_id)
+    field("caption", caption)
+    field("parse_mode", "HTML")
+    if buttons:
+        field("reply_markup", json.dumps({"inline_keyboard": buttons}, ensure_ascii=False))
+
+    chunks.append(
+        f'--{boundary}\r\nContent-Disposition: form-data; name="photo"; filename="preview.{ext}"\r\n'
+        f"Content-Type: {content_type}\r\n\r\n".encode()
+        + image
+        + b"\r\n"
+    )
+    chunks.append(f"--{boundary}--\r\n".encode())
+
+    return _tg_post(
+        cfg,
+        "sendPhoto",
+        b"".join(chunks),
+        f"multipart/form-data; boundary={boundary}",
+    )
+
+
+def tg_pin(cfg: Config, message_id: int) -> None:
+    tg_api(
+        cfg,
+        "pinChatMessage",
+        {"chat_id": cfg.chat_id, "message_id": str(message_id), "disable_notification": "true"},
+    )
+
 
 
 def send_telegram(cfg: Config, text: str) -> None:
@@ -441,6 +593,56 @@ def check_setup(cfg: Config) -> int:
 # 主流程
 # --------------------------------------------------------------------------
 
+MANUAL_TEXT = """👋 <b>欢迎订阅「GitHub 每日热门」</b>
+
+每天 09:00（北京时间），从 GitHub 当天趋势里挑 5 个真值得看的项目，
+用一句中文说清它到底解决什么问题。
+
+━━━━━━━━━━━━━━
+
+<b>📌 收录标准</b>
+· 只取当天 star 增速靠前的项目
+· 同一个项目 3 天内不重复推
+· 不收资源大全、不收刷星项目
+· 简介说人话，不复制 README
+
+<b>🧭 怎么用</b>
+· 点项目名直接进仓库
+· 每天一条图文，图上就是当天榜单
+· 这条消息长期置顶
+
+<b>⚠️ 说明</b>
+数据来自 github.com/trending，不是 GitHub 官方榜单。
+推荐不代表背书，用之前自己看一眼 LICENSE。"""
+
+
+def post_manual(cfg: Config) -> int:
+    result = tg_api(
+        cfg,
+        "sendMessage",
+        {
+            "chat_id": cfg.chat_id,
+            "text": MANUAL_TEXT,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": "true",
+        },
+    )
+    message_id = result.get("message_id")
+    print(f"✅ 手册已发送，message_id={message_id}")
+
+    try:
+        tg_pin(cfg, message_id)
+        print("📌 已置顶")
+    except RuntimeError as exc:
+        print(f"⚠️ 置顶失败（去频道里手动置顶一下）：{exc}")
+
+    chat = tg_api(cfg, "getChat", {"chat_id": cfg.chat_id})
+    username = chat.get("username") or ""
+    if username:
+        print(f"🔗 https://t.me/{username}/{message_id}")
+    return 0
+
+
 
 def load_dotenv(path: Path) -> None:
     """极简 .env 读取，只用于本地调试；已存在的环境变量优先。"""
@@ -458,6 +660,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="GitHub Trending → Telegram")
     parser.add_argument("--dry-run", action="store_true", help="只打印，不发送，也不写 state")
     parser.add_argument("--check", action="store_true", help="自检 token 与频道权限，并发一条测试消息")
+    parser.add_argument("--post-manual", action="store_true", help="发送并置顶频道手册")
     parser.add_argument("--limit", type=int, default=None, help="本次最多发几条")
     args = parser.parse_args(argv)
 
@@ -479,6 +682,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check:
         return check_setup(cfg)
+
+    if args.post_manual:
+        return post_manual(cfg)
 
     print(f"抓取 https://github.com/trending?since={cfg.since} ...", file=sys.stderr)
     try:
@@ -516,24 +722,47 @@ def main(argv: list[str] | None = None) -> int:
     sent = 0
     failed = 0
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    total = len(picked)
 
     if not cfg.dry_run and cfg.send_header:
         try:
-            send_telegram(cfg, format_header(cfg, len(picked)))
+            send_telegram(cfg, format_header(cfg, total))
             time.sleep(1)
         except RuntimeError as exc:
             print(f"⚠️ 标题发送失败，继续发正文：{exc}", file=sys.stderr)
 
-    for repo in picked:
-        message = format_message(repo, cfg)
+    for index, repo in enumerate(picked, 1):
+        image: bytes | None = None
+        content_type = "image/png"
+        topics: list[str] = []
+
+        if cfg.with_image:
+            image, content_type, topics = fetch_repo_meta(repo)
+
+        caption = format_caption(repo, index, total, topics, cfg)
+
         if cfg.dry_run:
             print("\n" + "─" * 50)
-            print(message)
+            print(caption)
+            print(
+                f"[图] {'有' if image else '无'} {content_type} "
+                f"{len(image) // 1024 if image else 0} KB",
+                file=sys.stderr,
+            )
+            if image:
+                preview_dir = ROOT / "preview"
+                preview_dir.mkdir(exist_ok=True)
+                ext = "jpg" if "jpeg" in content_type else "png"
+                (preview_dir / f"repo_{repo.name}.{ext}").write_bytes(image)
             posted[repo.full_name] = now
             sent += 1
             continue
+
         try:
-            send_telegram(cfg, message)
+            if image:
+                tg_send_photo(cfg, image, caption, repo_buttons(repo), content_type)
+            else:
+                send_telegram(cfg, caption)
             posted[repo.full_name] = now
             sent += 1
             print(f"✅ {repo.full_name}", file=sys.stderr)
@@ -541,6 +770,7 @@ def main(argv: list[str] | None = None) -> int:
             failed += 1
             print(f"❌ {repo.full_name}：{exc}", file=sys.stderr)
         time.sleep(3)  # 频道约 20 条/分钟，3 秒一条安全
+
 
     if not cfg.dry_run:
         save_state(posted)

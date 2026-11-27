@@ -35,8 +35,9 @@ jobs:
           MIN_STARS_GAINED: "50"
           DEDUP_DAYS: "3"
           TRENDING_SINCE: "daily"
-          SEND_HEADER: "false"
-          # 可选：填了才会用 AI 生成中文简介，不填就用仓库原文描述
+          WITH_IMAGE: "true"
+          CHANNEL_HANDLE: ${{ vars.CHANNEL_HANDLE }}
+          # 可选：不填就只显示项目名和数字，不显示英文原文
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_BASE_URL: ${{ vars.AI_BASE_URL }}
           AI_MODEL: ${{ vars.AI_MODEL }}

@@ -1,0 +1,7 @@
+{
+  "elementalsouls/Claude-BugHunter": "85 个漏洞挖掘技能，红队可以直接抄作业",
+  "obra/superpowers": "Agent 技能框架，一条命令装完",
+  "HKUDS/CLI-Anything": "让所有软件都能被 Agent 直接调用",
+  "jingyaogong/minimind": "两小时从零训出 64M 小模型",
+  "cursor/plugins": "Cursor 官方插件规范"
+}
