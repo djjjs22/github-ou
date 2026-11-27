@@ -332,46 +332,6 @@ def ai_intro(repo: Repo, cfg: Config) -> str | None:
     return text
 
 
-def ai_summary(repo: Repo, cfg: Config) -> str | None:
-    """生成一句话中文简介。任何失败都返回 None，由调用方回退到原描述。"""
-    if not cfg.ai_api_key:
-        return None
-    prompt = (
-        "下面是一个 GitHub 项目。用一句中文说明它是做什么的，不超过 40 个字。\n"
-        "要求：不要营销词，不要「这是一个」，不要加书名号，直接给内容。\n"
-        "如果信息不足以下判断，只输出：信息不足\n"
-        f"<repo>{repo.full_name}</repo>\n"
-        f"<description>{repo.description}</description>\n"
-        f"<language>{repo.language}</language>"
-    )
-    payload = json.dumps(
-        {
-            "model": cfg.ai_model,
-            "messages": [{"role": "user", "content": prompt}],
-            "max_tokens": 120,
-            "temperature": 0.3,
-        }
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        f"{cfg.ai_base_url}/chat/completions",
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {cfg.ai_api_key}",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        text = (data["choices"][0]["message"]["content"] or "").strip()
-    except Exception as exc:
-        print(f"[warn] AI 简介生成失败，回退原文：{exc}", file=sys.stderr)
-        return None
-    if not text or text == "信息不足" or len(text) > 80:
-        return None
-    return text
-
-
 # --------------------------------------------------------------------------
 # 消息组装
 # --------------------------------------------------------------------------
@@ -560,16 +520,6 @@ def format_caption(repo: Repo, index: int, total: int, cfg: Config) -> str:
     )
 
 
-def repo_buttons(repo: Repo) -> list[list[dict]]:
-    return [
-        [
-            {"text": "📦 打开仓库", "url": repo.url},
-            {"text": "📊 今日榜单", "url": "https://github.com/trending"},
-        ]
-    ]
-
-
-
 # --------------------------------------------------------------------------
 # Telegram
 # --------------------------------------------------------------------------
@@ -652,8 +602,9 @@ def tg_send_photo(
         )
 
     field("chat_id", cfg.chat_id)
-    field("caption", caption)
-    field("parse_mode", "HTML")
+    if caption:
+        field("caption", caption)
+        field("parse_mode", "HTML")
     if buttons:
         field("reply_markup", json.dumps({"inline_keyboard": buttons}, ensure_ascii=False))
 
@@ -907,9 +858,10 @@ def main(argv: list[str] | None = None) -> int:
 
         try:
             if image:
-                tg_send_photo(cfg, image, caption, repo_buttons(repo), content_type)
+                # 卡片自带全部信息，不再附图说和按钮，避免和模板内容重复
+                tg_send_photo(cfg, image, "", None, content_type)
             else:
-                send_telegram(cfg, caption)
+                send_telegram(cfg, format_caption(repo, index, total, cfg))
             posted[repo.full_name] = now
             sent += 1
             print(f"✅ {repo.full_name}", file=sys.stderr)
