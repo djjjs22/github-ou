@@ -29,16 +29,21 @@
     width:100%;height:100%;
     background:var(--card);
     border-radius:36px;
-    padding:56px var(--pad) 0;
+    padding:44px var(--pad) 0;
     display:flex;flex-direction:column;
     overflow:hidden;
   }
 
-  /* ── 顶部：大标题 + 右上 logo ── */
+  /* ── 顶部：今日热门徽章 + 绿横条 + 大标题 + 右上 logo ── */
   .head{flex:none}
+  .rule{
+    height:10px;background:#B5E6A0;border-radius:2px;
+    margin-bottom:26px;
+    clip-path:polygon(0 0,100% 0,calc(100% - 24px) 100%,0 100%);
+  }
   .title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:28px}
   .title{
-    font-size:70px;font-weight:800;line-height:1.18;
+    font-size:56px;font-weight:800;line-height:1.2;
     color:var(--ink);letter-spacing:-.015em;overflow-wrap:anywhere;
   }
   .logo{
@@ -101,6 +106,7 @@
   <article class="card">
 
     <header class="head">
+      <div class="rule"></div>
       <div class="title-row">
         <h1 class="title">{{repo}}</h1>
         <div class="logo">{{logo}}</div>
