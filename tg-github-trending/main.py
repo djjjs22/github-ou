@@ -60,7 +60,7 @@ class Config:
     since: str = "daily"  # daily | weekly | monthly
     limit: int = 5
     min_stars_today: int = 0
-    dedup_days: int = 3
+    dedup_days: int = 1
     send_header: bool = False
     dry_run: bool = False
     with_image: bool = True
@@ -101,7 +101,7 @@ class Config:
             limit=env_int("LIMIT", 5),
             # 保留旧名 MIN_STARS_TODAY 作为别名，避免已部署的人升级后悄悄失效
             min_stars_today=env_int("MIN_STARS_GAINED", env_int("MIN_STARS_TODAY", 0)),
-            dedup_days=env_int("DEDUP_DAYS", 3),
+            dedup_days=env_int("DEDUP_DAYS", 1),
             send_header=env_bool("SEND_HEADER", False),
             with_image=env_bool("WITH_IMAGE", True),
             handle=env("CHANNEL_HANDLE", "@github_ou"),
