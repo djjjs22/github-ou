@@ -423,6 +423,10 @@ def ai_intro(repo: Repo, cfg: Config) -> str | None:
     text = re.sub(r"(?<=[，。！？；：、])\s+(?=[\u4e00-\u9fa5])", "", text)
     if not text:
         return None
+    # 模型偶尔会用英文回答，这种直接当失败，交给翻译兜底
+    if not has_cjk(text):
+        print("[warn] AI 简介返回非中文，改走翻译兜底", file=sys.stderr)
+        return None
     if len(text) > 60:
         text = shorten_text(text, 52)
     return text
@@ -1376,6 +1380,7 @@ def main(argv: list[str] | None = None) -> int:
     failed = 0
     sent_ids: list[int] = []
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    date_label = datetime.now().strftime("%Y-%m-%d")
     total = len(picked)
     history, pins = load_state_extra()
 
