@@ -524,13 +524,14 @@ def _intro_text_uncached(repo: Repo, cfg: Config) -> str:
     if text := ai_intro(repo, cfg):
         return text
     desc = re.sub(r"\s+", " ", repo.description or "").strip()
-    if desc:
-        # README 原文常常是英文长句，只留第一句，别刷屏
-        first = re.split(r"(?<=[.!?。！？])\s", desc)[0]
+    if desc and has_cjk(desc):
+        # 中文描述才直接用，README 原文常常很长
+        first = re.split(r"(?<=[。！？])\s", desc)[0]
         if len(first) > 90:
             first = first[:88].rstrip() + "…"
         return f"{first} 具体用法见仓库 README。"
-    return "作者没有写简介，点开仓库看说明。"
+    # 英文描述对中文读者是噪音，正文里不显示，交给配图承载
+    return "这个项目没有中文简介，点开仓库看说明。"
 
 
 def history_entry(repo: Repo, topics: list[str], cfg: Config, at: str) -> dict:
@@ -557,26 +558,23 @@ def format_daily_pick(
     cfg: Config,
     peak: int = 0,
 ) -> str:
-    """置顶用的「今日最值得看的 1 个」。三行读完，不堆字段。"""
+    """置顶用的「今日最值得看的 1 个」。
+
+    Telegram 规范：置顶位是给"一眼看完"用的，最多 3 行正文 + 按钮。
+    """
     meta = f"{lang_badge(repo.language)} {esc(repo.language or '未知')}"
     if repo.stars_total:
         meta += f" · ⭐ {repo.stars_total:,}"
     if repo.stars_gained:
         meta += f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>"
-    if bar := heat_bar(repo.stars_gained, peak):
-        meta += f"　{bar}"
 
     lines = [
         "<b>📌 今日最值得看的 1 个</b>",
         f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>',
         meta,
     ]
-    if intro := short_intro(repo, cfg, limit=48):
+    if intro := short_intro(repo, cfg, limit=36):
         lines.append(intro)
-    lines.append(
-        f'<a href="{repo.url}">📦 打开仓库</a>　'
-        f'<a href="https://star-history.com/#{repo.full_name}&Date">📈 Star 趋势</a>'
-    )
     return "\n".join(lines)
 
 
@@ -724,14 +722,19 @@ def shorten_text(text: str, limit: int = 46) -> str:
     return text[:limit].rstrip(" ,，、") + "…"
 
 
-def short_intro(repo: Repo, cfg: Config, limit: int = 42) -> str:
-    """简介压缩成一句话，最多 limit 个字。
+def has_cjk(text: str) -> bool:
+    return any("\u4e00" <= ch <= "\u9fa5" for ch in text)
 
-    AI 简介直接用；AI 不可用时的 README 原文兜底会很长，截断成短句。
+
+def short_intro(repo: Repo, cfg: Config, limit: int = 40) -> str:
+    """简介压缩成一句话。
+
+    只保留中文简介：英文 README 原文对中文读者是噪音，而配图已经承载了
+    仓库自己的英文描述，所以纯英文直接不显示（见 format_post 的兜底）。
     """
     text = intro_text(repo, cfg).strip()
-    if len(text) <= limit:
-        return text
+    if not has_cjk(text):
+        return ""
     return shorten_text(text, limit)
 
 
@@ -758,7 +761,11 @@ def heat_bar(gained: int, peak: int) -> str:
 
 
 def format_post(repo: Repo, index: int, total: int, topics: list[str], cfg: Config) -> str:
-    """卡片信息翻译成 Telegram 富文本。压到 3 行，别给读者阅读压力。"""
+    """卡片信息翻译成 Telegram 富文本。
+
+    遵循 Telegram 的阅读密度：标题 + 一行指标 + 一句中文简介 + 标签，
+    最多 4 行；操作全部交给 inline 按钮，不在正文里堆链接。
+    """
     meta = f"{lang_badge(repo.language)} {esc(repo.language or '未知')}"
     if repo.stars_total:
         meta += f" · ⭐ {repo.stars_total:,}"
@@ -779,38 +786,38 @@ def format_post(repo: Repo, index: int, total: int, topics: list[str], cfg: Conf
         )
         lines.append(f"🏷 {chips}")
 
-    lines.append("")
-    lines.append(
-        f'<a href="{repo.url}">📦 打开仓库</a>　'
-        f'<a href="https://star-history.com/#{repo.full_name}&Date">📈 Star 趋势</a>'
-    )
-
     return "\n".join(lines)
 
 
 def format_caption(repo: Repo, topics: list[str], cfg: Config) -> str:
-    """图片消息的图说：和正文同结构，更短，总长 ≤1024。"""
+    """图片消息的图说：配图已经承载信息，图说只留标题和一句中文简介。"""
+    lines = [f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>']
+
     meta = f"{lang_badge(repo.language)} {esc(repo.language or '未知')}"
     if repo.stars_total:
         meta += f" · ⭐ {repo.stars_total:,}"
     if repo.stars_gained:
         meta += f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>"
+    lines.append(meta)
 
-    lines = [
-        f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>',
-        meta,
-    ]
-
-    if intro := short_intro(repo, cfg, limit=48):
+    if intro := short_intro(repo, cfg, limit=36):
         lines.append(intro)
 
-    if topics:
-        chips = "　".join(
-            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics[:3]
-        )
-        lines.append(f"🏷 {chips}")
-
     return "\n".join(lines).strip()
+
+
+def pick_buttons(repo: Repo, cfg: Config) -> list[list[dict]]:
+    """置顶精选的按钮。Telegram 规范：能点的就别写成文字链接。"""
+    return [
+        [
+            {"text": "📦 打开仓库", "url": repo.url},
+            {"text": "📈 Star 趋势", "url": f"https://star-history.com/#{repo.full_name}&Date"},
+        ],
+        [
+            {"text": "📊 今日榜单", "url": "https://github.com/trending"},
+            {"text": "🗳 投票", "url": f"https://t.me/{cfg.handle.lstrip('@')}"},
+        ],
+    ]
 
 
 def post_buttons(
@@ -963,8 +970,16 @@ def tg_unpin(cfg: Config, message_id: int) -> None:
     )
 
 
+def poll_label(repo: Repo) -> str:
+    """投票选项用短名，避免长 repo 名折行把投票撑得很高。"""
+    label = repo.name
+    if len(label) > 22:
+        label = label[:21] + "…"
+    return f"{lang_badge(repo.language)} {label}"
+
+
 def tg_send_poll(cfg: Config, question: str, options: list[str]) -> dict:
-    """发一个投票（匿名、多选关闭）。options 最多 10 个。"""
+    """发一个投票（匿名、单选）。options 最多 10 个。"""
     params = {
         "chat_id": cfg.chat_id,
         "question": question,
@@ -975,8 +990,13 @@ def tg_send_poll(cfg: Config, question: str, options: list[str]) -> dict:
     return tg_api(cfg, "sendPoll", params)
 
 
-def tg_edit_text(cfg: Config, message_id: int, text: str) -> dict:
-    """编辑已有消息（用来每天更新同一条置顶消息）。"""
+def tg_edit_text(
+    cfg: Config,
+    message_id: int,
+    text: str,
+    buttons: list[list[dict]] | None = None,
+) -> dict:
+    """编辑已有消息（用来每天更新同一条置顶消息，按钮也能一起换）。"""
     params = {
         "chat_id": cfg.chat_id,
         "message_id": str(message_id),
@@ -984,6 +1004,8 @@ def tg_edit_text(cfg: Config, message_id: int, text: str) -> dict:
         "parse_mode": "HTML",
         "disable_web_page_preview": "true",
     }
+    if buttons:
+        params["reply_markup"] = json.dumps({"inline_keyboard": buttons}, ensure_ascii=False)
     return tg_api(cfg, "editMessageText", params)
 
 
@@ -1197,19 +1219,20 @@ def run_extras_only(cfg: Config, window_hours: int = 24) -> int:
     peak = max((r.stars_gained for r in repos), default=0)
     _, _, topics = fetch_repo_meta(pick, with_image=False)
     pick_text = format_daily_pick(pick, topics, cfg, peak)
+    pick_btns = pick_buttons(pick, cfg)
     if pin_id := pins.get("daily_pick"):
         try:
-            tg_edit_text(cfg, pin_id, pick_text)
+            tg_edit_text(cfg, pin_id, pick_text, pick_btns)
             print("✅ 已更新置顶精选", file=sys.stderr)
         except RuntimeError:
-            res = send_telegram(cfg, pick_text)
+            res = send_telegram(cfg, pick_text, pick_btns)
             new_id = res.get("message_id")
             if new_id:
                 tg_pin(cfg, new_id)
                 pins["daily_pick"] = new_id
             print("♻️ 置顶重建", file=sys.stderr)
     else:
-        res = send_telegram(cfg, pick_text)
+        res = send_telegram(cfg, pick_text, pick_btns)
         new_id = res.get("message_id")
         if new_id:
             tg_pin(cfg, new_id)
@@ -1221,8 +1244,8 @@ def run_extras_only(cfg: Config, window_hours: int = 24) -> int:
         try:
             tg_send_poll(
                 cfg,
-                "今天哪个项目最香？",
-                [r.full_name for r in repos[: max(2, cfg.poll_options)]],
+                "今天哪个最香？",
+                [poll_label(r) for r in repos[: max(2, cfg.poll_options)]],
             )
             print("🗳 投票已发出", file=sys.stderr)
         except RuntimeError as exc:
@@ -1413,20 +1436,21 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 pick = pick_best(picked)
                 pick_text = format_daily_pick(pick, metas[picked.index(pick)], cfg, peak)
+                pick_btns = pick_buttons(pick, cfg)
                 if pin_id := pins.get("daily_pick"):
                     try:
-                        tg_edit_text(cfg, pin_id, pick_text)
+                        tg_edit_text(cfg, pin_id, pick_text, pick_btns)
                         print("✅ 已更新置顶精选", file=sys.stderr)
                     except RuntimeError:
                         # 置顶消息太旧或已被删，重新发一条并置顶
-                        res = send_telegram(cfg, pick_text)
+                        res = send_telegram(cfg, pick_text, pick_btns)
                         new_id = res.get("message_id")
                         if new_id:
                             tg_pin(cfg, new_id)
                             pins["daily_pick"] = new_id
                         print("♻️ 置顶重建", file=sys.stderr)
                 else:
-                    res = send_telegram(cfg, pick_text)
+                    res = send_telegram(cfg, pick_text, pick_btns)
                     new_id = res.get("message_id")
                     if new_id:
                         tg_pin(cfg, new_id)
@@ -1437,9 +1461,9 @@ def main(argv: list[str] | None = None) -> int:
 
         if cfg.send_poll and len(picked) >= 2:
             try:
-                # 选项太多会让投票拉得很长，默认只取前几个
-                options = [r.full_name for r in picked[: max(2, cfg.poll_options)]]
-                tg_send_poll(cfg, "今天哪个项目最香？", options)
+                # Telegram 投票选项超过 5 个就会撑得很高，默认只给前几个
+                options = [poll_label(r) for r in picked[: max(2, cfg.poll_options)]]
+                tg_send_poll(cfg, "今天哪个最香？", options)
                 print("🗳 投票已发出", file=sys.stderr)
             except RuntimeError as exc:
                 print(f"[warn] 投票失败：{exc}", file=sys.stderr)

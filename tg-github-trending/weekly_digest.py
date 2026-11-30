@@ -58,7 +58,7 @@ def looks_like_ai(name: str, item: dict) -> bool:
 
 
 def format_top_list(rows: list[tuple[str, dict]], limit: int, label: str) -> str:
-    """带 emoji 徽章和热度条的清单，一屏能扫完。"""
+    """带 emoji 徽章和热度条的清单。Telegram 规范：每项最多 3 行。"""
     peak = max((int(i.get("gained") or 0) for _, i in rows), default=0)
     lines = [f"<b>{label}</b>", ""]
     for i, (name, item) in enumerate(rows[:limit], 1):
@@ -68,23 +68,20 @@ def format_top_list(rows: list[tuple[str, dict]], limit: int, label: str) -> str
         topics = item.get("topics") or []
         badge = bot.lang_badge(lang)
         bar = bot.heat_bar(gained, peak)
+
         head = f"{i}. <a href=\"{item.get('url', '')}\"><b>{bot.esc(name)}</b></a>"
         if bar:
             head += f"　{bar}"
         lines.append(head)
+
         meta = f"　　{badge} {bot.esc(lang)} · ⭐ {total:,}"
         if gained:
             meta += f" · <b>+{gained:,}</b>"
         lines.append(meta)
-        if topics:
-            chips = "　".join(
-                f'<a href="https://github.com/topics/{bot.esc(t)}">#{bot.esc(t)}</a>'
-                for t in topics[:3]
-            )
-            lines.append(f"　　🏷 {chips}")
+
         intro = str(item.get("intro") or "").strip()
         if intro:
-            lines.append(f"　　📖 {bot.esc(bot.shorten_text(intro, 46))}")
+            lines.append(f"　　📖 {bot.esc(bot.shorten_text(intro, 40))}")
         lines.append("")
     return "\n".join(lines).rstrip()
 
