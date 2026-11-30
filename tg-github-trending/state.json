@@ -1,4 +1,122 @@
 {
+  "history": {
+    "Jakeschincariol/instagram-agent-skill": {
+      "at": "2026-11-30T09:17:27+00:00",
+      "gained": 6697,
+      "intro": "",
+      "language": "Python",
+      "topics": [],
+      "total": 10507,
+      "url": "https://github.com/Jakeschincariol/instagram-agent-skill"
+    },
+    "Nutlope/hallmark": {
+      "at": "2026-11-30T09:17:27+00:00",
+      "gained": 21544,
+      "intro": "",
+      "language": "CSS",
+      "topics": [],
+      "total": 63232,
+      "url": "https://github.com/Nutlope/hallmark"
+    },
+    "anthropics/skills": {
+      "at": "2026-11-30T09:17:27+00:00",
+      "gained": 18120,
+      "intro": "用于存放智能体技能的公开仓库",
+      "language": "Python",
+      "topics": [
+        "agent-skills"
+      ],
+      "total": 202511,
+      "url": "https://github.com/anthropics/skills"
+    },
+    "cloudflare/security-audit-skill": {
+      "at": "2026-11-30T09:17:27+00:00",
+      "gained": 27928,
+      "intro": "多阶段安全审计的编码智能体技能，产出可独立验证的机器可读结果",
+      "language": "JavaScript",
+      "topics": [],
+      "total": 80277,
+      "url": "https://github.com/cloudflare/security-audit-skill"
+    },
+    "dream-num/univer": {
+      "at": "2026-11-30T09:17:27+00:00",
+      "gained": 1068,
+      "intro": "",
+      "language": "TypeScript",
+      "topics": [
+        "excel",
+        "spreadsheet",
+        "xlsx"
+      ],
+      "total": 32195,
+      "url": "https://github.com/dream-num/univer"
+    },
+    "kajisho5/ffmpeg-skill": {
+      "at": "2026-11-30T09:17:27+00:00",
+      "gained": 3016,
+      "intro": "",
+      "language": "Python",
+      "topics": [
+        "audio-processing",
+        "captions",
+        "ffmpeg"
+      ],
+      "total": 12816,
+      "url": "https://github.com/kajisho5/ffmpeg-skill"
+    },
+    "milind-soni/OpenMausBot": {
+      "at": "2026-11-30T09:17:27+00:00",
+      "gained": 22104,
+      "intro": "",
+      "language": "TypeScript",
+      "topics": [
+        "ai-agents",
+        "claude-code",
+        "codex"
+      ],
+      "total": 29194,
+      "url": "https://github.com/milind-soni/OpenMausBot"
+    },
+    "obsidianmd/obsidian-skills": {
+      "at": "2026-11-30T09:17:27+00:00",
+      "gained": 1465,
+      "intro": "",
+      "language": "Shell",
+      "topics": [
+        "claude",
+        "codex",
+        "obsidian"
+      ],
+      "total": 55170,
+      "url": "https://github.com/obsidianmd/obsidian-skills"
+    },
+    "pingdotgg/t3code": {
+      "at": "2026-11-30T09:17:27+00:00",
+      "gained": 52556,
+      "intro": "",
+      "language": "TypeScript",
+      "topics": [
+        "agent-orchestration",
+        "agents",
+        "ai"
+      ],
+      "total": 84409,
+      "url": "https://github.com/pingdotgg/t3code"
+    },
+    "thedotmack/claude-mem": {
+      "at": "2026-11-30T09:17:27+00:00",
+      "gained": 16982,
+      "intro": "它让 AI 助手记住上次会话做过的事，并在下次自动补上相关背景，避免每次重新交代上下文。",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-memory"
+      ],
+      "total": 120736,
+      "url": "https://github.com/thedotmack/claude-mem"
+    }
+  },
   "pins": {
     "daily_pick": 181
   },
@@ -6,25 +124,35 @@
     "ChromeDevTools/chrome-devtools-mcp": "2026-11-30T06:13:55+00:00",
     "GoogleChrome/modern-web-guidance-src": "2026-11-30T06:13:55+00:00",
     "HKUDS/CLI-Anything": "2026-11-30T05:48:31+00:00",
+    "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
+    "Nutlope/hallmark": "2026-11-30T09:17:27+00:00",
     "Tracer-Cloud/opensre": "2026-11-29T08:10:51+00:00",
     "XiaoYouChR/Ghost-Downloader-3": "2026-11-29T08:10:51+00:00",
     "ag-ui-protocol/ag-ui": "2026-11-30T06:13:55+00:00",
     "alibaba/open-code-review": "2026-11-30T06:13:55+00:00",
+    "anthropics/skills": "2026-11-30T09:17:27+00:00",
     "backnotprop/plannotator": "2026-11-30T06:13:55+00:00",
     "cathrynlavery/diagram-design": "2026-11-30T05:48:31+00:00",
+    "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
     "cursor/plugins": "2026-11-30T05:48:31+00:00",
+    "dream-num/univer": "2026-11-30T09:17:27+00:00",
     "elementalsouls/Claude-BugHunter": "2026-11-30T05:48:31+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
     "google-labs-code/stitch-skills": "2026-11-29T08:10:51+00:00",
     "jingyaogong/minimind": "2026-11-30T05:48:31+00:00",
+    "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
     "meta/astryx": "2026-11-30T06:13:55+00:00",
+    "milind-soni/OpenMausBot": "2026-11-30T09:17:27+00:00",
     "mjmirza/app-store-compliance": "2026-11-29T08:10:51+00:00",
     "mvanhorn/last30days-skill": "2026-11-30T05:48:31+00:00",
     "n8n-io/nod": "2026-11-30T06:13:55+00:00",
     "nginx/nginx": "2026-11-30T05:48:31+00:00",
     "obra/superpowers": "2026-11-30T05:48:31+00:00",
+    "obsidianmd/obsidian-skills": "2026-11-30T09:17:27+00:00",
     "openvinotoolkit/openvino": "2026-11-30T05:48:31+00:00",
+    "pingdotgg/t3code": "2026-11-30T09:17:27+00:00",
     "pookjw/HermesEnabler": "2026-11-30T06:13:55+00:00",
+    "thedotmack/claude-mem": "2026-11-30T09:17:27+00:00",
     "toeverything/AFFiNE": "2026-11-29T08:10:51+00:00",
     "tradermonty/claude-trading-skills": "2026-11-30T06:13:55+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
