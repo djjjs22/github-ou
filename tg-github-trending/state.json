@@ -1,4 +1,7 @@
 {
+  "pins": {
+    "daily_pick": 181
+  },
   "posted": {
     "ChromeDevTools/chrome-devtools-mcp": "2026-11-30T06:13:55+00:00",
     "GoogleChrome/modern-web-guidance-src": "2026-11-30T06:13:55+00:00",
