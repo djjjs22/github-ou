@@ -8,5 +8,8 @@
   "nginx/nginx": "NGINX 官方开源仓库。这个反向代理和 Web 服务器承担了大量站点的入口流量、负载均衡和静态资源分发，配置简单、内存占用低。仓库存放的是源码本体，想读实现细节或者自己编译，都从这份代码开始。",
   "openvinotoolkit/openvino": "Intel 开源的推理优化与部署工具包。它能把训练好的模型转换、量化和压缩，再跑在 CPU、核显和神经加速棒上，让同一份模型在本地设备上跑得更快。适合要在终端部署 AI、又不想依赖云端 GPU 的场景。",
   "cathrynlavery/diagram-design": "给 AI 编程工具用的一套图表设计规范，覆盖 52 种图表类型，输出自包含的 HTML 加 SVG，不依赖 Mermaid。它解决的痛点是 AI 画的架构图常常线条杂乱、阴影堆叠，用它生成出来的图更接近正式出版物里的样子。",
-  "mvanhorn/last30days-skill": "一个让 AI 跨平台做调研的技能。它会同时检索 Reddit、X、YouTube、Hacker News、Polymarket 和网页，把最近三十天的讨论抓回来，再整理成一份带出处的摘要。适合在动手做选题或决策之前，先摸清一个话题的风向。"
+  "mvanhorn/last30days-skill": "一个让 AI 跨平台做调研的技能。它会同时检索 Reddit、X、YouTube、Hacker News、Polymarket 和网页，把最近三十天的讨论抓回来，再整理成一份带出处的摘要。适合在动手做选题或决策之前，先摸清一个话题的风向。",
+  "n8n-io/nod": "跑在自己电脑上的开源个人助理，能直接操作浏览器替你办事：追发票、约通话、取消试用。",
+  "pookjw/HermesEnabler": "让任意 Apple Watch 用上爱马仕表盘的越狱插件。",
+  "we-promise/sure": "面向个人和家庭的开源记账应用，管理支出、预算和净资产。"
 }

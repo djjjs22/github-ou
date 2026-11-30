@@ -371,25 +371,48 @@ def ai_complete(prompt: str, cfg: Config, max_tokens: int = 400, temperature: fl
     return (data["choices"][0]["message"]["content"] or "").strip()
 
 
+def ai_translate(text: str, cfg: Config) -> str | None:
+    """把一句英文描述翻成中文短句，用于没有中文简介的兜底。"""
+    if not cfg.ai_api_key or not text.strip():
+        return None
+    prompt = (
+        "把下面这段 GitHub 项目描述翻译成一句中文，用于频道卡片。\n"
+        "要求：\n"
+        "1. 只译核心功能，40 字以内，一句话说完\n"
+        "2. 不要保留英文，不要加「这是」「该项目」这类开头\n"
+        "3. 不要营销腔，只输出译文本身\n"
+        f"<text>{text[:300]}</text>"
+    )
+    try:
+        out = ai_complete(prompt, cfg, max_tokens=400, temperature=0.2)
+    except Exception as exc:  # noqa: BLE001 - 翻译失败不该拖垮推送
+        print(f"[warn] AI 翻译失败：{exc}", file=sys.stderr)
+        return None
+    out = re.sub(r"\s+", " ", out).strip().strip("「」“”\"'")
+    out = re.sub(r"(?<=[\u4e00-\u9fa5])\s+(?=[\u4e00-\u9fa5])", "", out)
+    if not out or not has_cjk(out):
+        return None
+    return out[:60]
+
+
 def ai_intro(repo: Repo, cfg: Config) -> str | None:
-    """80–110 字中文简介，给卡片用。提示词对齐 templates/PROMPTS.md。"""
+    """一句话中文简介（30–45 字），给卡片用。"""
     if not cfg.ai_api_key:
         return None
     prompt = (
-        "你是「GitHub 每日热门」频道的编辑。为下面这个仓库写一段中文简介，用于频道卡片。\n"
+        "你是「GitHub 每日热门」频道的编辑。用一句中文说清下面这个仓库是干什么的。\n"
         "要求：\n"
-        "1. 一句话说清「这个项目解决什么问题」，不要罗列功能清单\n"
-        "2. 80–110 字，控制在 4 行以内\n"
+        "1. 30–45 字，一句话，能一行放下\n"
+        "2. 说「它解决什么问题」，不要罗列功能\n"
         "3. 说人话，不复制 README 的营销腔，不堆形容词\n"
-        "4. 开头先说它是什么、能干什么，再说怎么用、省了什么\n"
-        "5. 不用「赋能」「一站式」「颠覆」这类词\n"
-        "6. 只输出正文，不要标题、不要引号、不要换行\n"
+        "4. 不用「赋能」「一站式」「颠覆」这类词\n"
+        "5. 只输出正文，不要标题、不要引号、不要换行\n"
         f"<repo>{repo.full_name}</repo>\n"
         f"<description>{(repo.description or '')[:300]}</description>\n"
         f"<language>{repo.language}</language>"
     )
     try:
-        text = ai_complete(prompt, cfg, max_tokens=1500, temperature=0.4)
+        text = ai_complete(prompt, cfg, max_tokens=300, temperature=0.4)
     except Exception as exc:  # noqa: BLE001 - 网络/额度问题都不该拖垮推送
         print(f"[warn] AI 简介生成失败：{exc}", file=sys.stderr)
         return None
@@ -400,11 +423,8 @@ def ai_intro(repo: Repo, cfg: Config) -> str | None:
     text = re.sub(r"(?<=[，。！？；：、])\s+(?=[\u4e00-\u9fa5])", "", text)
     if not text:
         return None
-    if len(text) > 150:
-        # 超长时按句号截到 150 字以内，而不是整条丢弃
-        cut = text[:150]
-        idx = max(cut.rfind("。"), cut.rfind("！"), cut.rfind("？"))
-        text = cut[: idx + 1] if idx >= 40 else cut
+    if len(text) > 60:
+        text = shorten_text(text, 52)
     return text
 
 
@@ -523,15 +543,24 @@ def _intro_text_uncached(repo: Repo, cfg: Config) -> str:
         return curated
     if text := ai_intro(repo, cfg):
         return text
+
     desc = re.sub(r"\s+", " ", repo.description or "").strip()
-    if desc and has_cjk(desc):
-        # 中文描述才直接用，README 原文常常很长
+    if not desc:
+        return ""
+
+    if has_cjk(desc):
+        # 中文描述直接摘第一句
         first = re.split(r"(?<=[。！？])\s", desc)[0]
         if len(first) > 90:
             first = first[:88].rstrip() + "…"
-        return f"{first} 具体用法见仓库 README。"
-    # 英文描述对中文读者是噪音，正文里不显示，交给配图承载
-    return "这个项目没有中文简介，点开仓库看说明。"
+        return first
+
+    # 英文描述：摘首句翻译成中文，比显示原文或写「没有中文简介」都有用
+    first = re.split(r"(?<=[.!?])\s", desc)[0]
+    if translated := ai_translate(first, cfg):
+        return translated
+    # 翻译也失败就不显示简介行，别用废话占位置
+    return ""
 
 
 def history_entry(repo: Repo, topics: list[str], cfg: Config, at: str) -> dict:
