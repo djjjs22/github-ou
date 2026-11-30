@@ -1,0 +1,57 @@
+name: GitHub Weekly Digest → Telegram
+
+on:
+  schedule:
+    # UTC 周一 02:00 = 北京时间周一 10:00，跑一周的 Top 清单 + AI 专题 + 资源包
+    - cron: "0 2 * * 1"
+    # 备用：北京时间 10:20，避免主调度漏跑
+    - cron: "20 2 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write # 需要回写 state.json 里的置顶消息 id
+
+concurrency:
+  group: weekly-digest-to-telegram
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: tg-github-trending
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装中文字体
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+
+      - name: 生成并发送周报
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WEEKLY_TOP: "10"
+          WEEKLY_AI_TOP: "6"
+        run: python weekly_digest.py
+
+      - name: 回写状态
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          if [ -n "$(git status --porcelain tg-github-trending/state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add tg-github-trending/state.json
+            git commit -m "chore: 更新周报置顶记录"
+            git push
+          else
+            echo "state.json 没有变化"
+          fi

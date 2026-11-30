@@ -67,6 +67,11 @@ class Config:
     handle: str = "@github_ou"
     manual_link: str = ""
     site_base_url: str = ""
+    # 运营增强项
+    send_poll: bool = True      # 每天一条「今天哪个项目最香」投票
+    pin_pick: bool = True       # 置顶「今日最值得看的 1 个」
+    weekly_top: int = 10        # 每周 Top N 清单
+    weekly_ai_top: int = 6      # AI 工具专题条数
     # 可选：用 OpenAI 兼容接口生成中文一句话简介，不填就用仓库原文描述
     ai_api_key: str = ""
     ai_base_url: str = "https://api.openai.com/v1"
@@ -107,6 +112,10 @@ class Config:
             handle=env("CHANNEL_HANDLE", "@github_ou"),
             manual_link=env("MANUAL_LINK"),
             site_base_url=env("SITE_BASE_URL"),
+            send_poll=env_bool("SEND_POLL", True),
+            pin_pick=env_bool("PIN_PICK", True),
+            weekly_top=env_int("WEEKLY_TOP", 10),
+            weekly_ai_top=env_int("WEEKLY_AI_TOP", 6),
             ai_api_key=env("AI_API_KEY"),
             ai_base_url=env("AI_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
             ai_model=env("AI_MODEL", "gpt-4o-mini"),
@@ -264,7 +273,31 @@ def load_state() -> dict[str, str]:
         return {}
 
 
-def save_state(posted: dict[str, str]) -> None:
+def load_state_extra() -> tuple[dict[str, dict], dict[str, int]]:
+    """读 state.json 里的历史明细和置顶消息 id。
+
+    history: {full_name: {at, gained, total, topics, url, language, intro}}
+    pins:    {"daily": message_id, "weekly": message_id}
+    """
+    if not STATE_FILE.exists():
+        return {}, {}
+    try:
+        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {}, {}
+    history = data.get("history")
+    pins = data.get("pins")
+    return (
+        history if isinstance(history, dict) else {},
+        {k: int(v) for k, v in pins.items() if isinstance(v, int)} if isinstance(pins, dict) else {},
+    )
+
+
+def save_state(
+    posted: dict[str, str],
+    history: dict[str, dict] | None = None,
+    pins: dict[str, int] | None = None,
+) -> None:
     cutoff = datetime.now(timezone.utc) - timedelta(days=STATE_TTL_DAYS)
     kept: dict[str, str] = {}
     for key, stamp in posted.items():
@@ -273,8 +306,23 @@ def save_state(posted: dict[str, str]) -> None:
                 kept[key] = stamp
         except ValueError:
             continue
+    payload: dict = {"posted": kept}
+    if history:
+        # 明细只留 30 天，够做周报即可
+        hist_cutoff = datetime.now(timezone.utc) - timedelta(days=30)
+        kept_hist: dict[str, dict] = {}
+        for key, item in history.items():
+            try:
+                at = datetime.fromisoformat(str(item.get("at", "")))
+            except ValueError:
+                continue
+            if at >= hist_cutoff:
+                kept_hist[key] = item
+        payload["history"] = kept_hist
+    if pins:
+        payload["pins"] = pins
     STATE_FILE.write_text(
-        json.dumps({"posted": kept}, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
 
@@ -422,8 +470,19 @@ def logo_text(owner: str) -> str:
     return f"{line1}<br>{line2}" if line2 else line1
 
 
+_INTRO_CACHE: dict[str, str] = {}
+
+
 def intro_text(repo: Repo, cfg: Config) -> str:
     """卡片里的简介：手写 > AI > README 原文兜底。目标 80–110 字。"""
+    if repo.full_name in _INTRO_CACHE:
+        return _INTRO_CACHE[repo.full_name]
+    text = _intro_text_uncached(repo, cfg)
+    _INTRO_CACHE[repo.full_name] = text
+    return text
+
+
+def _intro_text_uncached(repo: Repo, cfg: Config) -> str:
     if curated := load_curated().get(repo.full_name):
         return curated
     if text := ai_intro(repo, cfg):
@@ -432,6 +491,49 @@ def intro_text(repo: Repo, cfg: Config) -> str:
     if desc:
         return f"{desc} 开源项目，具体用法见仓库 README。"
     return "作者没有提供简介，点开仓库能看到完整说明。"
+
+
+def history_entry(repo: Repo, topics: list[str], cfg: Config, at: str) -> dict:
+    """记一条发送明细，周报/清单要用。"""
+    return {
+        "at": at,
+        "gained": repo.stars_gained,
+        "total": repo.stars_total,
+        "topics": topics[:5],
+        "language": repo.language,
+        "intro": intro_text(repo, cfg),
+        "url": repo.url,
+    }
+
+
+def pick_best(picked: list[Repo]) -> Repo:
+    """挑「今日最值得看的 1 个」：优先今日 star 增量，其次总 star。"""
+    return max(picked, key=lambda r: (r.stars_gained, r.stars_total))
+
+
+def format_daily_pick(repo: Repo, topics: list[str], cfg: Config) -> str:
+    """置顶用的「今日最值得看的 1 个」。"""
+    lines = [
+        "<b>📌 今日最值得看的 1 个</b>",
+        "",
+        f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>',
+        "",
+        f"💻 {esc(repo.language or '未知')} · ⭐ {repo.stars_total:,}"
+        + (f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
+    ]
+    if topics:
+        chips = "　".join(
+            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics[:3]
+        )
+        lines.append(f"🏷 {chips}")
+    if intro := intro_text(repo, cfg):
+        lines += ["", f"<blockquote>{esc(intro)}</blockquote>"]
+    lines.append("")
+    lines.append(
+        f'<a href="{repo.url}">📦 打开仓库</a>　'
+        f'<a href="https://star-history.com/#{repo.full_name}&Date">📈 Star 趋势</a>'
+    )
+    return "\n".join(lines)
 
 
 def build_card(repo: Repo, topics: list[str], cfg: Config) -> dict:
@@ -748,6 +850,73 @@ def tg_pin(cfg: Config, message_id: int) -> None:
     )
 
 
+def tg_unpin(cfg: Config, message_id: int) -> None:
+    """取消某条置顶。只针对我们自己钉的那一条，不动用户置顶。"""
+    tg_api(
+        cfg,
+        "unpinChatMessage",
+        {"chat_id": cfg.chat_id, "message_id": str(message_id)},
+    )
+
+
+def tg_send_poll(cfg: Config, question: str, options: list[str]) -> dict:
+    """发一个投票（匿名、多选关闭）。options 最多 10 个。"""
+    params = {
+        "chat_id": cfg.chat_id,
+        "question": question,
+        "options": json.dumps(options[:10], ensure_ascii=False),
+        "is_anonymous": "true",
+        "disable_web_page_preview": "true",
+    }
+    return tg_api(cfg, "sendPoll", params)
+
+
+def tg_edit_text(cfg: Config, message_id: int, text: str) -> dict:
+    """编辑已有消息（用来每天更新同一条置顶消息）。"""
+    params = {
+        "chat_id": cfg.chat_id,
+        "message_id": str(message_id),
+        "text": text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": "true",
+    }
+    return tg_api(cfg, "editMessageText", params)
+
+
+def tg_send_document(
+    cfg: Config, filename: str, content: bytes, caption: str = ""
+) -> dict:
+    """发一个文档附件（multipart）。"""
+    boundary = "----trendingdoc" + uuid.uuid4().hex
+    chunks: list[bytes] = []
+
+    def field(name: str, value: str) -> None:
+        chunks.append(
+            f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n'.encode()
+            + value.encode("utf-8")
+            + b"\r\n"
+        )
+
+    field("chat_id", cfg.chat_id)
+    if caption:
+        field("caption", caption)
+        field("parse_mode", "HTML")
+    chunks.append(
+        f'--{boundary}\r\nContent-Disposition: form-data; name="document"; '
+        f'filename="{filename}"\r\nContent-Type: application/markdown\r\n\r\n'.encode()
+        + content
+        + b"\r\n"
+    )
+    chunks.append(f"--{boundary}--\r\n".encode())
+
+    return _tg_post(
+        cfg,
+        "sendDocument",
+        b"".join(chunks),
+        f"multipart/form-data; boundary={boundary}",
+    )
+
+
 
 def send_telegram(
     cfg: Config, text: str, buttons: list[list[dict]] | None = None
@@ -877,12 +1046,90 @@ def load_dotenv(path: Path) -> None:
         os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
 
+def run_extras_only(cfg: Config, window_hours: int = 24) -> int:
+    """只补运营件（置顶精选 + 投票），不重复发项目。
+
+    用于：当天项目已经发过了，想补置顶或补投票时。
+    """
+    posted = load_state()
+    history, pins = load_state_extra()
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=window_hours)
+
+    # 最近发过的项目名
+    recent: list[str] = []
+    for name, stamp in posted.items():
+        try:
+            if datetime.fromisoformat(stamp) >= cutoff:
+                recent.append(name)
+        except ValueError:
+            continue
+    if not recent:
+        print(f"最近 {window_hours} 小时没有推送记录，先跑一次常规推送", file=sys.stderr)
+        return 0
+
+    # 从各周期榜单里把增量数据补回来
+    repo_map: dict[str, Repo] = {}
+    for since in ("daily", "weekly", "monthly"):
+        try:
+            for r in fetch_trending(since):
+                repo_map.setdefault(r.full_name, r)
+        except RuntimeError as exc:
+            print(f"[warn] {since} 榜单抓取失败：{exc}", file=sys.stderr)
+
+    repos: list[Repo] = []
+    for name in recent:
+        repos.append(repo_map.get(name, Repo(*name.split("/", 1))))
+    repos.sort(key=lambda r: (r.stars_gained, r.stars_total), reverse=True)
+
+    print(f"最近推送 {len(repos)} 个项目", file=sys.stderr)
+
+    if cfg.dry_run:
+        for r in repos:
+            print(f"  {r.full_name}  +{r.stars_gained}")
+        return 0
+
+    # 置顶精选
+    pick = pick_best(repos)
+    _, _, topics = fetch_repo_meta(pick, with_image=False)
+    pick_text = format_daily_pick(pick, topics, cfg)
+    if pin_id := pins.get("daily_pick"):
+        try:
+            tg_edit_text(cfg, pin_id, pick_text)
+            print("✅ 已更新置顶精选", file=sys.stderr)
+        except RuntimeError:
+            res = send_telegram(cfg, pick_text)
+            new_id = res.get("message_id")
+            if new_id:
+                tg_pin(cfg, new_id)
+                pins["daily_pick"] = new_id
+            print("♻️ 置顶重建", file=sys.stderr)
+    else:
+        res = send_telegram(cfg, pick_text)
+        new_id = res.get("message_id")
+        if new_id:
+            tg_pin(cfg, new_id)
+            pins["daily_pick"] = new_id
+        print("📌 已置顶今日精选", file=sys.stderr)
+
+    # 投票
+    if cfg.send_poll and len(repos) >= 2:
+        try:
+            tg_send_poll(cfg, "今天哪个项目最香？", [r.full_name for r in repos[:10]])
+            print("🗳 投票已发出", file=sys.stderr)
+        except RuntimeError as exc:
+            print(f"[warn] 投票失败：{exc}", file=sys.stderr)
+
+    save_state(posted, history, pins)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="GitHub Trending → Telegram")
     parser.add_argument("--dry-run", action="store_true", help="只打印，不发送，也不写 state")
     parser.add_argument("--check", action="store_true", help="自检 token 与频道权限，并发一条测试消息")
     parser.add_argument("--post-manual", action="store_true", help="发送并置顶频道手册")
     parser.add_argument("--limit", type=int, default=None, help="本次最多发几条")
+    parser.add_argument("--extras-only", action="store_true", help="只补置顶精选和投票，不发新项目")
     args = parser.parse_args(argv)
 
     load_dotenv(ROOT / ".env")
@@ -906,6 +1153,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.post_manual:
         return post_manual(cfg)
+
+    if args.extras_only:
+        return run_extras_only(cfg)
 
     posted = load_state()
     picked: list[Repo] = []
@@ -954,8 +1204,10 @@ def main(argv: list[str] | None = None) -> int:
 
     sent = 0
     failed = 0
+    sent_ids: list[int] = []
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     total = len(picked)
+    history, pins = load_state_extra()
 
     if not cfg.dry_run and cfg.send_header:
         try:
@@ -1011,6 +1263,7 @@ def main(argv: list[str] | None = None) -> int:
             if image:
                 print(f"[图] 有 {len(image) // 1024} KB", file=sys.stderr)
             posted[repo.full_name] = now
+            history[repo.full_name] = history_entry(repo, topics, cfg, now)
             sent += 1
             continue
 
@@ -1022,18 +1275,55 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 result = send_telegram(cfg, text, buttons)
             posted[repo.full_name] = now
+            history[repo.full_name] = history_entry(repo, topics, cfg, now)
             sent += 1
             if message_id := result.get("message_id"):
                 tg_react(cfg, message_id)
+                sent_ids.append(message_id)
             print(f"✅ {repo.full_name}", file=sys.stderr)
         except RuntimeError as exc:
             failed += 1
             print(f"❌ {repo.full_name}：{exc}", file=sys.stderr)
         time.sleep(3)  # 频道约 20 条/分钟，3 秒一条安全
 
+    # ---- 运营增强：置顶「今日最值得看的 1 个」+ 投票 ----
+    if not cfg.dry_run and picked:
+        if cfg.pin_pick:
+            try:
+                pick = pick_best(picked)
+                pick_text = format_daily_pick(pick, metas[picked.index(pick)], cfg)
+                if pin_id := pins.get("daily_pick"):
+                    try:
+                        tg_edit_text(cfg, pin_id, pick_text)
+                        print("✅ 已更新置顶精选", file=sys.stderr)
+                    except RuntimeError:
+                        # 置顶消息太旧或已被删，重新发一条并置顶
+                        res = send_telegram(cfg, pick_text)
+                        new_id = res.get("message_id")
+                        if new_id:
+                            tg_pin(cfg, new_id)
+                            pins["daily_pick"] = new_id
+                        print("♻️ 置顶重建", file=sys.stderr)
+                else:
+                    res = send_telegram(cfg, pick_text)
+                    new_id = res.get("message_id")
+                    if new_id:
+                        tg_pin(cfg, new_id)
+                        pins["daily_pick"] = new_id
+                    print("📌 已置顶今日精选", file=sys.stderr)
+            except RuntimeError as exc:
+                print(f"[warn] 置顶精选失败：{exc}", file=sys.stderr)
+
+        if cfg.send_poll and len(picked) >= 2:
+            try:
+                options = [r.full_name for r in picked[:10]]
+                tg_send_poll(cfg, "今天哪个项目最香？", options)
+                print("🗳 投票已发出", file=sys.stderr)
+            except RuntimeError as exc:
+                print(f"[warn] 投票失败：{exc}", file=sys.stderr)
 
     if not cfg.dry_run:
-        save_state(posted)
+        save_state(posted, history, pins)
 
     print(f"\n完成：成功 {sent} 条，失败 {failed} 条", file=sys.stderr)
     return 0 if failed == 0 else 1
