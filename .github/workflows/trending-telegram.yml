@@ -2,8 +2,10 @@ name: GitHub Trending → Telegram
 
 on:
   schedule:
-    # UTC 01:00 = 北京时间 09:00。GitHub 的 cron 只认 UTC，且高峰期可能延迟几分钟到几十分钟。
+    # UTC 01:00 = 北京时间 09:00。GitHub 的 cron 只认 UTC，高峰期可能延迟甚至漏跑。
     - cron: "0 1 * * *"
+    # 备用触发：北京时间 09:10。主调度漏跑时兜底；state.json 去重避免重复发送。
+    - cron: "10 1 * * *"
   workflow_dispatch: {} # 也可以在网页上手动点一下立即运行
 
 permissions:
