@@ -47,7 +47,7 @@ jobs:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
           LIMIT: "10"
           MIN_STARS_GAINED: "50"
-          DEDUP_DAYS: "1"
+          DEDUP_DAYS: "3650"
           TRENDING_SINCE: "daily"
           WITH_IMAGE: "true"
           MANUAL_LINK: ${{ vars.MANUAL_LINK }}

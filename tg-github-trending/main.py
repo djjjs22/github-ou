@@ -44,7 +44,7 @@ UA = (
 TRENDING_URL = "https://github.com/trending?since={since}"
 
 # 已发过的项目保留多久（天）。超过就从 state 里清掉，避免文件无限增长。
-STATE_TTL_DAYS = 90
+STATE_TTL_DAYS = 3650  # 长期保留发送记录，避免重复推荐同一个项目
 
 
 # --------------------------------------------------------------------------
@@ -60,7 +60,7 @@ class Config:
     since: str = "daily"  # daily | weekly | monthly
     limit: int = 5
     min_stars_today: int = 0
-    dedup_days: int = 1
+    dedup_days: int = 3650
     send_header: bool = False
     dry_run: bool = False
     with_image: bool = True
@@ -101,7 +101,7 @@ class Config:
             limit=env_int("LIMIT", 5),
             # 保留旧名 MIN_STARS_TODAY 作为别名，避免已部署的人升级后悄悄失效
             min_stars_today=env_int("MIN_STARS_GAINED", env_int("MIN_STARS_TODAY", 0)),
-            dedup_days=env_int("DEDUP_DAYS", 1),
+            dedup_days=env_int("DEDUP_DAYS", 3650),
             send_header=env_bool("SEND_HEADER", False),
             with_image=env_bool("WITH_IMAGE", True),
             handle=env("CHANNEL_HANDLE", "@github_ou"),
@@ -907,6 +907,7 @@ def main(argv: list[str] | None = None) -> int:
 
     posted = load_state()
     picked: list[Repo] = []
+    picked_names: set[str] = set()
     skipped_dup = 0
     skipped_filter = 0
     for repo in repos:
@@ -915,14 +916,19 @@ def main(argv: list[str] | None = None) -> int:
         if repo.stars_gained < cfg.min_stars_today:
             skipped_filter += 1
             continue
-        if cfg.dedup_days > 0 and recently_posted(posted, repo.full_name, cfg.dedup_days):
+        # 重复项直接换掉，用榜单里的下一个顺位补位，保证发满 limit
+        if repo.full_name in picked_names or (
+            cfg.dedup_days > 0 and recently_posted(posted, repo.full_name, cfg.dedup_days)
+        ):
             skipped_dup += 1
             continue
         picked.append(repo)
+        picked_names.add(repo.full_name)
 
     if skipped_dup or skipped_filter:
         print(
-            f"跳过：{skipped_dup} 条近期已发过，{skipped_filter} 条今日 star 不足 {cfg.min_stars_today}",
+            f"替换：{skipped_dup} 条重复项目已由榜单下一个顺位补位；"
+            f"过滤：{skipped_filter} 条今日 star 不足 {cfg.min_stars_today}",
             file=sys.stderr,
         )
 
