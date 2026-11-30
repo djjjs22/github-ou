@@ -400,19 +400,20 @@ def ai_intro(repo: Repo, cfg: Config) -> str | None:
     if not cfg.ai_api_key:
         return None
     prompt = (
-        "你是「GitHub 每日热门」频道的编辑。用一句中文说清下面这个仓库是干什么的。\n"
+        "你是「GitHub 每日热门」频道的编辑。为下面这个仓库写一段中文简介，用于频道卡片。\n"
         "要求：\n"
-        "1. 30–45 字，一句话，能一行放下\n"
-        "2. 说「它解决什么问题」，不要罗列功能\n"
+        "1. 一句话说清「这个项目解决什么问题」，不要罗列功能清单\n"
+        "2. 80–110 字，控制在 4 行以内\n"
         "3. 说人话，不复制 README 的营销腔，不堆形容词\n"
-        "4. 不用「赋能」「一站式」「颠覆」这类词\n"
-        "5. 只输出正文，不要标题、不要引号、不要换行\n"
+        "4. 开头先说它是什么、能干什么，再说怎么用、省了什么\n"
+        "5. 不用「赋能」「一站式」「颠覆」这类词\n"
+        "6. 只输出正文，不要标题、不要引号、不要换行\n"
         f"<repo>{repo.full_name}</repo>\n"
         f"<description>{(repo.description or '')[:300]}</description>\n"
         f"<language>{repo.language}</language>"
     )
     try:
-        text = ai_complete(prompt, cfg, max_tokens=300, temperature=0.4)
+        text = ai_complete(prompt, cfg, max_tokens=900, temperature=0.4)
     except Exception as exc:  # noqa: BLE001 - 网络/额度问题都不该拖垮推送
         print(f"[warn] AI 简介生成失败：{exc}", file=sys.stderr)
         return None
@@ -427,8 +428,8 @@ def ai_intro(repo: Repo, cfg: Config) -> str | None:
     if not has_cjk(text):
         print("[warn] AI 简介返回非中文，改走翻译兜底", file=sys.stderr)
         return None
-    if len(text) > 60:
-        text = shorten_text(text, 52)
+    if len(text) > 150:
+        text = shorten_text(text, 140)
     return text
 
 
@@ -795,72 +796,66 @@ def heat_bar(gained: int, peak: int) -> str:
 
 
 def format_post(repo: Repo, index: int, total: int, topics: list[str], cfg: Config) -> str:
-    """卡片信息翻译成 Telegram 富文本。
+    """标准卡片格式（以频道 151 号消息为基准）。
 
-    遵循 Telegram 的阅读密度：标题 + 一行指标 + 一句中文简介 + 标签，
-    最多 4 行；操作全部交给 inline 按钮，不在正文里堆链接。
+    结构固定：标题 / 空行 / 项目名称 / 开发语言 / 热度 / 项目链接 / 标签 /
+    空行 / 项目简介。字段之间用全角空格对齐，视觉上成一列。
     """
-    meta = f"{lang_badge(repo.language)} {esc(repo.language or '未知')}"
-    if repo.stars_total:
-        meta += f" · ⭐ {repo.stars_total:,}"
-    if repo.stars_gained:
-        meta += f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>"
-
     lines = [
         f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>',
-        meta,
+        "",
+        f"📦 项目名称　{esc(repo.full_name)}",
+        f"💻 开发语言　{esc(repo.language or '未知')} · 开源免费",
+        f'⭐ 热度　　　<a href="{repo.url}/stargazers">{repo.stars_total:,} Stars</a>'
+        + (f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
+        f'🔗 项目链接　<a href="{repo.url}">点击访问 GitHub</a>',
     ]
-
-    if intro := short_intro(repo, cfg):
-        lines.append(intro)
 
     if topics:
         chips = "　".join(
-            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics[:3]
+            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics
         )
-        lines.append(f"🏷 {chips}")
+        lines.append(f"🏷 标签　　　{chips}")
+
+    if intro := intro_text(repo, cfg):
+        lines += ["", "<b>📖 项目简介</b>", esc(intro)]
 
     return "\n".join(lines)
 
 
 def format_caption(repo: Repo, topics: list[str], cfg: Config) -> str:
-    """图片消息的图说：配图已经承载信息，图说只留标题和一句中文简介。"""
-    lines = [f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>']
+    """图片消息图说，字段与正文一致（caption 不支持 blockquote，简介用普通行）。"""
+    lines = [
+        f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>',
+        "",
+        f"📦 项目名称　{esc(repo.full_name)}",
+        f"💻 开发语言　{esc(repo.language or '未知')} · 开源免费",
+        f'⭐ 热度　　　<a href="{repo.url}/stargazers">{repo.stars_total:,} Stars</a>'
+        + (f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
+        f'🔗 项目链接　<a href="{repo.url}">点击访问 GitHub</a>',
+    ]
 
-    meta = f"{lang_badge(repo.language)} {esc(repo.language or '未知')}"
-    if repo.stars_total:
-        meta += f" · ⭐ {repo.stars_total:,}"
-    if repo.stars_gained:
-        meta += f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>"
-    lines.append(meta)
+    if topics:
+        chips = "　".join(
+            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics
+        )
+        lines.append(f"🏷 标签　　　{chips}")
 
-    if intro := short_intro(repo, cfg, limit=36):
-        lines.append(intro)
+    intro = intro_text(repo, cfg)
+    if intro:
+        # caption 上限 1024，留 300 字给字段和链接
+        budget = max(150, 900 - len("\n".join(lines)))
+        if len(intro) > budget:
+            cut = intro[:budget]
+            idx = max(cut.rfind("。"), cut.rfind("！"), cut.rfind("？"))
+            intro = cut[: idx + 1] if idx >= 60 else cut
+        lines += ["", "<b>📖 项目简介</b>", esc(intro)]
 
     return "\n".join(lines).strip()
 
 
-def pick_buttons(repo: Repo, cfg: Config) -> list[list[dict]]:
-    """置顶精选的按钮。Telegram 规范：能点的就别写成文字链接。"""
-    return [
-        [
-            {"text": "📦 打开仓库", "url": repo.url},
-            {"text": "📈 Star 趋势", "url": f"https://star-history.com/#{repo.full_name}&Date"},
-        ],
-        [
-            {"text": "📊 今日榜单", "url": "https://github.com/trending"},
-            {"text": "🗳 投票", "url": f"https://t.me/{cfg.handle.lstrip('@')}"},
-        ],
-    ]
-
-
-def post_buttons(
-    repo: Repo,
-    topics: list[str],
-    cfg: Config,
-    page_url: str = "",
-) -> list[list[dict]]:
-    """卡片上每一项都对应一个可点操作，能点的不留成死图。"""
+def post_buttons(repo: Repo, topics: list[str], cfg: Config) -> list[list[dict]]:
+    """标准 6 按钮，与 151 号消息一致。"""
     owner = repo.owner
     row1 = [
         {"text": "📦 打开仓库", "url": repo.url},
@@ -875,8 +870,6 @@ def post_buttons(
     row2.append({"text": "👤 作者主页", "url": f"https://github.com/{owner}"})
 
     row3 = [{"text": "📊 今日榜单", "url": "https://github.com/trending"}]
-    if page_url:
-        row3.append({"text": "🎴 网页卡片", "url": page_url})
     if cfg.manual_link:
         row3.append({"text": "📖 频道手册", "url": cfg.manual_link})
 
@@ -1472,7 +1465,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
 
         try:
-            buttons = post_buttons(repo, topics, cfg, page_url)
+            buttons = post_buttons(repo, topics, cfg)
 
             if image:
                 result = tg_send_photo(cfg, image, caption, buttons, content_type)
