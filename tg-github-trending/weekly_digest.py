@@ -58,22 +58,33 @@ def looks_like_ai(name: str, item: dict) -> bool:
 
 
 def format_top_list(rows: list[tuple[str, dict]], limit: int, label: str) -> str:
-    lines = [f"<b>📚 {label}</b>", ""]
+    """带 emoji 徽章和热度条的清单，一屏能扫完。"""
+    peak = max((int(i.get("gained") or 0) for _, i in rows), default=0)
+    lines = [f"<b>{label}</b>", ""]
     for i, (name, item) in enumerate(rows[:limit], 1):
         gained = int(item.get("gained") or 0)
         total = int(item.get("total") or 0)
         lang = item.get("language") or "未知"
         topics = item.get("topics") or []
-        tag = "　".join(f"#{t}" for t in topics[:3])
-        lines.append(
-            f"{i}. <a href=\"{item.get('url', '')}\"><b>{bot.esc(name)}</b></a>"
-            f"　⭐{total:,}"
-            + (f"　<b>+{gained:,}</b>" if gained else "")
-        )
-        lines.append(f"　　💻 {bot.esc(lang)}" + (f"　🏷 {bot.esc(tag)}" if tag else ""))
+        badge = bot.lang_badge(lang)
+        bar = bot.heat_bar(gained, peak)
+        head = f"{i}. <a href=\"{item.get('url', '')}\"><b>{bot.esc(name)}</b></a>"
+        if bar:
+            head += f"　{bar}"
+        lines.append(head)
+        meta = f"　　{badge} {bot.esc(lang)} · ⭐ {total:,}"
+        if gained:
+            meta += f" · <b>+{gained:,}</b>"
+        lines.append(meta)
+        if topics:
+            chips = "　".join(
+                f'<a href="https://github.com/topics/{bot.esc(t)}">#{bot.esc(t)}</a>'
+                for t in topics[:3]
+            )
+            lines.append(f"　　🏷 {chips}")
         intro = str(item.get("intro") or "").strip()
         if intro:
-            lines.append(f"　　📖 {bot.esc(intro)}")
+            lines.append(f"　　📖 {bot.esc(bot.shorten_text(intro, 46))}")
         lines.append("")
     return "\n".join(lines).rstrip()
 
@@ -152,19 +163,27 @@ def main(argv: list[str] | None = None) -> int:
     posted = bot.load_state()
     history, pins = bot.load_state_extra()
 
+    weekly_buttons = [
+        [
+            {"text": "📊 GitHub 周榜", "url": "https://github.com/trending?since=weekly"},
+            {"text": "📖 频道手册", "url": cfg.manual_link} if cfg.manual_link else {"text": "📊 GitHub 周榜", "url": "https://github.com/trending?since=weekly"},
+        ],
+        [{"text": "⭐ 订阅频道", "url": f"https://t.me/{cfg.handle.lstrip('@')}"}],
+    ]
+
     try:
-        res = bot.send_telegram(cfg, top_text)
+        res = bot.send_telegram(cfg, top_text, weekly_buttons)
         top_id = res.get("message_id")
-        print(f"✅ Top 清单已发送", file=sys.stderr)
+        print("✅ Top 清单已发送", file=sys.stderr)
         time.sleep(2)
-        bot.send_telegram(cfg, ai_text)
+        bot.send_telegram(cfg, ai_text, weekly_buttons)
         print("✅ AI 专题已发送", file=sys.stderr)
         time.sleep(2)
         bot.tg_send_document(
             cfg,
             f"github-weekly-{datetime.now().strftime('%Y%m%d')}.md",
             pack.encode("utf-8"),
-            caption="📦 本周开源项目资源包，收藏慢慢看",
+            caption="📦 <b>本周开源项目资源包</b>　收藏慢慢看",
         )
         print("✅ 资源包已发送", file=sys.stderr)
     except RuntimeError as exc:

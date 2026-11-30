@@ -51,8 +51,11 @@ jobs:
           TRENDING_SINCE: "daily"
           WITH_IMAGE: "true"
           MANUAL_LINK: ${{ vars.MANUAL_LINK }}
-          SITE_BASE_URL: ""
+          SITE_BASE_URL: "https://djjjs22.github.io/github-ou"
           CHANNEL_HANDLE: ${{ vars.CHANNEL_HANDLE }}
+          SEND_POLL: "true"
+          POLL_OPTIONS: "5"
+          PIN_PICK: "true"
           # 不填就退回 README 原文当简介，中英混排会很丑
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_BASE_URL: ${{ vars.AI_BASE_URL }}

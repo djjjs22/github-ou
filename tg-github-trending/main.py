@@ -69,6 +69,7 @@ class Config:
     site_base_url: str = ""
     # 运营增强项
     send_poll: bool = True      # 每天一条「今天哪个项目最香」投票
+    poll_options: int = 5       # 投票选项数，太多会拉得很长
     pin_pick: bool = True       # 置顶「今日最值得看的 1 个」
     weekly_top: int = 10        # 每周 Top N 清单
     weekly_ai_top: int = 6      # AI 工具专题条数
@@ -113,6 +114,7 @@ class Config:
             manual_link=env("MANUAL_LINK"),
             site_base_url=env("SITE_BASE_URL"),
             send_poll=env_bool("SEND_POLL", True),
+            poll_options=env_int("POLL_OPTIONS", 5),
             pin_pick=env_bool("PIN_PICK", True),
             weekly_top=env_int("WEEKLY_TOP", 10),
             weekly_ai_top=env_int("WEEKLY_AI_TOP", 6),
@@ -416,13 +418,47 @@ def esc(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def format_header(cfg: Config, count: int, periods: set[str] | None = None) -> str:
+def format_header(
+    cfg: Config,
+    count: int,
+    periods: set[str] | None = None,
+    ai_count: int = 0,
+    top: list[Repo] | None = None,
+) -> str:
+    """当天的开场条：一行标题 + 一行最热项目速览，不铺长列表。"""
     if periods is None:
         periods = {cfg.since}
     labels = {"daily": "今日", "weekly": "本周", "monthly": "本月"}
     label = labels[next(iter(periods))] if len(periods) == 1 else "近期"
     today = datetime.now().strftime("%m/%d")
-    return f"<b>GitHub {label}热门 · {today}</b>\n共 {count} 个项目"
+
+    stats = f"{count} 个项目"
+    if ai_count:
+        stats += f" · 🤖 {ai_count} 个 AI"
+
+    lines = [
+        f"<b>GitHub {label}热门 · {today}</b>",
+        f"<i>{stats}</i>",
+    ]
+    if top:
+        chips = "　".join(
+            f'<a href="{r.url}">{esc(r.name)}</a>' for r in top[:5]
+        )
+        lines.append(f"🔥 最热　{chips}")
+    return "\n".join(lines)
+
+
+def header_buttons(cfg: Config, page_url: str = "") -> list[list[dict]]:
+    """开场条上的互动按钮。"""
+    row1 = [
+        {"text": "🎴 网页榜单", "url": page_url or "https://github.com/trending"},
+        {"text": "📊 GitHub 榜单", "url": "https://github.com/trending"},
+    ]
+    row2: list[dict] = []
+    if cfg.manual_link:
+        row2.append({"text": "📖 频道手册", "url": cfg.manual_link})
+    row2.append({"text": "⭐ 点个 Star", "url": "https://github.com/djjjs22/github-ou"})
+    return [row1, row2]
 
 
 CURATED_FILE = ROOT / "content" / "curated.json"
@@ -489,8 +525,12 @@ def _intro_text_uncached(repo: Repo, cfg: Config) -> str:
         return text
     desc = re.sub(r"\s+", " ", repo.description or "").strip()
     if desc:
-        return f"{desc} 开源项目，具体用法见仓库 README。"
-    return "作者没有提供简介，点开仓库能看到完整说明。"
+        # README 原文常常是英文长句，只留第一句，别刷屏
+        first = re.split(r"(?<=[.!?。！？])\s", desc)[0]
+        if len(first) > 90:
+            first = first[:88].rstrip() + "…"
+        return f"{first} 具体用法见仓库 README。"
+    return "作者没有写简介，点开仓库看说明。"
 
 
 def history_entry(repo: Repo, topics: list[str], cfg: Config, at: str) -> dict:
@@ -511,24 +551,28 @@ def pick_best(picked: list[Repo]) -> Repo:
     return max(picked, key=lambda r: (r.stars_gained, r.stars_total))
 
 
-def format_daily_pick(repo: Repo, topics: list[str], cfg: Config) -> str:
-    """置顶用的「今日最值得看的 1 个」。"""
+def format_daily_pick(
+    repo: Repo,
+    topics: list[str],
+    cfg: Config,
+    peak: int = 0,
+) -> str:
+    """置顶用的「今日最值得看的 1 个」。三行读完，不堆字段。"""
+    meta = f"{lang_badge(repo.language)} {esc(repo.language or '未知')}"
+    if repo.stars_total:
+        meta += f" · ⭐ {repo.stars_total:,}"
+    if repo.stars_gained:
+        meta += f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>"
+    if bar := heat_bar(repo.stars_gained, peak):
+        meta += f"　{bar}"
+
     lines = [
         "<b>📌 今日最值得看的 1 个</b>",
-        "",
         f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>',
-        "",
-        f"💻 {esc(repo.language or '未知')} · ⭐ {repo.stars_total:,}"
-        + (f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
+        meta,
     ]
-    if topics:
-        chips = "　".join(
-            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics[:3]
-        )
-        lines.append(f"🏷 {chips}")
-    if intro := intro_text(repo, cfg):
-        lines += ["", f"<blockquote>{esc(intro)}</blockquote>"]
-    lines.append("")
+    if intro := short_intro(repo, cfg, limit=48):
+        lines.append(intro)
     lines.append(
         f'<a href="{repo.url}">📦 打开仓库</a>　'
         f'<a href="https://star-history.com/#{repo.full_name}&Date">📈 Star 趋势</a>'
@@ -655,69 +699,127 @@ def fetch_repo_meta(
     return image, content_type, topics
 
 
+AI_HINTS = (
+    "ai", "llm", "gpt", "agent", "rag", "mcp", "diffusion", "transformer",
+    "machine-learning", "deep-learning", "neural", "prompt", "chatbot",
+    "openai", "claude", "gemini", "llama", "embedding", "vision", "大模型",
+)
+
+
+def is_ai_project(repo: Repo) -> bool:
+    """粗判是不是 AI 相关的项目，用于头部统计。"""
+    blob = f"{repo.full_name} {repo.description or ''} {repo.language or ''}".lower()
+    return any(k in blob for k in AI_HINTS)
+
+
+def shorten_text(text: str, limit: int = 46) -> str:
+    """按句号截断；实在没有句号就硬截并加省略号。"""
+    text = text.strip()
+    if len(text) <= limit:
+        return text
+    cut = text[: limit + 12]
+    idx = max(cut.rfind("。"), cut.rfind("！"), cut.rfind("？"), cut.rfind("."))
+    if idx >= 18:
+        return cut[: idx + 1]
+    return text[:limit].rstrip(" ,，、") + "…"
+
+
+def short_intro(repo: Repo, cfg: Config, limit: int = 42) -> str:
+    """简介压缩成一句话，最多 limit 个字。
+
+    AI 简介直接用；AI 不可用时的 README 原文兜底会很长，截断成短句。
+    """
+    text = intro_text(repo, cfg).strip()
+    if len(text) <= limit:
+        return text
+    return shorten_text(text, limit)
+
+
+LANG_EMOJI = {
+    "python": "🐍", "typescript": "🟦", "javascript": "🟨", "go": "🐹", "rust": "🦀",
+    "java": "☕", "c": "🅲", "c++": "🅲", "c#": "🎯", "ruby": "💎", "php": "🐘",
+    "swift": "🕊", "kotlin": "🟪", "shell": "🐚", "html": "🌐", "css": "🎨",
+    "vue": "💚", "svelte": "🔥", "dart": "🎯", "lua": "🌙", "r": "📊", "julia": "🔵",
+    "scala": "🧗", "elixir": "💧", "zig": "⚡", "crystal": "💎", "makefile": "🔧",
+}
+
+
+def lang_badge(language: str) -> str:
+    """语言对应的一个 emoji，给视觉上一点区分度。"""
+    return LANG_EMOJI.get((language or "").strip().lower(), "🛠")
+
+
+def heat_bar(gained: int, peak: int) -> str:
+    """把 star 增量画成 5 格热度条，越热格子越多。"""
+    if peak <= 0 or gained <= 0:
+        return ""
+    filled = max(1, min(5, round(gained / peak * 5)))
+    return "🔥" * filled + "·" * (5 - filled)
+
+
 def format_post(repo: Repo, index: int, total: int, topics: list[str], cfg: Config) -> str:
-    """把卡片的信息结构翻译成 Telegram 原生富文本：全部可点、可反应、可搜索。"""
+    """卡片信息翻译成 Telegram 富文本。压到 3 行，别给读者阅读压力。"""
+    meta = f"{lang_badge(repo.language)} {esc(repo.language or '未知')}"
+    if repo.stars_total:
+        meta += f" · ⭐ {repo.stars_total:,}"
+    if repo.stars_gained:
+        meta += f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>"
+
     lines = [
         f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>',
-        "",
-        f"📦 项目名称　{esc(repo.full_name)}",
-        f"💻 开发语言　{esc(repo.language or '未知')} · 开源免费",
-        f'⭐ 热度　　　<a href="{repo.url}/stargazers">{repo.stars_total:,} Stars</a>'
-        + (f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
-        f'🔗 项目链接　<a href="{repo.url}">点击访问 GitHub</a>',
+        meta,
     ]
+
+    if intro := short_intro(repo, cfg):
+        lines.append(intro)
 
     if topics:
         chips = "　".join(
-            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics
+            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics[:3]
         )
-        lines.append(f"🏷 标签　　　{chips}")
+        lines.append(f"🏷 {chips}")
 
-    if intro := intro_text(repo, cfg):
-        lines += ["", "<b>📖 项目简介</b>", f"<blockquote>{esc(intro)}</blockquote>"]
-
-    links = [f'<a href="{repo.url}">打开仓库</a>']
-    links.append(f'<a href="https://star-history.com/#{repo.full_name}&Date">Star 趋势</a>')
-    if cfg.manual_link:
-        links.append(f'<a href="{cfg.manual_link}">频道手册</a>')
-    lines += ["", "  |  ".join(links)]
+    lines.append("")
+    lines.append(
+        f'<a href="{repo.url}">📦 打开仓库</a>　'
+        f'<a href="https://star-history.com/#{repo.full_name}&Date">📈 Star 趋势</a>'
+    )
 
     return "\n".join(lines)
 
 
 def format_caption(repo: Repo, topics: list[str], cfg: Config) -> str:
-    """图片消息的图说：结构同卡片，但不用 blockquote（caption 不支持），总长 ≤1024。"""
+    """图片消息的图说：和正文同结构，更短，总长 ≤1024。"""
+    meta = f"{lang_badge(repo.language)} {esc(repo.language or '未知')}"
+    if repo.stars_total:
+        meta += f" · ⭐ {repo.stars_total:,}"
+    if repo.stars_gained:
+        meta += f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>"
+
     lines = [
         f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>',
-        "",
-        f"📦 项目名称　{esc(repo.full_name)}",
-        f"💻 开发语言　{esc(repo.language or '未知')} · 开源免费",
-        f'⭐ 热度　　　<a href="{repo.url}/stargazers">{repo.stars_total:,} Stars</a>'
-        + (f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
-        f'🔗 项目链接　<a href="{repo.url}">点击访问 GitHub</a>',
+        meta,
     ]
+
+    if intro := short_intro(repo, cfg, limit=48):
+        lines.append(intro)
 
     if topics:
         chips = "　".join(
-            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics
+            f'<a href="https://github.com/topics/{esc(t)}">#{esc(t)}</a>' for t in topics[:3]
         )
-        lines.append(f"🏷 标签　　　{chips}")
-
-    intro = intro_text(repo, cfg)
-    if intro:
-        # 预留 300 字符给其他字段与链接，超长截断
-        budget = max(120, 900 - len("\n".join(lines)))
-        if len(intro) > budget:
-            cut = intro[:budget]
-            idx = max(cut.rfind("。"), cut.rfind("！"), cut.rfind("？"))
-            intro = cut[: idx + 1] if idx >= 60 else cut
-        lines += ["", "<b>📖 项目简介</b>", esc(intro)]
+        lines.append(f"🏷 {chips}")
 
     return "\n".join(lines).strip()
 
 
-def post_buttons(repo: Repo, topics: list[str], cfg: Config) -> list[list[dict]]:
-    """卡片上每一项都对应一个可点操作，一个都不留成死图。"""
+def post_buttons(
+    repo: Repo,
+    topics: list[str],
+    cfg: Config,
+    page_url: str = "",
+) -> list[list[dict]]:
+    """卡片上每一项都对应一个可点操作，能点的不留成死图。"""
     owner = repo.owner
     row1 = [
         {"text": "📦 打开仓库", "url": repo.url},
@@ -732,6 +834,8 @@ def post_buttons(repo: Repo, topics: list[str], cfg: Config) -> list[list[dict]]
     row2.append({"text": "👤 作者主页", "url": f"https://github.com/{owner}"})
 
     row3 = [{"text": "📊 今日榜单", "url": "https://github.com/trending"}]
+    if page_url:
+        row3.append({"text": "🎴 网页卡片", "url": page_url})
     if cfg.manual_link:
         row3.append({"text": "📖 频道手册", "url": cfg.manual_link})
 
@@ -1090,8 +1194,9 @@ def run_extras_only(cfg: Config, window_hours: int = 24) -> int:
 
     # 置顶精选
     pick = pick_best(repos)
+    peak = max((r.stars_gained for r in repos), default=0)
     _, _, topics = fetch_repo_meta(pick, with_image=False)
-    pick_text = format_daily_pick(pick, topics, cfg)
+    pick_text = format_daily_pick(pick, topics, cfg, peak)
     if pin_id := pins.get("daily_pick"):
         try:
             tg_edit_text(cfg, pin_id, pick_text)
@@ -1114,7 +1219,11 @@ def run_extras_only(cfg: Config, window_hours: int = 24) -> int:
     # 投票
     if cfg.send_poll and len(repos) >= 2:
         try:
-            tg_send_poll(cfg, "今天哪个项目最香？", [r.full_name for r in repos[:10]])
+            tg_send_poll(
+                cfg,
+                "今天哪个项目最香？",
+                [r.full_name for r in repos[: max(2, cfg.poll_options)]],
+            )
             print("🗳 投票已发出", file=sys.stderr)
         except RuntimeError as exc:
             print(f"[warn] 投票失败：{exc}", file=sys.stderr)
@@ -1209,13 +1318,6 @@ def main(argv: list[str] | None = None) -> int:
     total = len(picked)
     history, pins = load_state_extra()
 
-    if not cfg.dry_run and cfg.send_header:
-        try:
-            send_telegram(cfg, format_header(cfg, total, {repo.period for repo in picked}))
-            time.sleep(1)
-        except RuntimeError as exc:
-            print(f"⚠️ 标题发送失败，继续发正文：{exc}", file=sys.stderr)
-
     # 第一轮：抓 topics（顺带拿到页面），拼卡片数据
     metas: list[list[str]] = []
     for repo in picked:
@@ -1242,12 +1344,30 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as exc:  # noqa: BLE001
             print(f"[warn] 网页版生成失败：{exc}", file=sys.stderr)
 
+    # 开场条放在最后发，这样才能带上网页链接和最热项目
+    if not cfg.dry_run and cfg.send_header:
+        try:
+            ai_count = sum(1 for r in picked if is_ai_project(r))
+            top = sorted(picked, key=lambda r: (r.stars_gained, r.stars_total), reverse=True)[:5]
+            index_url = ""
+            if cfg.site_base_url:
+                index_url = f"{cfg.site_base_url.rstrip('/')}/index.html"
+            send_telegram(
+                cfg,
+                format_header(cfg, total, {repo.period for repo in picked}, ai_count, top),
+                header_buttons(cfg, index_url),
+            )
+            time.sleep(1)
+        except RuntimeError as exc:
+            print(f"⚠️ 标题发送失败，继续发正文：{exc}", file=sys.stderr)
+
 
     for index, (repo, topics) in enumerate(zip(picked, metas), 1):
         text = format_post(repo, index, total, topics, cfg)
         content_type = "image/png"
         caption = ""
         image = None
+        page_url = page_urls.get(repo.full_name, "")
 
         if cfg.with_image:
             try:
@@ -1268,7 +1388,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
 
         try:
-            buttons = post_buttons(repo, topics, cfg)
+            buttons = post_buttons(repo, topics, cfg, page_url)
 
             if image:
                 result = tg_send_photo(cfg, image, caption, buttons, content_type)
@@ -1288,10 +1408,11 @@ def main(argv: list[str] | None = None) -> int:
 
     # ---- 运营增强：置顶「今日最值得看的 1 个」+ 投票 ----
     if not cfg.dry_run and picked:
+        peak = max((r.stars_gained for r in picked), default=0)
         if cfg.pin_pick:
             try:
                 pick = pick_best(picked)
-                pick_text = format_daily_pick(pick, metas[picked.index(pick)], cfg)
+                pick_text = format_daily_pick(pick, metas[picked.index(pick)], cfg, peak)
                 if pin_id := pins.get("daily_pick"):
                     try:
                         tg_edit_text(cfg, pin_id, pick_text)
@@ -1316,7 +1437,8 @@ def main(argv: list[str] | None = None) -> int:
 
         if cfg.send_poll and len(picked) >= 2:
             try:
-                options = [r.full_name for r in picked[:10]]
+                # 选项太多会让投票拉得很长，默认只取前几个
+                options = [r.full_name for r in picked[: max(2, cfg.poll_options)]]
                 tg_send_poll(cfg, "今天哪个项目最香？", options)
                 print("🗳 投票已发出", file=sys.stderr)
             except RuntimeError as exc:
