@@ -60,7 +60,7 @@ class Config:
     since: str = "daily"  # daily | weekly | monthly
     limit: int = 5
     min_stars_today: int = 0
-    dedup_days: int = 3650
+    dedup_days: int = 30  # 30 天滚动去重：同项目一个月后可再推，避免候选池被掏空
     send_header: bool = False
     dry_run: bool = False
     with_image: bool = True
@@ -107,7 +107,7 @@ class Config:
             limit=env_int("LIMIT", 5),
             # 保留旧名 MIN_STARS_TODAY 作为别名，避免已部署的人升级后悄悄失效
             min_stars_today=env_int("MIN_STARS_GAINED", env_int("MIN_STARS_TODAY", 0)),
-            dedup_days=env_int("DEDUP_DAYS", 3650),
+            dedup_days=env_int("DEDUP_DAYS", 30),
             send_header=env_bool("SEND_HEADER", False),
             with_image=env_bool("WITH_IMAGE", True),
             handle=env("CHANNEL_HANDLE", "@github_ou"),
@@ -1304,6 +1304,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--post-manual", action="store_true", help="发送并置顶频道手册")
     parser.add_argument("--limit", type=int, default=None, help="本次最多发几条")
     parser.add_argument("--extras-only", action="store_true", help="只补置顶精选和投票，不发新项目")
+    parser.add_argument("--force", action="store_true", help="忽略「今天已发过」的限制，强制再发一批")
     args = parser.parse_args(argv)
 
     load_dotenv(ROOT / ".env")
@@ -1332,6 +1333,23 @@ def main(argv: list[str] | None = None) -> int:
         return run_extras_only(cfg)
 
     posted = load_state()
+
+    # 每天只发一批：当天已发满就不再补发，避免定时延迟 + 手动触发叠成两三批
+    if not args.force and not cfg.dry_run:
+        today = datetime.now(timezone.utc).date()
+        today_count = 0
+        for stamp in posted.values():
+            try:
+                if datetime.fromisoformat(stamp).date() == today:
+                    today_count += 1
+            except ValueError:
+                continue
+        if today_count >= cfg.limit:
+            print(
+                f"今天已经发过 {today_count} 条，跳过本次（确需补发请加 --force）",
+                file=sys.stderr,
+            )
+            return 0
     picked: list[Repo] = []
     picked_names: set[str] = set()
     skipped_dup = 0
