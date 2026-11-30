@@ -160,6 +160,11 @@ class Repo:
     language: str = ""
     stars_total: int = 0
     stars_gained: int = 0  # 本周期（今日/本周/本月）新增 star
+    period: str = "daily"
+
+    @property
+    def period_label(self) -> str:
+        return {"daily": "今日", "weekly": "本周", "monthly": "本月"}.get(self.period, "")
 
     @property
     def full_name(self) -> str:
@@ -231,6 +236,8 @@ def parse_trending(page: str) -> list[Repo]:
 def fetch_trending(since: str) -> list[Repo]:
     page = http_get(TRENDING_URL.format(since=urllib.parse.quote(since)))
     repos = parse_trending(page)
+    for repo in repos:
+        repo.period = since
     if not repos:
         # 解析到 0 条，几乎一定是 GitHub 改了页面结构
         raise RuntimeError(
@@ -361,8 +368,11 @@ def esc(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def format_header(cfg: Config, count: int) -> str:
-    label = {"daily": "今日", "weekly": "本周", "monthly": "本月"}.get(cfg.since, "")
+def format_header(cfg: Config, count: int, periods: set[str] | None = None) -> str:
+    if periods is None:
+        periods = {cfg.since}
+    labels = {"daily": "今日", "weekly": "本周", "monthly": "本月"}
+    label = labels[next(iter(periods))] if len(periods) == 1 else "近期"
     today = datetime.now().strftime("%m/%d")
     return f"<b>GitHub {label}热门 · {today}</b>\n共 {count} 个项目"
 
@@ -551,7 +561,7 @@ def format_post(repo: Repo, index: int, total: int, topics: list[str], cfg: Conf
         f"📦 项目名称　{esc(repo.full_name)}",
         f"💻 开发语言　{esc(repo.language or '未知')} · 开源免费",
         f'⭐ 热度　　　<a href="{repo.url}/stargazers">{repo.stars_total:,} Stars</a>'
-        + (f" · 今日 <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
+        + (f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
         f'🔗 项目链接　<a href="{repo.url}">点击访问 GitHub</a>',
     ]
 
@@ -581,7 +591,7 @@ def format_caption(repo: Repo, topics: list[str], cfg: Config) -> str:
         f"📦 项目名称　{esc(repo.full_name)}",
         f"💻 开发语言　{esc(repo.language or '未知')} · 开源免费",
         f'⭐ 热度　　　<a href="{repo.url}/stargazers">{repo.stars_total:,} Stars</a>'
-        + (f" · 今日 <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
+        + (f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>" if repo.stars_gained else ""),
         f'🔗 项目链接　<a href="{repo.url}">点击访问 GitHub</a>',
     ]
 
@@ -897,38 +907,44 @@ def main(argv: list[str] | None = None) -> int:
     if args.post_manual:
         return post_manual(cfg)
 
-    print(f"抓取 https://github.com/trending?since={cfg.since} ...", file=sys.stderr)
-    try:
-        repos = fetch_trending(cfg.since)
-    except RuntimeError as exc:
-        print(f"❌ {exc}", file=sys.stderr)
-        return 1
-    print(f"共解析到 {len(repos)} 个项目", file=sys.stderr)
-
     posted = load_state()
     picked: list[Repo] = []
     picked_names: set[str] = set()
     skipped_dup = 0
     skipped_filter = 0
-    for repo in repos:
+
+    # 先按主周期取；重复/不达标的直接换掉，用下一个顺位补位。
+    # 主榜单不够时依次回退到更长的周期，避免当天榜单全是已发项目而空仓。
+    periods = [cfg.since] + [p for p in ("daily", "weekly", "monthly") if p != cfg.since]
+    for since in periods:
         if len(picked) >= cfg.limit:
             break
-        if repo.stars_gained < cfg.min_stars_today:
-            skipped_filter += 1
+        print(f"抓取 https://github.com/trending?since={since} ...", file=sys.stderr)
+        try:
+            repos = fetch_trending(since)
+        except RuntimeError as exc:
+            print(f"⚠️ {since} 抓取失败：{exc}", file=sys.stderr)
             continue
-        # 重复项直接换掉，用榜单里的下一个顺位补位，保证发满 limit
-        if repo.full_name in picked_names or (
-            cfg.dedup_days > 0 and recently_posted(posted, repo.full_name, cfg.dedup_days)
-        ):
-            skipped_dup += 1
-            continue
-        picked.append(repo)
-        picked_names.add(repo.full_name)
+        print(f"共解析到 {len(repos)} 个项目（{since}）", file=sys.stderr)
+        for repo in repos:
+            if len(picked) >= cfg.limit:
+                break
+            if repo.stars_gained < cfg.min_stars_today:
+                skipped_filter += 1
+                continue
+            # 重复项直接换掉，用榜单里的下一个顺位补位，保证发满 limit
+            if repo.full_name in picked_names or (
+                cfg.dedup_days > 0 and recently_posted(posted, repo.full_name, cfg.dedup_days)
+            ):
+                skipped_dup += 1
+                continue
+            picked.append(repo)
+            picked_names.add(repo.full_name)
 
     if skipped_dup or skipped_filter:
         print(
-            f"替换：{skipped_dup} 条重复项目已由榜单下一个顺位补位；"
-            f"过滤：{skipped_filter} 条今日 star 不足 {cfg.min_stars_today}",
+            f"替换：{skipped_dup} 条重复项目已由下一个顺位补位；"
+            f"过滤：{skipped_filter} 条 star 不足 {cfg.min_stars_today}",
             file=sys.stderr,
         )
 
@@ -943,7 +959,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if not cfg.dry_run and cfg.send_header:
         try:
-            send_telegram(cfg, format_header(cfg, total))
+            send_telegram(cfg, format_header(cfg, total, {repo.period for repo in picked}))
             time.sleep(1)
         except RuntimeError as exc:
             print(f"⚠️ 标题发送失败，继续发正文：{exc}", file=sys.stderr)
