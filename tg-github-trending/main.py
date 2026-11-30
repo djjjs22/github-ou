@@ -740,10 +740,11 @@ def short_intro(repo: Repo, cfg: Config, limit: int = 40) -> str:
 
 LANG_EMOJI = {
     "python": "🐍", "typescript": "🟦", "javascript": "🟨", "go": "🐹", "rust": "🦀",
-    "java": "☕", "c": "🅲", "c++": "🅲", "c#": "🎯", "ruby": "💎", "php": "🐘",
+    "java": "☕", "c": "🅲", "c++": "➕", "c#": "🎯", "ruby": "💎", "php": "🐘",
     "swift": "🕊", "kotlin": "🟪", "shell": "🐚", "html": "🌐", "css": "🎨",
-    "vue": "💚", "svelte": "🔥", "dart": "🎯", "lua": "🌙", "r": "📊", "julia": "🔵",
-    "scala": "🧗", "elixir": "💧", "zig": "⚡", "crystal": "💎", "makefile": "🔧",
+    "vue": "💚", "svelte": "🔥", "dart": "🎪", "lua": "🌙", "r": "📊", "julia": "🔵",
+    "scala": "🧗", "elixir": "💧", "zig": "⚡", "crystal": "🔷", "makefile": "🔧",
+    "objective-c": "🟤", "haskell": "🟣", "jupyter notebook": "📓",
 }
 
 
@@ -970,12 +971,20 @@ def tg_unpin(cfg: Config, message_id: int) -> None:
     )
 
 
-def poll_label(repo: Repo) -> str:
-    """投票选项用短名，避免长 repo 名折行把投票撑得很高。"""
+POLL_ICONS = ("🔥", "🚀", "💡", "⚡", "🎯", "🧩", "🛠", "🧪", "📦", "🌟")
+
+
+def poll_label(repo: Repo, index: int = 0) -> str:
+    """投票选项：短名 + 一个不重复的图标。
+
+    语言徽章在投票里会大面积重复（好几个项目都是 TypeScript），
+    所以这里改用轮转图标，保证同一个投票里每个选项的图标都不一样。
+    """
     label = repo.name
     if len(label) > 22:
         label = label[:21] + "…"
-    return f"{lang_badge(repo.language)} {label}"
+    icon = POLL_ICONS[index % len(POLL_ICONS)]
+    return f"{icon} {label}"
 
 
 def tg_send_poll(cfg: Config, question: str, options: list[str]) -> dict:
@@ -1245,7 +1254,7 @@ def run_extras_only(cfg: Config, window_hours: int = 24) -> int:
             tg_send_poll(
                 cfg,
                 "今天哪个最香？",
-                [poll_label(r) for r in repos[: max(2, cfg.poll_options)]],
+                [poll_label(r, i) for i, r in enumerate(repos[: max(2, cfg.poll_options)])],
             )
             print("🗳 投票已发出", file=sys.stderr)
         except RuntimeError as exc:
@@ -1462,7 +1471,7 @@ def main(argv: list[str] | None = None) -> int:
         if cfg.send_poll and len(picked) >= 2:
             try:
                 # Telegram 投票选项超过 5 个就会撑得很高，默认只给前几个
-                options = [poll_label(r) for r in picked[: max(2, cfg.poll_options)]]
+                options = [poll_label(r, i) for i, r in enumerate(picked[: max(2, cfg.poll_options)])]
                 tg_send_poll(cfg, "今天哪个最香？", options)
                 print("🗳 投票已发出", file=sys.stderr)
             except RuntimeError as exc:
