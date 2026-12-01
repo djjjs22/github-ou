@@ -1,0 +1,54 @@
+name: AI Probe
+
+# 诊断用：手动触发一次 AI 调用，看返回状态和长度。
+# 不影响正常发帖，确认完可以删掉这个文件。
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call AI endpoint
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request
+
+          key = os.environ.get("AI_API_KEY", "")
+          base = (os.environ.get("AI_BASE_URL") or "").rstrip("/")
+          model = os.environ.get("AI_MODEL", "")
+          print(f"key_len={len(key)} base={base} model={model}")
+
+          prompt = "用中文写一段 80–110 字的简介，介绍开源软件解决什么问题。只输出正文。"
+          payload = json.dumps({
+              "model": model,
+              "messages": [{"role": "user", "content": prompt}],
+              "max_tokens": 900,
+              "temperature": 0.4,
+          }).encode()
+          req = urllib.request.Request(
+              f"{base}/chat/completions",
+              data=payload,
+              headers={
+                  "Content-Type": "application/json",
+                  "Authorization": f"Bearer {key}",
+                  "User-Agent": "probe/1.0",
+                  "x-opencode-session": "github-daily-bot",
+              },
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=45) as r:
+                  raw = r.read().decode("utf-8")
+              data = json.loads(raw)
+              content = (data["choices"][0]["message"].get("content") or "")
+              print(f"http_status=200 content_len={len(content)}")
+              print("head=" + repr(content[:100]))
+          except Exception as exc:
+              print(f"ERR {type(exc).__name__}: {exc}")
+              raise SystemExit(0)
+          PY
