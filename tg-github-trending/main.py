@@ -368,11 +368,27 @@ def ai_complete(prompt: str, cfg: Config, max_tokens: int = 400, temperature: fl
     )
     with urllib.request.urlopen(req, timeout=45) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    return (data["choices"][0]["message"]["content"] or "").strip()
+    choice = data["choices"][0]
+    content = (choice["message"].get("content") or "").strip()
+    # 推理模型（deepseek-v4.1-flash 等）会把 max_tokens 全烧在 reasoning_content 上，
+    # 正文一个字都不剩，返回空字符串 + finish_reason=length。必须当成错误，让上层重试。
+    if not content and choice.get("finish_reason") == "length":
+        used = (data.get("usage") or {}).get("completion_tokens")
+        raise RuntimeError(f"推理占满 token 预算（completion_tokens={used}），正文为空，调大 max_tokens")
+    return content
 
 
-def ai_translate(text: str, cfg: Config) -> str | None:
-    """把一句英文描述翻成中文短句，用于没有中文简介的兜底。"""
+def _clean_ai_text(text: str) -> str:
+    text = re.sub(r"\s+", " ", text or "").strip().strip("「」“”\"'")
+    # 只去掉「中文 中文」之间的空格，保留英文单词间的空格
+    text = re.sub(r"(?<=[\u4e00-\u9fa5])\s+(?=[\u4e00-\u9fa5])", "", text)
+    text = re.sub(r"(?<=[\u4e00-\u9fa5])\s+(?=[，。！？；：、])", "", text)
+    text = re.sub(r"(?<=[，。！？；：、])\s+(?=[\u4e00-\u9fa5])", "", text)
+    return text
+
+
+def ai_translate(text: str, cfg: Config, attempts: int = 3) -> str | None:
+    """把英文描述翻成中文短句，用于没有中文简介的兜底。"""
     if not cfg.ai_api_key or not text.strip():
         return None
     prompt = (
@@ -383,21 +399,25 @@ def ai_translate(text: str, cfg: Config) -> str | None:
         "3. 不要营销腔，只输出译文本身\n"
         f"<text>{text[:300]}</text>"
     )
-    try:
-        out = ai_complete(prompt, cfg, max_tokens=400, temperature=0.2)
-    except Exception as exc:  # noqa: BLE001 - 翻译失败不该拖垮推送
-        print(f"[warn] AI 翻译失败：{exc}", file=sys.stderr)
-        return None
-    out = re.sub(r"\s+", " ", out).strip().strip("「」“”\"'")
-    out = re.sub(r"(?<=[\u4e00-\u9fa5])\s+(?=[\u4e00-\u9fa5])", "", out)
-    if not out or not has_cjk(out):
-        return None
-    return out[:60]
+    for attempt in range(attempts):
+        try:
+            out = _clean_ai_text(ai_complete(prompt, cfg, max_tokens=1500, temperature=0.2))
+        except Exception as exc:  # noqa: BLE001 - 翻译失败不该拖垮推送
+            print(f"[warn] AI 翻译失败（第 {attempt + 1} 次）：{exc}", file=sys.stderr)
+            time.sleep(0.8)
+            continue
+        if out and has_cjk(out):
+            return out[:60]
+        # 网关会随机返回空内容，重试一次通常就好
+        print(f"[warn] AI 翻译返回空/非中文（第 {attempt + 1} 次），重试", file=sys.stderr)
+        time.sleep(0.8)
+    return None
 
 
-def ai_intro(repo: Repo, cfg: Config) -> str | None:
-    """一句话中文简介（30–45 字），给卡片用。"""
+def ai_intro(repo: Repo, cfg: Config, attempts: int = 5) -> str | None:
+    """中文简介，目标 80–110 字。接口会随机返回空，所以必须重试 + 长度校验。"""
     if not cfg.ai_api_key:
+        print(f"[warn] 没有 AI_API_KEY，{repo.full_name} 简介只能走兜底", file=sys.stderr)
         return None
     prompt = (
         "你是「GitHub 每日热门」频道的编辑。为下面这个仓库写一段中文简介，用于频道卡片。\n"
@@ -412,25 +432,37 @@ def ai_intro(repo: Repo, cfg: Config) -> str | None:
         f"<description>{(repo.description or '')[:300]}</description>\n"
         f"<language>{repo.language}</language>"
     )
-    try:
-        text = ai_complete(prompt, cfg, max_tokens=900, temperature=0.4)
-    except Exception as exc:  # noqa: BLE001 - 网络/额度问题都不该拖垮推送
-        print(f"[warn] AI 简介生成失败：{exc}", file=sys.stderr)
-        return None
-    text = re.sub(r"\s+", " ", text).strip().strip("「」“”\"'")
-    # 只去掉「中文 中文」之间的空格，保留英文单词间的空格
-    text = re.sub(r"(?<=[\u4e00-\u9fa5])\s+(?=[\u4e00-\u9fa5])", "", text)
-    text = re.sub(r"(?<=[\u4e00-\u9fa5])\s+(?=[，。！？；：、])", "", text)
-    text = re.sub(r"(?<=[，。！？；：、])\s+(?=[\u4e00-\u9fa5])", "", text)
-    if not text:
-        return None
-    # 模型偶尔会用英文回答，这种直接当失败，交给翻译兜底
-    if not has_cjk(text):
-        print("[warn] AI 简介返回非中文，改走翻译兜底", file=sys.stderr)
-        return None
-    if len(text) > 150:
-        text = shorten_text(text, 140)
-    return text
+    reason = "未知"
+    for attempt in range(1, attempts + 1):
+        try:
+            text = _clean_ai_text(ai_complete(prompt, cfg, max_tokens=4000, temperature=0.4))
+        except Exception as exc:  # noqa: BLE001 - 网络/额度问题都不该拖垮推送
+            reason = f"请求异常 {type(exc).__name__}: {exc}"
+            time.sleep(min(1.2 * attempt, 4))
+            continue
+
+        if not text:
+            # 这个网关（opencode.ai）会以 200 + 空 body 的形式失败，必须当失败处理
+            reason = "接口返回空内容"
+            time.sleep(0.6)
+            continue
+        if not has_cjk(text):
+            reason = "返回非中文"
+            continue
+        if len(text) < 60:
+            reason = f"过短（{len(text)} 字）"
+            # 太短大概率是模型偷懒，补一句再要
+            prompt += (
+                f"\n补充：上一版只有 {len(text)} 字，太短。"
+                "必须写满 80–110 字，补上它的使用场景和具体省了什么。"
+            )
+            continue
+
+        print(f"[ai] {repo.full_name} 简介 {len(text)} 字（第 {attempt} 次）", file=sys.stderr)
+        return text
+
+    print(f"[warn] AI 简介放弃（{repo.full_name}）：{reason}", file=sys.stderr)
+    return None
 
 
 # --------------------------------------------------------------------------
@@ -533,12 +565,26 @@ def logo_text(owner: str) -> str:
 
 _INTRO_CACHE: dict[str, str] = {}
 
+INTRO_MAX = 110  # 频道规范：简介 80–110 字
+
+
+def clamp_intro(text: str, limit: int = INTRO_MAX) -> str:
+    """硬性收在 110 字内，优先在句号处收尾，避免出现 120 字这种超标。"""
+    text = (text or "").strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    idx = max(cut.rfind("。"), cut.rfind("！"), cut.rfind("？"), cut.rfind("；"))
+    if idx >= 60:
+        return cut[: idx + 1]
+    return cut.rstrip("，、；： ") + "…"
+
 
 def intro_text(repo: Repo, cfg: Config) -> str:
     """卡片里的简介：手写 > AI > README 原文兜底。目标 80–110 字。"""
     if repo.full_name in _INTRO_CACHE:
         return _INTRO_CACHE[repo.full_name]
-    text = _intro_text_uncached(repo, cfg)
+    text = clamp_intro(_intro_text_uncached(repo, cfg))
     _INTRO_CACHE[repo.full_name] = text
     return text
 
@@ -554,15 +600,11 @@ def _intro_text_uncached(repo: Repo, cfg: Config) -> str:
         return ""
 
     if has_cjk(desc):
-        # 中文描述直接摘第一句
-        first = re.split(r"(?<=[。！？])\s", desc)[0]
-        if len(first) > 90:
-            first = first[:88].rstrip() + "…"
-        return first
+        # 中文描述直接用原文，别只截一句——截短了就成了「终身个性化辅导。」这种没信息量的碎片
+        return shorten_text(desc, 110)
 
-    # 英文描述：摘首句翻译成中文，比显示原文或写「没有中文简介」都有用
-    first = re.split(r"(?<=[.!?])\s", desc)[0]
-    if translated := ai_translate(first, cfg):
+    # 英文描述：整段翻译，同样不要只译首句
+    if translated := ai_translate(desc, cfg):
         return translated
     # 翻译也失败就不显示简介行，别用废话占位置
     return ""
