@@ -876,6 +876,21 @@ def post_buttons(repo: Repo, topics: list[str], cfg: Config) -> list[list[dict]]
     return [row1, row2, row3]
 
 
+def pick_buttons(repo: Repo, cfg: Config) -> list[list[dict]]:
+    """置顶精选的按钮：只留能立刻动手的入口，不重复正文里的链接。"""
+    row1 = [
+        {"text": "📦 打开仓库", "url": repo.url},
+        {"text": "📈 Star 趋势", "url": f"https://star-history.com/#{repo.full_name}&Date"},
+    ]
+    row2 = [
+        {"text": "👤 作者主页", "url": f"https://github.com/{repo.owner}"},
+        {"text": "📊 今日榜单", "url": "https://github.com/trending"},
+    ]
+    if cfg.manual_link:
+        row2.append({"text": "📖 频道手册", "url": cfg.manual_link})
+    return [row1, row2]
+
+
 # --------------------------------------------------------------------------
 # Telegram
 # --------------------------------------------------------------------------
@@ -1343,6 +1358,13 @@ def main(argv: list[str] | None = None) -> int:
                 file=sys.stderr,
             )
             return 0
+        if today_count > 0:
+            # 上一次中途失败/只发了一部分：只补差额，不重发整批，也不漏发
+            cfg.limit = cfg.limit - today_count
+            print(
+                f"今天已发 {today_count} 条，本次只补差额 {cfg.limit} 条",
+                file=sys.stderr,
+            )
     picked: list[Repo] = []
     picked_names: set[str] = set()
     skipped_dup = 0
@@ -1474,6 +1496,8 @@ def main(argv: list[str] | None = None) -> int:
             posted[repo.full_name] = now
             history[repo.full_name] = history_entry(repo, topics, cfg, now)
             sent += 1
+            # 逐条落盘：中途崩了也不会把已发出的记成没发，回头重复推
+            save_state(posted, history, pins)
             if message_id := result.get("message_id"):
                 tg_react(cfg, message_id)
                 sent_ids.append(message_id)
@@ -1484,6 +1508,9 @@ def main(argv: list[str] | None = None) -> int:
         time.sleep(3)  # 频道约 20 条/分钟，3 秒一条安全
 
     # ---- 运营增强：置顶「今日最值得看的 1 个」+ 投票 ----
+    if not cfg.dry_run:
+        # 正文已经发完，先落盘再折腾置顶/投票；这俩是锦上添花，失败不该拖垮整批
+        save_state(posted, history, pins)
     if not cfg.dry_run and picked:
         peak = max((r.stars_gained for r in picked), default=0)
         if cfg.pin_pick:
@@ -1510,7 +1537,7 @@ def main(argv: list[str] | None = None) -> int:
                         tg_pin(cfg, new_id)
                         pins["daily_pick"] = new_id
                     print("📌 已置顶今日精选", file=sys.stderr)
-            except RuntimeError as exc:
+            except Exception as exc:  # noqa: BLE001 - 置顶失败不影响已发出的正文
                 print(f"[warn] 置顶精选失败：{exc}", file=sys.stderr)
 
         if cfg.send_poll and len(picked) >= 2:
@@ -1519,7 +1546,7 @@ def main(argv: list[str] | None = None) -> int:
                 options = [poll_label(r, i) for i, r in enumerate(picked[: max(2, cfg.poll_options)])]
                 tg_send_poll(cfg, "今天哪个最香？", options)
                 print("🗳 投票已发出", file=sys.stderr)
-            except RuntimeError as exc:
+            except Exception as exc:  # noqa: BLE001 - 投票失败同样不该中断
                 print(f"[warn] 投票失败：{exc}", file=sys.stderr)
 
     if not cfg.dry_run:
