@@ -42,6 +42,7 @@ UA = (
 )
 
 TRENDING_URL = "https://github.com/trending?since={since}"
+TRENDING_URL_LANG = "https://github.com/trending/{lang}?since={since}"
 
 # 已发过的项目保留多久（天）。超过就从 state 里清掉，避免文件无限增长。
 STATE_TTL_DAYS = 3650  # 长期保留发送记录，避免重复推荐同一个项目
@@ -58,6 +59,7 @@ class Config:
     chat_id: str = ""
     api_base: str = "https://api.telegram.org"
     since: str = "daily"  # daily | weekly | monthly
+    trending_langs: tuple[str, ...] = ()  # 额外抓取的语言榜，如 ("python","typescript")
     limit: int = 5
     min_stars_today: int = 0
     dedup_days: int = 30  # 30 天滚动去重：同项目一个月后可再推，避免候选池被掏空
@@ -104,6 +106,11 @@ class Config:
             chat_id=env("TELEGRAM_CHAT_ID"),
             api_base=env("TELEGRAM_API_BASE", "https://api.telegram.org").rstrip("/"),
             since=env("TRENDING_SINCE", "daily") or "daily",
+            trending_langs=tuple(
+                x.strip().lower()
+                for x in env("TRENDING_LANGS").split(",")
+                if x.strip()
+            ),
             limit=env_int("LIMIT", 5),
             # 保留旧名 MIN_STARS_TODAY 作为别名，避免已部署的人升级后悄悄失效
             min_stars_today=env_int("MIN_STARS_GAINED", env_int("MIN_STARS_TODAY", 0)),
@@ -244,15 +251,22 @@ def parse_trending(page: str) -> list[Repo]:
     return repos
 
 
-def fetch_trending(since: str) -> list[Repo]:
-    page = http_get(TRENDING_URL.format(since=urllib.parse.quote(since)))
+def fetch_trending(since: str, lang: str = "") -> list[Repo]:
+    """抓榜单。lang 为空是总榜，否则是该语言榜（如 python）。"""
+    if lang:
+        url = TRENDING_URL_LANG.format(
+            lang=urllib.parse.quote(lang), since=urllib.parse.quote(since)
+        )
+    else:
+        url = TRENDING_URL.format(since=urllib.parse.quote(since))
+    page = http_get(url)
     repos = parse_trending(page)
     for repo in repos:
         repo.period = since
     if not repos:
         # 解析到 0 条，几乎一定是 GitHub 改了页面结构
         raise RuntimeError(
-            "没有从 https://github.com/trending 解析到任何项目。"
+            f"没有从 {url} 解析到任何项目。"
             "通常是 GitHub 改版导致 HTML 结构变化，需要更新 main.py 里的正则。"
         )
     return repos
@@ -716,10 +730,14 @@ def parse_topics(page: str) -> list[str]:
 
 def fetch_topics(repo: Repo) -> list[str]:
     """走 GitHub API 取 topics（页面 HTML 里已不含该信息）。失败返回空。"""
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "github-daily-bot"}
+    # 匿名调用只有 60 次/小时，扩源后很容易撞 403；workflow 里注入 GITHUB_TOKEN 后是 5000 次
+    if token := os.environ.get("GITHUB_TOKEN", "").strip():
+        headers["Authorization"] = f"Bearer {token}"
     try:
         raw = http_get(
             f"https://api.github.com/repos/{repo.full_name}/topics",
-            headers={"Accept": "application/vnd.github+json", "User-Agent": "github-daily-bot"},
+            headers=headers,
         )
         names = json.loads(raw).get("names") or []
         return [str(n) for n in names[:3]]
@@ -1415,35 +1433,47 @@ def main(argv: list[str] | None = None) -> int:
     # 先按主周期取；重复/不达标的直接换掉，用下一个顺位补位。
     # 主榜单不够时依次回退到更长的周期，避免当天榜单全是已发项目而空仓。
     periods = [cfg.since] + [p for p in ("daily", "weekly", "monthly") if p != cfg.since]
+    langs = [""] + list(cfg.trending_langs)
+    pool_raw = 0
     for since in periods:
         if len(picked) >= cfg.limit:
             break
-        print(f"抓取 https://github.com/trending?since={since} ...", file=sys.stderr)
-        try:
-            repos = fetch_trending(since)
-        except RuntimeError as exc:
-            print(f"⚠️ {since} 抓取失败：{exc}", file=sys.stderr)
-            continue
-        print(f"共解析到 {len(repos)} 个项目（{since}）", file=sys.stderr)
-        for repo in repos:
+        for lang in langs:
             if len(picked) >= cfg.limit:
                 break
-            if repo.stars_gained < cfg.min_stars_today:
-                skipped_filter += 1
+            label = f"{since}/{lang}" if lang else since
+            url = (
+                TRENDING_URL_LANG.format(lang=urllib.parse.quote(lang), since=since)
+                if lang
+                else TRENDING_URL.format(since=since)
+            )
+            print(f"抓取 {url} ...", file=sys.stderr)
+            try:
+                repos = fetch_trending(since, lang)
+            except RuntimeError as exc:
+                print(f"⚠️ {label} 抓取失败：{exc}", file=sys.stderr)
                 continue
-            # 重复项直接换掉，用榜单里的下一个顺位补位，保证发满 limit
-            if repo.full_name in picked_names or (
-                cfg.dedup_days > 0 and recently_posted(posted, repo.full_name, cfg.dedup_days)
-            ):
-                skipped_dup += 1
-                continue
-            picked.append(repo)
-            picked_names.add(repo.full_name)
+            pool_raw += len(repos)
+            print(f"共解析到 {len(repos)} 个项目（{label}）", file=sys.stderr)
+            for repo in repos:
+                if len(picked) >= cfg.limit:
+                    break
+                if repo.stars_gained < cfg.min_stars_today:
+                    skipped_filter += 1
+                    continue
+                # 重复项直接换掉，用榜单里的下一个顺位补位，保证发满 limit
+                if repo.full_name in picked_names or (
+                    cfg.dedup_days > 0 and recently_posted(posted, repo.full_name, cfg.dedup_days)
+                ):
+                    skipped_dup += 1
+                    continue
+                picked.append(repo)
+                picked_names.add(repo.full_name)
 
-    if skipped_dup or skipped_filter:
+    if pool_raw:
         print(
-            f"替换：{skipped_dup} 条重复项目已由下一个顺位补位；"
-            f"过滤：{skipped_filter} 条 star 不足 {cfg.min_stars_today}",
+            f"候选池：{pool_raw} 条原始条目 | 替换 {skipped_dup} 条重复 | "
+            f"过滤 {skipped_filter} 条 star 不足 {cfg.min_stars_today} | 可用 {len(picked)} 条",
             file=sys.stderr,
         )
 

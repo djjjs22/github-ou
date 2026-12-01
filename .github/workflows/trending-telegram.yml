@@ -52,6 +52,11 @@ jobs:
           MIN_STARS_GAINED: "50"
           DEDUP_DAYS: "30"
           TRENDING_SINCE: "daily"
+          # 总榜只有 16 条，30 天去重后经常不够 10 条；再抓几个语言榜，候选池从 50 → 130+。
+          # 留空则恢复成只抓总榜。抓满 LIMIT 就会停，不会把下面的全抓一遍。
+          TRENDING_LANGS: "python,typescript,javascript,rust,go"
+          # 匿名调 api.github.com 只有 60 次/小时，扩源后容易 403；用仓库 token 提到 5000 次
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WITH_IMAGE: "true"
           MANUAL_LINK: ${{ vars.MANUAL_LINK }}
           SITE_BASE_URL: "https://djjjs22.github.io/github-ou"
