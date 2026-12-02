@@ -1,5 +1,18 @@
 {
   "history": {
+    "FlashML-org/FreeVideo": {
+      "at": "2026-12-02T02:09:27+00:00",
+      "gained": 97,
+      "intro": "",
+      "language": "Python",
+      "topics": [
+        "diffusion-models",
+        "inference",
+        "minimax-h3"
+      ],
+      "total": 5644,
+      "url": "https://github.com/FlashML-org/FreeVideo"
+    },
     "Imbad0202/academic-research-skills": {
       "at": "2026-12-01T07:17:17+00:00",
       "gained": 127,
@@ -31,6 +44,19 @@
       "total": 63232,
       "url": "https://github.com/Nutlope/hallmark"
     },
+    "agentscope-ai/agentscope": {
+      "at": "2026-12-02T02:09:27+00:00",
+      "gained": 77,
+      "intro": "",
+      "language": "Python",
+      "topics": [
+        "agent",
+        "chatbot",
+        "large-language-models"
+      ],
+      "total": 37009,
+      "url": "https://github.com/agentscope-ai/agentscope"
+    },
     "anthropics/skills": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 18120,
@@ -51,6 +77,15 @@
       "total": 80277,
       "url": "https://github.com/cloudflare/security-audit-skill"
     },
+    "colbymchenry/codegraph": {
+      "at": "2026-12-02T02:09:27+00:00",
+      "gained": 104,
+      "intro": "",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 79366,
+      "url": "https://github.com/colbymchenry/codegraph"
+    },
     "dream-num/univer": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 1068,
@@ -63,6 +98,44 @@
       ],
       "total": 32195,
       "url": "https://github.com/dream-num/univer"
+    },
+    "github/spec-kit": {
+      "at": "2026-12-02T02:09:27+00:00",
+      "gained": 210,
+      "intro": "",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "copilot",
+        "development"
+      ],
+      "total": 153348,
+      "url": "https://github.com/github/spec-kit"
+    },
+    "google-research/paper-orchestra": {
+      "at": "2026-12-02T02:09:27+00:00",
+      "gained": 105,
+      "intro": "",
+      "language": "Python",
+      "topics": [
+        "ai-research-assistant",
+        "multi-agent-systems"
+      ],
+      "total": 7096,
+      "url": "https://github.com/google-research/paper-orchestra"
+    },
+    "hieunc229/mailflare": {
+      "at": "2026-12-02T02:09:27+00:00",
+      "gained": 103,
+      "intro": "",
+      "language": "TypeScript",
+      "topics": [
+        "cloudflare",
+        "cloudflare-workers",
+        "email"
+      ],
+      "total": 8286,
+      "url": "https://github.com/hieunc229/mailflare"
     },
     "kajisho5/ffmpeg-skill": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -116,6 +189,32 @@
       "total": 55170,
       "url": "https://github.com/obsidianmd/obsidian-skills"
     },
+    "p-e-w/heretic": {
+      "at": "2026-12-02T02:09:27+00:00",
+      "gained": 520,
+      "intro": "",
+      "language": "Python",
+      "topics": [
+        "abliteration",
+        "llm",
+        "transformer"
+      ],
+      "total": 44757,
+      "url": "https://github.com/p-e-w/heretic"
+    },
+    "phone-harness/phone-harness": {
+      "at": "2026-12-02T02:09:27+00:00",
+      "gained": 60,
+      "intro": "",
+      "language": "Python",
+      "topics": [
+        "agent",
+        "ai",
+        "automation"
+      ],
+      "total": 6583,
+      "url": "https://github.com/phone-harness/phone-harness"
+    },
     "pingdotgg/t3code": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 52556,
@@ -129,6 +228,19 @@
       "total": 84409,
       "url": "https://github.com/pingdotgg/t3code"
     },
+    "superdesigndev/treg": {
+      "at": "2026-12-02T02:09:27+00:00",
+      "gained": 85,
+      "intro": "",
+      "language": "Python",
+      "topics": [
+        "dsh-plugin",
+        "agents",
+        "api-keys"
+      ],
+      "total": 10048,
+      "url": "https://github.com/superdesigndev/treg"
+    },
     "thedotmack/claude-mem": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 16982,
@@ -141,6 +253,19 @@
       ],
       "total": 120736,
       "url": "https://github.com/thedotmack/claude-mem"
+    },
+    "twentyhq/twenty": {
+      "at": "2026-12-02T02:09:27+00:00",
+      "gained": 64,
+      "intro": "",
+      "language": "TypeScript",
+      "topics": [
+        "crm",
+        "customer",
+        "graphql"
+      ],
+      "total": 61777,
+      "url": "https://github.com/twentyhq/twenty"
     }
   },
   "pins": {
@@ -150,6 +275,7 @@
     "AgriciDaniel/claude-seo": "2026-12-01T04:56:58+00:00",
     "ChromeDevTools/chrome-devtools-mcp": "2026-11-30T06:13:55+00:00",
     "Ebony-Vinyl/dsh-our-free-model": "2026-12-01T04:56:58+00:00",
+    "FlashML-org/FreeVideo": "2026-12-02T02:09:27+00:00",
     "GoogleChrome/modern-web-guidance-src": "2026-11-30T06:13:55+00:00",
     "HKUDS/CLI-Anything": "2026-11-30T05:48:31+00:00",
     "HKUDS/DeepTutor": "2026-12-01T04:56:58+00:00",
@@ -159,17 +285,22 @@
     "Tracer-Cloud/opensre": "2026-11-29T08:10:51+00:00",
     "XiaoYouChR/Ghost-Downloader-3": "2026-11-29T08:10:51+00:00",
     "ag-ui-protocol/ag-ui": "2026-11-30T06:13:55+00:00",
+    "agentscope-ai/agentscope": "2026-12-02T02:09:27+00:00",
     "alibaba/open-code-review": "2026-11-30T06:13:55+00:00",
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
     "backnotprop/plannotator": "2026-11-30T06:13:55+00:00",
     "cathrynlavery/diagram-design": "2026-11-30T05:48:31+00:00",
     "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
+    "colbymchenry/codegraph": "2026-12-02T02:09:27+00:00",
     "cursor/plugins": "2026-11-30T05:48:31+00:00",
     "dream-num/univer": "2026-11-30T09:17:27+00:00",
     "elementalsouls/Claude-BugHunter": "2026-11-30T05:48:31+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
+    "github/spec-kit": "2026-12-02T02:09:27+00:00",
     "google-labs-code/stitch-skills": "2026-11-29T08:10:51+00:00",
+    "google-research/paper-orchestra": "2026-12-02T02:09:27+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
+    "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
     "jingyaogong/minimind": "2026-11-30T05:48:31+00:00",
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
     "meta/astryx": "2026-11-30T06:13:55+00:00",
@@ -182,13 +313,17 @@
     "obra/superpowers": "2026-11-30T05:48:31+00:00",
     "obsidianmd/obsidian-skills": "2026-11-30T09:17:27+00:00",
     "openvinotoolkit/openvino": "2026-11-30T05:48:31+00:00",
+    "p-e-w/heretic": "2026-12-02T02:09:27+00:00",
     "pbakaus/impeccable": "2026-12-01T04:56:58+00:00",
+    "phone-harness/phone-harness": "2026-12-02T02:09:27+00:00",
     "pingdotgg/t3code": "2026-11-30T09:17:27+00:00",
     "pookjw/HermesEnabler": "2026-11-30T06:13:55+00:00",
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
+    "superdesigndev/treg": "2026-12-02T02:09:27+00:00",
     "thedotmack/claude-mem": "2026-11-30T09:17:27+00:00",
     "toeverything/AFFiNE": "2026-11-29T08:10:51+00:00",
     "tradermonty/claude-trading-skills": "2026-11-30T06:13:55+00:00",
+    "twentyhq/twenty": "2026-12-02T02:09:27+00:00",
     "vercel-labs/agent-browser": "2026-12-01T04:56:58+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
