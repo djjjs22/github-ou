@@ -689,6 +689,7 @@ def format_daily_pick(
 
     Telegram 规范：置顶位是给"一眼看完"用的，最多 3 行正文 + 按钮。
     """
+    today = datetime.now().strftime("%m-%d")
     meta = f"{lang_badge(repo.language)} {esc(repo.language or '未知')}"
     if repo.stars_total:
         meta += f" · ⭐ {repo.stars_total:,}"
@@ -696,12 +697,16 @@ def format_daily_pick(
         meta += f" · {repo.period_label} <b>+{repo.stars_gained:,}</b>"
 
     lines = [
-        "<b>📌 今日最值得看的 1 个</b>",
+        f"<b>📌 今日最值得看的 1 个 · {today} 更新</b>",
         f'<a href="{repo.url}"><b>{esc(repo.full_name)}</b></a>',
         meta,
     ]
-    if intro := short_intro(repo, cfg, limit=36):
-        lines.append(intro)
+    if topics:
+        chips = "　".join(f"#{esc(t)}" for t in topics[:3])
+        lines.append(f"🏷 {chips}")
+    # 置顶也要有完整简介，不能只剩一行元数据（用户 12-02 明确要求）
+    if intro := intro_text(repo, cfg):
+        lines += ["", "<b>📖 项目简介</b>", esc(clamp_intro(intro, 110))]
     return "\n".join(lines)
 
 
