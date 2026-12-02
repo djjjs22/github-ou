@@ -452,7 +452,8 @@ def ai_intro(repo: Repo, cfg: Config, attempts: int = 5) -> str | None:
             text = _clean_ai_text(ai_complete(prompt, cfg, max_tokens=4000, temperature=0.4))
         except Exception as exc:  # noqa: BLE001 - 网络/额度问题都不该拖垮推送
             reason = f"请求异常 {type(exc).__name__}: {exc}"
-            time.sleep(min(1.2 * attempt, 4))
+            # 429 是网关级限流，短睡只会继续撞墙；退避到 8 秒并让出配额
+            time.sleep(8 if "429" in str(exc) else min(1.2 * attempt, 4))
             continue
 
         if not text:
@@ -578,8 +579,44 @@ def logo_text(owner: str) -> str:
 
 
 _INTRO_CACHE: dict[str, str] = {}
+_AI_RATE_LIMITED = False
 
 INTRO_MAX = 110  # 频道规范：简介 80–110 字
+
+
+def prefetch_intros(repos: list[Repo], cfg: Config) -> None:
+    """整批一次性生成简介。逐条调用会把 AI 网关打到 429（12-02 事故），必须先批量。"""
+    global _AI_RATE_LIMITED
+    if not cfg.ai_api_key or _AI_RATE_LIMITED:
+        return
+    todo = [r for r in repos if r.full_name not in _INTRO_CACHE]
+    if not todo:
+        return
+    blocks = []
+    for i, r in enumerate(todo, 1):
+        blocks.append(
+            f"{i}. <repo>{r.full_name}</repo> "
+            f"<description>{(r.description or '')[:200]}</description> "
+            f"<language>{r.language or ''}</language>"
+        )
+    prompt = (
+        "你是「GitHub 每日热门」频道的编辑。为下面每个仓库写一段中文简介，用于频道卡片。\n"
+        "每条要求：80–110 字；说清它解决什么问题、怎么用、省了什么；摘取核心内容，"
+        "说人话，不罗列功能，不要营销腔，不用「赋能」「一站式」「颠覆」。\n"
+        '严格输出 JSON 数组，格式 [{"i":1,"intro":"..."}]，只输出 JSON，不要其它文字。\n\n'
+        + "\n".join(blocks)
+    )
+    try:
+        items = json.loads(ai_complete(prompt, cfg, max_tokens=8000, temperature=0.4))
+        for item in items:
+            i = int(item.get("i", 0))
+            text = _clean_ai_text(str(item.get("intro", "")))
+            if 1 <= i <= len(todo) and 60 <= len(text) <= 150 and has_cjk(text):
+                _INTRO_CACHE[todo[i - 1].full_name] = clamp_intro(text)
+        print(f"✅ 批量预生成简介：{len(_INTRO_CACHE)} 条", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001 - 失败交给逐条兜底，但不能反复撞限流
+        _AI_RATE_LIMITED = True
+        print(f"[warn] 批量简介失败，逐条兜底请求已限流：{exc}", file=sys.stderr)
 
 
 def clamp_intro(text: str, limit: int = INTRO_MAX) -> str:
@@ -1479,6 +1516,28 @@ def main(argv: list[str] | None = None) -> int:
 
     if not picked:
         print("本次没有新项目可发（都被去重或过滤掉了）", file=sys.stderr)
+        return 0
+
+    # ---- 质量闸门：没有合格中文简介的条目一律不发 ----
+    prefetch_intros(picked, cfg)
+    qualified: list[Repo] = []
+    for repo in picked:
+        intro = intro_text(repo, cfg)
+        if len(intro) < 60:
+            print(
+                f"[warn] 简介不合格（{len(intro)} 字），拦下 {repo.full_name}",
+                file=sys.stderr,
+            )
+            continue
+        qualified.append(repo)
+    if len(qualified) < len(picked):
+        print(
+            f"[warn] 简介闸门：{len(picked) - len(qualified)} 条被拦下，实际发 {len(qualified)} 条",
+            file=sys.stderr,
+        )
+    picked = qualified
+    if not picked:
+        print("全部候选都因简介不合格被拦下，本次不发", file=sys.stderr)
         return 0
 
     sent = 0
