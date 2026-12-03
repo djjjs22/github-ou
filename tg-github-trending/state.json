@@ -1,5 +1,31 @@
 {
   "history": {
+    "DietrichGebert/ponytail": {
+      "at": "2026-12-03T01:13:26+00:00",
+      "gained": 772,
+      "intro": "让 AI 助手像「最懒的资深工程师」那样思考：先问这段代码是否真有必要写，能复用现有方案就不新增。用来压制过度设计和无谓抽象，最终改动更小、更好维护，省掉日后清理冗余代码的功夫。",
+      "language": "JavaScript",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude"
+      ],
+      "total": 203669,
+      "url": "https://github.com/DietrichGebert/ponytail"
+    },
+    "Fission-AI/OpenSpec": {
+      "at": "2026-12-03T01:13:26+00:00",
+      "gained": 113,
+      "intro": "面向 AI 编程助手的规格驱动开发方案：先写清需求规格，再让 AI 按规格实现，避免它自行发挥、改出跑偏的代码。接入 Claude Code 等工具后，团队能共享同一份上下文，减少反复解释和返工。",
+      "language": "TypeScript",
+      "topics": [
+        "spec",
+        "ai",
+        "context-engineering"
+      ],
+      "total": 76292,
+      "url": "https://github.com/Fission-AI/OpenSpec"
+    },
     "FlashML-org/FreeVideo": {
       "at": "2026-12-02T02:09:27+00:00",
       "gained": 97,
@@ -35,6 +61,15 @@
       "total": 10507,
       "url": "https://github.com/Jakeschincariol/instagram-agent-skill"
     },
+    "NYLLON-SOFTWARE/SignuDoc": {
+      "at": "2026-12-03T01:13:26+00:00",
+      "gained": 53,
+      "intro": "开源的电子签名平台，自己部署就能发起签署、收集签名并留存记录，不必按份付费买商业服务。适合需要处理合同、审批单的小团队，文件留在自己服务器上，省下订阅开销，也少一层数据外流顾虑。",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 3971,
+      "url": "https://github.com/NYLLON-SOFTWARE/SignuDoc"
+    },
     "Nutlope/hallmark": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 21544,
@@ -43,6 +78,19 @@
       "topics": [],
       "total": 63232,
       "url": "https://github.com/Nutlope/hallmark"
+    },
+    "affaan-m/ECC": {
+      "at": "2026-12-03T01:13:26+00:00",
+      "gained": 845,
+      "intro": "给 Claude Code、Codex、Cursor 等编码智能体加装的优化层：用技能、记忆和安全约束规范它的行为，并让它先查证再动手。装好后智能体更少乱改文件、重复犯错，省下盯梢和收拾烂摊子的时间。",
+      "language": "JavaScript",
+      "topics": [
+        "ai-agents",
+        "anthropic",
+        "claude"
+      ],
+      "total": 315333,
+      "url": "https://github.com/affaan-m/ECC"
     },
     "agentscope-ai/agentscope": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -56,6 +104,15 @@
       ],
       "total": 37009,
       "url": "https://github.com/agentscope-ai/agentscope"
+    },
+    "anomalyco/opencode": {
+      "at": "2026-12-03T01:13:26+00:00",
+      "gained": 253,
+      "intro": "开源编码智能体，在终端里读你的代码库、改文件、跑命令，把「提需求—实现—验证」这一串交给它。不绑定单一模型厂商，可自行接 API 或本地模型，省下商业订阅费用，也方便按自己习惯定制。",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 230693,
+      "url": "https://github.com/anomalyco/opencode"
     },
     "anthropics/skills": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -98,6 +155,15 @@
       ],
       "total": 32195,
       "url": "https://github.com/dream-num/univer"
+    },
+    "earendil-works/pi": {
+      "at": "2026-12-03T01:13:26+00:00",
+      "gained": 216,
+      "intro": "一套搭建 AI 智能体的工具箱：统一各家大模型的调用接口，附带智能体循环、终端界面和可直接用的编码命令行。想自己做 agent 时不用从零拼装底层，接上模型就能跑起来，省掉大量胶水代码。",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 125304,
+      "url": "https://github.com/earendil-works/pi"
     },
     "github/spec-kit": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -149,6 +215,19 @@
       ],
       "total": 12816,
       "url": "https://github.com/kajisho5/ffmpeg-skill"
+    },
+    "michael-denyer/pstack-claude": {
+      "at": "2026-12-03T01:13:26+00:00",
+      "gained": 51,
+      "intro": "把严谨的智能体工作流程打包成可复用配置，覆盖 Claude Code、Codex、Gemini 等十几种工具。按步骤推进需求分析、实现与检查，让 AI 不跳步，适合想让自动化开发过程更可控、少出隐性问题的团队。",
+      "language": "JavaScript",
+      "topics": [
+        "agent-skills",
+        "agentic-ai",
+        "anthropic"
+      ],
+      "total": 5151,
+      "url": "https://github.com/michael-denyer/pstack-claude"
     },
     "microsoft/markitdown": {
       "at": "2026-12-01T07:17:17+00:00",
@@ -241,6 +320,32 @@
       "total": 10048,
       "url": "https://github.com/superdesigndev/treg"
     },
+    "sveltejs/svelte": {
+      "at": "2026-12-03T01:13:26+00:00",
+      "gained": 57,
+      "intro": "把组件在构建时编译成精简的原生 JS，运行时几乎不带框架负担，页面更小更快。写起来接近普通 HTML、CSS 和 JS，状态更新不用手动操作 DOM，适合想少写样板代码、又在意加载性能的前端项目。",
+      "language": "JavaScript",
+      "topics": [
+        "template",
+        "ui",
+        "compiler"
+      ],
+      "total": 90163,
+      "url": "https://github.com/sveltejs/svelte"
+    },
+    "t8y2/dbx": {
+      "at": "2026-12-03T01:13:26+00:00",
+      "gained": 130,
+      "intro": "轻量跨平台数据库客户端，一个工具连 MySQL、PostgreSQL、SQLite、Redis、MongoDB 等上百种库。",
+      "language": "Rust",
+      "topics": [
+        "clickhouse",
+        "database",
+        "database-client"
+      ],
+      "total": 32218,
+      "url": "https://github.com/t8y2/dbx"
+    },
     "thedotmack/claude-mem": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 16982,
@@ -266,6 +371,15 @@
       ],
       "total": 61777,
       "url": "https://github.com/twentyhq/twenty"
+    },
+    "vercel-labs/agent-skills": {
+      "at": "2026-12-03T01:13:26+00:00",
+      "gained": 60,
+      "intro": "Vercel 官方整理的智能体技能合集，把部署、框架用法等常见操作写成 AI 能直接调用的说明文件。放进项目后，编码助手按官方推荐做法动手，不用每次口述背景，减少配置出错和来回查文档。",
+      "language": "JavaScript",
+      "topics": [],
+      "total": 35363,
+      "url": "https://github.com/vercel-labs/agent-skills"
     }
   },
   "pins": {
@@ -274,19 +388,24 @@
   "posted": {
     "AgriciDaniel/claude-seo": "2026-12-01T04:56:58+00:00",
     "ChromeDevTools/chrome-devtools-mcp": "2026-11-30T06:13:55+00:00",
+    "DietrichGebert/ponytail": "2026-12-03T01:13:26+00:00",
     "Ebony-Vinyl/dsh-our-free-model": "2026-12-01T04:56:58+00:00",
+    "Fission-AI/OpenSpec": "2026-12-03T01:13:26+00:00",
     "FlashML-org/FreeVideo": "2026-12-02T02:09:27+00:00",
     "GoogleChrome/modern-web-guidance-src": "2026-11-30T06:13:55+00:00",
     "HKUDS/CLI-Anything": "2026-11-30T05:48:31+00:00",
     "HKUDS/DeepTutor": "2026-12-01T04:56:58+00:00",
     "Imbad0202/academic-research-skills": "2026-12-01T07:17:17+00:00",
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
+    "NYLLON-SOFTWARE/SignuDoc": "2026-12-03T01:13:26+00:00",
     "Nutlope/hallmark": "2026-11-30T09:17:27+00:00",
     "Tracer-Cloud/opensre": "2026-11-29T08:10:51+00:00",
     "XiaoYouChR/Ghost-Downloader-3": "2026-11-29T08:10:51+00:00",
+    "affaan-m/ECC": "2026-12-03T01:13:26+00:00",
     "ag-ui-protocol/ag-ui": "2026-11-30T06:13:55+00:00",
     "agentscope-ai/agentscope": "2026-12-02T02:09:27+00:00",
     "alibaba/open-code-review": "2026-11-30T06:13:55+00:00",
+    "anomalyco/opencode": "2026-12-03T01:13:26+00:00",
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
     "backnotprop/plannotator": "2026-11-30T06:13:55+00:00",
     "cathrynlavery/diagram-design": "2026-11-30T05:48:31+00:00",
@@ -294,6 +413,7 @@
     "colbymchenry/codegraph": "2026-12-02T02:09:27+00:00",
     "cursor/plugins": "2026-11-30T05:48:31+00:00",
     "dream-num/univer": "2026-11-30T09:17:27+00:00",
+    "earendil-works/pi": "2026-12-03T01:13:26+00:00",
     "elementalsouls/Claude-BugHunter": "2026-11-30T05:48:31+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
     "github/spec-kit": "2026-12-02T02:09:27+00:00",
@@ -304,6 +424,7 @@
     "jingyaogong/minimind": "2026-11-30T05:48:31+00:00",
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
     "meta/astryx": "2026-11-30T06:13:55+00:00",
+    "michael-denyer/pstack-claude": "2026-12-03T01:13:26+00:00",
     "microsoft/markitdown": "2026-12-01T07:17:17+00:00",
     "milind-soni/OpenMausBot": "2026-11-30T09:17:27+00:00",
     "mjmirza/app-store-compliance": "2026-11-29T08:10:51+00:00",
@@ -320,11 +441,14 @@
     "pookjw/HermesEnabler": "2026-11-30T06:13:55+00:00",
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
     "superdesigndev/treg": "2026-12-02T02:09:27+00:00",
+    "sveltejs/svelte": "2026-12-03T01:13:26+00:00",
+    "t8y2/dbx": "2026-12-03T01:13:26+00:00",
     "thedotmack/claude-mem": "2026-11-30T09:17:27+00:00",
     "toeverything/AFFiNE": "2026-11-29T08:10:51+00:00",
     "tradermonty/claude-trading-skills": "2026-11-30T06:13:55+00:00",
     "twentyhq/twenty": "2026-12-02T02:09:27+00:00",
     "vercel-labs/agent-browser": "2026-12-01T04:56:58+00:00",
+    "vercel-labs/agent-skills": "2026-12-03T01:13:26+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
     "zhouxiaoka/autoclip": "2026-11-29T08:10:51+00:00"
