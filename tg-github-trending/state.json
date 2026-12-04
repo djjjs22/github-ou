@@ -79,6 +79,32 @@
       "total": 63232,
       "url": "https://github.com/Nutlope/hallmark"
     },
+    "Tencent/LoopForge": {
+      "at": "2026-12-04T01:38:40+00:00",
+      "gained": 118,
+      "intro": "自托管的编码代理工作流引擎，把 CodeBuddy、Codex、Claude Code 这些工具串成流水线，用脚本编排，并在关键节点插入人工审批。",
+      "language": "Go",
+      "topics": [
+        "agent-orchestration",
+        "agentic-workflow",
+        "ai-agents"
+      ],
+      "total": 6257,
+      "url": "https://github.com/Tencent/LoopForge"
+    },
+    "ZhuLinsen/daily_stock_analysis": {
+      "at": "2026-12-04T01:38:40+00:00",
+      "gained": 1161,
+      "intro": "用大模型做的多市场股票分析系统，汇总多个来源的行情和实时新闻，生成决策看板并自动推送到手机。可以挂在免费额度上定时跑，省去每天手动翻数据、看新闻的时间，适合想建立固定复盘习惯的散户。",
+      "language": "Python",
+      "topics": [
+        "aigc",
+        "llm",
+        "quant"
+      ],
+      "total": 75862,
+      "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+    },
     "affaan-m/ECC": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 845,
@@ -125,6 +151,19 @@
       "total": 202511,
       "url": "https://github.com/anthropics/skills"
     },
+    "appwrite/appwrite": {
+      "at": "2026-12-04T01:38:40+00:00",
+      "gained": 59,
+      "intro": "开源后端云平台，把用户认证、数据库、文件存储、云函数、消息推送和实时订阅打包在一起。用 Docker 自托管，前端通过官方 SDK 直接调用，省去分别搭建和对接多个基础服务的功夫，适合想快速上线、又不想被云厂商锁定的团队…",
+      "language": "TypeScript",
+      "topics": [
+        "appwrite",
+        "docker",
+        "backend-as-a-service"
+      ],
+      "total": 58818,
+      "url": "https://github.com/appwrite/appwrite"
+    },
     "cloudflare/security-audit-skill": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 27928,
@@ -165,6 +204,15 @@
       "total": 125304,
       "url": "https://github.com/earendil-works/pi"
     },
+    "egoist/mygo": {
+      "at": "2026-12-04T01:38:40+00:00",
+      "gained": 65,
+      "intro": "用 Go 写桌面应用的框架，界面可以选系统原生控件，也可以套 Web 前端。业务逻辑集中在一门语言里，编译出单个可执行文件分发，省去同时维护前后端两套工程和打包环境的麻烦，适合熟悉 Go 的开发者。",
+      "language": "Go",
+      "topics": [],
+      "total": 7477,
+      "url": "https://github.com/egoist/mygo"
+    },
     "github/spec-kit": {
       "at": "2026-12-02T02:09:27+00:00",
       "gained": 210,
@@ -203,6 +251,19 @@
       "total": 8286,
       "url": "https://github.com/hieunc229/mailflare"
     },
+    "jiwoochris/artex-global": {
+      "at": "2026-12-04T01:38:40+00:00",
+      "gained": 135,
+      "intro": "基于大模型的多代理自主渗透测试框架，多个智能体分工完成侦察、验证等环节，默认英文界面，可切换中、韩、日、西语。仅限授权范围内的防御与检测使用，省去手工串联工具的时间，让测试流程更容易复现。",
+      "language": "Go",
+      "topics": [
+        "ai-agent",
+        "autonomous-agents",
+        "blue-team"
+      ],
+      "total": 5821,
+      "url": "https://github.com/jiwoochris/artex-global"
+    },
     "kajisho5/ffmpeg-skill": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 3016,
@@ -215,6 +276,18 @@
       ],
       "total": 12816,
       "url": "https://github.com/kajisho5/ffmpeg-skill"
+    },
+    "lbjlaq/Antigravity-Manager": {
+      "at": "2026-12-04T01:38:40+00:00",
+      "gained": 88,
+      "intro": "针对 Antigravity 工具的账号管理器，解决多账号来回登录、手动切换太麻烦的问题。基于 Tauri v2 和 React 开发，装上后可一键在不同账号间切换，省去反复退出登录、重填凭据的时间，适合需要同时维护多个…",
+      "language": "Rust",
+      "topics": [
+        "account-manager",
+        "antigravity"
+      ],
+      "total": 34859,
+      "url": "https://github.com/lbjlaq/Antigravity-Manager"
     },
     "michael-denyer/pstack-claude": {
       "at": "2026-12-03T01:13:26+00:00",
@@ -254,6 +327,15 @@
       ],
       "total": 29194,
       "url": "https://github.com/milind-soni/OpenMausBot"
+    },
+    "multica-ai/multica": {
+      "at": "2026-12-04T01:38:40+00:00",
+      "gained": 164,
+      "intro": "一块人和 AI 编码代理共用的任务板，代理会像同事一样认领任务、提交进展。源码可见、支持自托管，团队把待办丢进去就能让代理接手干活，省去在聊天窗口和仓库之间反复转述需求的麻烦，进度也看得见。",
+      "language": "Go",
+      "topics": [],
+      "total": 59028,
+      "url": "https://github.com/multica-ai/multica"
     },
     "obsidianmd/obsidian-skills": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -306,6 +388,32 @@
       ],
       "total": 84409,
       "url": "https://github.com/pingdotgg/t3code"
+    },
+    "rtk-ai/rtk": {
+      "at": "2026-12-04T01:38:40+00:00",
+      "gained": 140,
+      "intro": "一个命令行代理，挡在开发命令和模型之间，把输出压缩后再交给 LLM，常见开发命令能省下六到九成 token。单个 Rust 二进制、无额外依赖，装上即用，省的是调用费用和上下文占用，适合常让 AI 读日志、跑测试的人。",
+      "language": "Rust",
+      "topics": [
+        "agentic-coding",
+        "ai-coding",
+        "anthropic"
+      ],
+      "total": 88718,
+      "url": "https://github.com/rtk-ai/rtk"
+    },
+    "rustdesk/rustdesk": {
+      "at": "2026-12-04T01:38:40+00:00",
+      "gained": 263,
+      "intro": "开源的远程桌面工具，可以自己搭中继服务器，不依赖第三方云。客户端填上自建服务地址就能远程控制另一台电脑，画面和文件传输都在自己手里，省下商业软件的订阅费，也不用担心数据经过别人的服务器。",
+      "language": "Rust",
+      "topics": [
+        "remote-control",
+        "remote-desktop",
+        "teamviewer"
+      ],
+      "total": 133054,
+      "url": "https://github.com/rustdesk/rustdesk"
     },
     "superdesigndev/treg": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -380,6 +488,19 @@
       "topics": [],
       "total": 35363,
       "url": "https://github.com/vercel-labs/agent-skills"
+    },
+    "vxcontrol/pentagi": {
+      "at": "2026-12-04T01:38:40+00:00",
+      "gained": 88,
+      "intro": "一套可自主运行的 AI 代理系统，把复杂的渗透测试任务交给多个智能体分工执行，从信息收集到漏洞验证自动推进。部署后由人设定目标、查看过程记录，省去重复的手工探测步骤，适合在授权范围内做安全评估的团队。",
+      "language": "Go",
+      "topics": [
+        "ai-agents",
+        "ai-security-tool",
+        "autonomous-agents"
+      ],
+      "total": 35643,
+      "url": "https://github.com/vxcontrol/pentagi"
     }
   },
   "pins": {
@@ -399,14 +520,17 @@
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
     "NYLLON-SOFTWARE/SignuDoc": "2026-12-03T01:13:26+00:00",
     "Nutlope/hallmark": "2026-11-30T09:17:27+00:00",
+    "Tencent/LoopForge": "2026-12-04T01:38:40+00:00",
     "Tracer-Cloud/opensre": "2026-11-29T08:10:51+00:00",
     "XiaoYouChR/Ghost-Downloader-3": "2026-11-29T08:10:51+00:00",
+    "ZhuLinsen/daily_stock_analysis": "2026-12-04T01:38:40+00:00",
     "affaan-m/ECC": "2026-12-03T01:13:26+00:00",
     "ag-ui-protocol/ag-ui": "2026-11-30T06:13:55+00:00",
     "agentscope-ai/agentscope": "2026-12-02T02:09:27+00:00",
     "alibaba/open-code-review": "2026-11-30T06:13:55+00:00",
     "anomalyco/opencode": "2026-12-03T01:13:26+00:00",
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
+    "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
     "backnotprop/plannotator": "2026-11-30T06:13:55+00:00",
     "cathrynlavery/diagram-design": "2026-11-30T05:48:31+00:00",
     "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
@@ -414,6 +538,7 @@
     "cursor/plugins": "2026-11-30T05:48:31+00:00",
     "dream-num/univer": "2026-11-30T09:17:27+00:00",
     "earendil-works/pi": "2026-12-03T01:13:26+00:00",
+    "egoist/mygo": "2026-12-04T01:38:40+00:00",
     "elementalsouls/Claude-BugHunter": "2026-11-30T05:48:31+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
     "github/spec-kit": "2026-12-02T02:09:27+00:00",
@@ -422,12 +547,15 @@
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
     "jingyaogong/minimind": "2026-11-30T05:48:31+00:00",
+    "jiwoochris/artex-global": "2026-12-04T01:38:40+00:00",
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
+    "lbjlaq/Antigravity-Manager": "2026-12-04T01:38:40+00:00",
     "meta/astryx": "2026-11-30T06:13:55+00:00",
     "michael-denyer/pstack-claude": "2026-12-03T01:13:26+00:00",
     "microsoft/markitdown": "2026-12-01T07:17:17+00:00",
     "milind-soni/OpenMausBot": "2026-11-30T09:17:27+00:00",
     "mjmirza/app-store-compliance": "2026-11-29T08:10:51+00:00",
+    "multica-ai/multica": "2026-12-04T01:38:40+00:00",
     "mvanhorn/last30days-skill": "2026-11-30T05:48:31+00:00",
     "n8n-io/nod": "2026-11-30T06:13:55+00:00",
     "nginx/nginx": "2026-11-30T05:48:31+00:00",
@@ -439,6 +567,8 @@
     "phone-harness/phone-harness": "2026-12-02T02:09:27+00:00",
     "pingdotgg/t3code": "2026-11-30T09:17:27+00:00",
     "pookjw/HermesEnabler": "2026-11-30T06:13:55+00:00",
+    "rtk-ai/rtk": "2026-12-04T01:38:40+00:00",
+    "rustdesk/rustdesk": "2026-12-04T01:38:40+00:00",
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
     "superdesigndev/treg": "2026-12-02T02:09:27+00:00",
     "sveltejs/svelte": "2026-12-03T01:13:26+00:00",
@@ -449,6 +579,7 @@
     "twentyhq/twenty": "2026-12-02T02:09:27+00:00",
     "vercel-labs/agent-browser": "2026-12-01T04:56:58+00:00",
     "vercel-labs/agent-skills": "2026-12-03T01:13:26+00:00",
+    "vxcontrol/pentagi": "2026-12-04T01:38:40+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
     "zhouxiaoka/autoclip": "2026-11-29T08:10:51+00:00"
