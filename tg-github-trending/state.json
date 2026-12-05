@@ -52,6 +52,19 @@
       "total": 59179,
       "url": "https://github.com/Imbad0202/academic-research-skills"
     },
+    "Infisical/infisical": {
+      "at": "2026-12-05T01:07:46+00:00",
+      "gained": 66,
+      "intro": "解决密钥、证书和访问权限散落在代码、配置和 CI 里的问题。开源平台把敏感信息集中管理，再按身份和权限注入给应用或 AI Agent，减少明文泄露风险，也省去自己拼一套加密存储、权限控制和审计流程。",
+      "language": "TypeScript",
+      "topics": [
+        "environment-variables",
+        "secret-management",
+        "secrets"
+      ],
+      "total": 31361,
+      "url": "https://github.com/Infisical/infisical"
+    },
     "Jakeschincariol/instagram-agent-skill": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 6697,
@@ -79,6 +92,32 @@
       "total": 63232,
       "url": "https://github.com/Nutlope/hallmark"
     },
+    "Shubhamsaboo/awesome-llm-apps": {
+      "at": "2026-12-05T01:07:46+00:00",
+      "gained": 143,
+      "intro": "收集 100 多个可运行的 AI Agent、Agent 技能和 RAG 应用示例，每个项目带代码和说明。想学或快速改一个 LLM 应用时，直接找相近例子跑起来再改，省去从空项目搭骨架、配环境和搜教程的时间。",
+      "language": "Python",
+      "topics": [
+        "llms",
+        "rag",
+        "python"
+      ],
+      "total": 146887,
+      "url": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+    },
+    "TauricResearch/TradingAgents": {
+      "at": "2026-12-05T01:07:46+00:00",
+      "gained": 215,
+      "intro": "面向金融研究的多智能体项目，把行情、新闻、基本面等分析拆给不同角色协作，最后汇总成研究结论。按示例配置数据源和模型即可跑起来，方便搭可复现的实验流程，省去从零编排代理、工具和提示词的工作。",
+      "language": "TypeScript",
+      "topics": [
+        "agent",
+        "finance",
+        "llm"
+      ],
+      "total": 125113,
+      "url": "https://github.com/TauricResearch/TradingAgents"
+    },
     "Tencent/LoopForge": {
       "at": "2026-12-04T01:38:40+00:00",
       "gained": 118,
@@ -91,6 +130,19 @@
       ],
       "total": 6257,
       "url": "https://github.com/Tencent/LoopForge"
+    },
+    "Universidade-Livre/ciencia-da-computacao": {
+      "at": "2026-12-05T01:07:46+00:00",
+      "gained": 59,
+      "intro": "用开源路线图把计算机科学自学课程组织起来，覆盖数学、编程、系统等方向，并按阶段给出学习顺序和资源。想自学 CS 的人可以照着清单选课、安排进度，少走弯路，也省去到处搜集和排序资料的时间。",
+      "language": "",
+      "topics": [
+        "awesome-list",
+        "curriculo",
+        "cursos"
+      ],
+      "total": 21312,
+      "url": "https://github.com/Universidade-Livre/ciencia-da-computacao"
     },
     "ZhuLinsen/daily_stock_analysis": {
       "at": "2026-12-04T01:38:40+00:00",
@@ -130,6 +182,15 @@
       ],
       "total": 37009,
       "url": "https://github.com/agentscope-ai/agentscope"
+    },
+    "andrewyng/openworker": {
+      "at": "2026-12-05T01:07:46+00:00",
+      "gained": 297,
+      "intro": "由 Andrew Ng 团队开源的 Python AI 工作器项目，提供可运行的基础结构，用来把模型、工具和任务流程接起来。按说明配置环境和任务即可启动，适合做自动化任务原型，省去从零搭建代理循环、工具调用和状态管理。",
+      "language": "Python",
+      "topics": [],
+      "total": 20418,
+      "url": "https://github.com/andrewyng/openworker"
     },
     "anomalyco/opencode": {
       "at": "2026-12-03T01:13:26+00:00",
@@ -213,6 +274,19 @@
       "total": 7477,
       "url": "https://github.com/egoist/mygo"
     },
+    "ethanplusai/sellbird": {
+      "at": "2026-12-05T01:07:46+00:00",
+      "gained": 291,
+      "intro": "开源冷邮件外联工具，借助已有的 Claude 或 ChatGPT 订阅，把找公司、找决策人、验证邮箱、写个性化邮件和发送串成流程。按说明配置账号与线索即可运行，省去在多款外联工具间切换和手工整理名单的时间。",
+      "language": "Python",
+      "topics": [
+        "ai-agent",
+        "autonomous-agent",
+        "claude"
+      ],
+      "total": 8365,
+      "url": "https://github.com/ethanplusai/sellbird"
+    },
     "github/spec-kit": {
       "at": "2026-12-02T02:09:27+00:00",
       "gained": 210,
@@ -288,6 +362,15 @@
       ],
       "total": 34859,
       "url": "https://github.com/lbjlaq/Antigravity-Manager"
+    },
+    "mattpocock/skills": {
+      "at": "2026-12-05T01:07:46+00:00",
+      "gained": 694,
+      "intro": "作者把自己在 .agents 目录里常用的 Agent 技能整理成可复用文件，面向真实工程任务。使用时放进项目的代理配置，让 AI 按固定流程读代码、排错或写测试，减少每次重复交代背景和规则，也降低执行跑偏的概率。",
+      "language": "Shell",
+      "topics": [],
+      "total": 339543,
+      "url": "https://github.com/mattpocock/skills"
     },
     "michael-denyer/pstack-claude": {
       "at": "2026-12-03T01:13:26+00:00",
@@ -389,6 +472,19 @@
       "total": 84409,
       "url": "https://github.com/pingdotgg/t3code"
     },
+    "ravindu644/Droidspaces-OSS": {
+      "at": "2026-12-05T01:07:46+00:00",
+      "gained": 135,
+      "intro": "在 Android 和 Linux 上运行完整 Linux 发行版的轻量容器运行时，思路类似 LXC。通过容器隔离系统环境，让手机或开发机直接跑 Linux 工具和服务，不必开笨重虚拟机，节省内存和启动时间，性能接近原生…",
+      "language": "Kotlin",
+      "topics": [
+        "android",
+        "containerization",
+        "docker"
+      ],
+      "total": 3079,
+      "url": "https://github.com/ravindu644/Droidspaces-OSS"
+    },
     "rtk-ai/rtk": {
       "at": "2026-12-04T01:38:40+00:00",
       "gained": 140,
@@ -467,6 +563,19 @@
       "total": 120736,
       "url": "https://github.com/thedotmack/claude-mem"
     },
+    "thesysdev/openui": {
+      "at": "2026-12-05T01:07:46+00:00",
+      "gained": 231,
+      "intro": "为生成式界面定义开放规范，让模型输出的界面描述能被前端稳定渲染成组件，而不是各团队各写一套解析逻辑。开发者按规范接入渲染器，统一描述结构，减少前后端反复对字段和适配不同模型输出的成本。",
+      "language": "TypeScript",
+      "topics": [
+        "agents",
+        "generative-ui",
+        "ai"
+      ],
+      "total": 17196,
+      "url": "https://github.com/thesysdev/openui"
+    },
     "twentyhq/twenty": {
       "at": "2026-12-02T02:09:27+00:00",
       "gained": 64,
@@ -488,6 +597,19 @@
       "topics": [],
       "total": 35363,
       "url": "https://github.com/vercel-labs/agent-skills"
+    },
+    "vllm-project/vllm": {
+      "at": "2026-12-05T01:07:46+00:00",
+      "gained": 81,
+      "intro": "解决大模型推理显存占用高、吞吐低的问题。作为 Python 推理与服务引擎，用分页注意力和连续批处理提高 GPU 利用率；按文档加载模型并启动服务即可，省去自己写高性能推理后端、批处理和调度逻辑。",
+      "language": "Python",
+      "topics": [
+        "gpt",
+        "llm",
+        "pytorch"
+      ],
+      "total": 98220,
+      "url": "https://github.com/vllm-project/vllm"
     },
     "vxcontrol/pentagi": {
       "at": "2026-12-04T01:38:40+00:00",
@@ -517,17 +639,22 @@
     "HKUDS/CLI-Anything": "2026-11-30T05:48:31+00:00",
     "HKUDS/DeepTutor": "2026-12-01T04:56:58+00:00",
     "Imbad0202/academic-research-skills": "2026-12-01T07:17:17+00:00",
+    "Infisical/infisical": "2026-12-05T01:07:46+00:00",
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
     "NYLLON-SOFTWARE/SignuDoc": "2026-12-03T01:13:26+00:00",
     "Nutlope/hallmark": "2026-11-30T09:17:27+00:00",
+    "Shubhamsaboo/awesome-llm-apps": "2026-12-05T01:07:46+00:00",
+    "TauricResearch/TradingAgents": "2026-12-05T01:07:46+00:00",
     "Tencent/LoopForge": "2026-12-04T01:38:40+00:00",
     "Tracer-Cloud/opensre": "2026-11-29T08:10:51+00:00",
+    "Universidade-Livre/ciencia-da-computacao": "2026-12-05T01:07:46+00:00",
     "XiaoYouChR/Ghost-Downloader-3": "2026-11-29T08:10:51+00:00",
     "ZhuLinsen/daily_stock_analysis": "2026-12-04T01:38:40+00:00",
     "affaan-m/ECC": "2026-12-03T01:13:26+00:00",
     "ag-ui-protocol/ag-ui": "2026-11-30T06:13:55+00:00",
     "agentscope-ai/agentscope": "2026-12-02T02:09:27+00:00",
     "alibaba/open-code-review": "2026-11-30T06:13:55+00:00",
+    "andrewyng/openworker": "2026-12-05T01:07:46+00:00",
     "anomalyco/opencode": "2026-12-03T01:13:26+00:00",
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
     "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
@@ -540,6 +667,7 @@
     "earendil-works/pi": "2026-12-03T01:13:26+00:00",
     "egoist/mygo": "2026-12-04T01:38:40+00:00",
     "elementalsouls/Claude-BugHunter": "2026-11-30T05:48:31+00:00",
+    "ethanplusai/sellbird": "2026-12-05T01:07:46+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
     "github/spec-kit": "2026-12-02T02:09:27+00:00",
     "google-labs-code/stitch-skills": "2026-11-29T08:10:51+00:00",
@@ -550,6 +678,7 @@
     "jiwoochris/artex-global": "2026-12-04T01:38:40+00:00",
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
     "lbjlaq/Antigravity-Manager": "2026-12-04T01:38:40+00:00",
+    "mattpocock/skills": "2026-12-05T01:07:46+00:00",
     "meta/astryx": "2026-11-30T06:13:55+00:00",
     "michael-denyer/pstack-claude": "2026-12-03T01:13:26+00:00",
     "microsoft/markitdown": "2026-12-01T07:17:17+00:00",
@@ -567,6 +696,7 @@
     "phone-harness/phone-harness": "2026-12-02T02:09:27+00:00",
     "pingdotgg/t3code": "2026-11-30T09:17:27+00:00",
     "pookjw/HermesEnabler": "2026-11-30T06:13:55+00:00",
+    "ravindu644/Droidspaces-OSS": "2026-12-05T01:07:46+00:00",
     "rtk-ai/rtk": "2026-12-04T01:38:40+00:00",
     "rustdesk/rustdesk": "2026-12-04T01:38:40+00:00",
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
@@ -574,11 +704,13 @@
     "sveltejs/svelte": "2026-12-03T01:13:26+00:00",
     "t8y2/dbx": "2026-12-03T01:13:26+00:00",
     "thedotmack/claude-mem": "2026-11-30T09:17:27+00:00",
+    "thesysdev/openui": "2026-12-05T01:07:46+00:00",
     "toeverything/AFFiNE": "2026-11-29T08:10:51+00:00",
     "tradermonty/claude-trading-skills": "2026-11-30T06:13:55+00:00",
     "twentyhq/twenty": "2026-12-02T02:09:27+00:00",
     "vercel-labs/agent-browser": "2026-12-01T04:56:58+00:00",
     "vercel-labs/agent-skills": "2026-12-03T01:13:26+00:00",
+    "vllm-project/vllm": "2026-12-05T01:07:46+00:00",
     "vxcontrol/pentagi": "2026-12-04T01:38:40+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
