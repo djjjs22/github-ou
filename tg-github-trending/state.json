@@ -1,5 +1,27 @@
 {
   "history": {
+    "Alishahryar1/free-claude-code": {
+      "at": "2026-12-06T06:01:41+00:00",
+      "gained": 397,
+      "intro": "把 Claude Code、Codex、OpenCode 等多个编程助手接到免费额度上，终端、IDE、手机和浏览器里都能用，不必为每个工具单独订阅。",
+      "language": "Python",
+      "topics": [],
+      "total": 77469,
+      "url": "https://github.com/Alishahryar1/free-claude-code"
+    },
+    "ArnasDon/wacrm": {
+      "at": "2026-12-06T06:01:41+00:00",
+      "gained": 167,
+      "intro": "面向 WhatsApp 的自托管 CRM 模板，把共享收件箱、联系人、销售漏斗、群发和免代码自动化凑在一起。Fork 下来换成自己的品牌、部署到自己的服务器即可，数据留在手上。适合不想按人头订阅 SaaS 的小团队。",
+      "language": "TypeScript",
+      "topics": [
+        "crm",
+        "nextjs",
+        "no-code"
+      ],
+      "total": 3326,
+      "url": "https://github.com/ArnasDon/wacrm"
+    },
     "DietrichGebert/ponytail": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 772,
@@ -83,6 +105,15 @@
       "total": 3971,
       "url": "https://github.com/NYLLON-SOFTWARE/SignuDoc"
     },
+    "Niko1221/Strata": {
+      "at": "2026-12-06T06:01:41+00:00",
+      "gained": 804,
+      "intro": "目标是让普通电脑也能跑大模型，推理引擎同时支持 Intel、AMD、Nvidia 和 Apple 的硬件，Windows、Linux、Mac 都有一键安装包。",
+      "language": "C++",
+      "topics": [],
+      "total": 52256,
+      "url": "https://github.com/Niko1221/Strata"
+    },
     "Nutlope/hallmark": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 21544,
@@ -143,6 +174,19 @@
       ],
       "total": 21312,
       "url": "https://github.com/Universidade-Livre/ciencia-da-computacao"
+    },
+    "VoltAgent/awesome-design-md": {
+      "at": "2026-12-06T06:01:41+00:00",
+      "gained": 1600,
+      "intro": "收集了一批按主流品牌设计系统整理的 DESIGN.md 文件。把它丢进项目，编码 agent 就会照着里面的颜色、间距和组件规范生成风格一致的界面。省去每次跟模型口述设计规范，生成的前端不再各写各的。",
+      "language": "",
+      "topics": [
+        "awesome-list",
+        "design-md",
+        "design-system"
+      ],
+      "total": 135072,
+      "url": "https://github.com/VoltAgent/awesome-design-md"
     },
     "ZhuLinsen/daily_stock_analysis": {
       "at": "2026-12-04T01:38:40+00:00",
@@ -225,6 +269,19 @@
       "total": 58818,
       "url": "https://github.com/appwrite/appwrite"
     },
+    "bitcoin/bitcoin": {
+      "at": "2026-12-06T06:01:41+00:00",
+      "gained": 307,
+      "intro": "比特币的参考实现，全网共识规则、节点、钱包和 RPC 都由它定义和维护。想自己跑全节点验证交易，或参与协议开发，都从这个仓库编译。省去信任第三方浏览器，链上数据自己核对；开发者的改动也以它为准。",
+      "language": "C++",
+      "topics": [
+        "bitcoin",
+        "c-plus-plus",
+        "p2p"
+      ],
+      "total": 91356,
+      "url": "https://github.com/bitcoin/bitcoin"
+    },
     "cloudflare/security-audit-skill": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 27928,
@@ -242,6 +299,19 @@
       "topics": [],
       "total": 79366,
       "url": "https://github.com/colbymchenry/codegraph"
+    },
+    "debpalash/VoiceStudio": {
+      "at": "2026-12-06T06:01:41+00:00",
+      "gained": 756,
+      "intro": "本地运行的语音工具箱，功能对标 ElevenLabs：克隆音色、设计声音、视频配音、听写与转写、做有声书，覆盖数百种语言。全部在自己机器上跑，音频不用上传。想省下按字符计费的订阅、又在意素材隐私的人可以直接部署。",
+      "language": "Python",
+      "topics": [
+        "tts",
+        "voice-cloning",
+        "voice-generation"
+      ],
+      "total": 123637,
+      "url": "https://github.com/debpalash/VoiceStudio"
     },
     "dream-num/univer": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -286,6 +356,17 @@
       ],
       "total": 8365,
       "url": "https://github.com/ethanplusai/sellbird"
+    },
+    "ggml-org/llama.cpp": {
+      "at": "2026-12-06T06:01:41+00:00",
+      "gained": 173,
+      "intro": "用 C/C++ 写的推理引擎，把模型量化后跑在普通 CPU、显卡甚至手机上，不依赖庞大框架。下载预编译版本配 GGUF 模型即可本地推理，也能起兼容 OpenAI 的接口。",
+      "language": "C++",
+      "topics": [
+        "ggml"
+      ],
+      "total": 137721,
+      "url": "https://github.com/ggml-org/llama.cpp"
     },
     "github/spec-kit": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -338,6 +419,19 @@
       "total": 5821,
       "url": "https://github.com/jiwoochris/artex-global"
     },
+    "jundot/omlx": {
+      "at": "2026-12-06T06:01:41+00:00",
+      "gained": 81,
+      "intro": "在 Apple Silicon 上跑本地大模型的推理服务，支持连续批处理，并把模型缓存到 SSD，减少重复加载。装好后从 macOS 菜单栏启动和监控，不用敲命令。",
+      "language": "Python",
+      "topics": [
+        "apple-silicon",
+        "inference-server",
+        "llm"
+      ],
+      "total": 24537,
+      "url": "https://github.com/jundot/omlx"
+    },
     "kajisho5/ffmpeg-skill": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 3016,
@@ -350,6 +444,15 @@
       ],
       "total": 12816,
       "url": "https://github.com/kajisho5/ffmpeg-skill"
+    },
+    "karpathy/autoresearch": {
+      "at": "2026-12-06T06:01:41+00:00",
+      "gained": 277,
+      "intro": "让 AI agent 自己在单张 GPU 上跑 nanochat 的训练实验，自动改配置、跑完、看结果再试下一轮。你只给出方向和预算，它替你完成重复的调参循环。适合研究小模型训练、想省下手动跑实验时间的人。",
+      "language": "Python",
+      "topics": [],
+      "total": 101449,
+      "url": "https://github.com/karpathy/autoresearch"
     },
     "lbjlaq/Antigravity-Manager": {
       "at": "2026-12-04T01:38:40+00:00",
@@ -589,6 +692,19 @@
       "total": 61777,
       "url": "https://github.com/twentyhq/twenty"
     },
+    "unslothai/unsloth": {
+      "at": "2026-12-06T06:01:41+00:00",
+      "gained": 181,
+      "intro": "把本地跑模型和微调这两件事放进一个图形界面，支持 GGUF、MLX 等格式和一批新模型。不用自己搭环境写脚本，选好模型点运行或开始训练即可。省下折腾依赖和命令行的功夫，适合想在自己机器上试模型的人。",
+      "language": "Python",
+      "topics": [
+        "fine-tuning",
+        "llama",
+        "llms"
+      ],
+      "total": 81308,
+      "url": "https://github.com/unslothai/unsloth"
+    },
     "vercel-labs/agent-skills": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 60,
@@ -630,6 +746,8 @@
   },
   "posted": {
     "AgriciDaniel/claude-seo": "2026-12-01T04:56:58+00:00",
+    "Alishahryar1/free-claude-code": "2026-12-06T06:01:41+00:00",
+    "ArnasDon/wacrm": "2026-12-06T06:01:41+00:00",
     "ChromeDevTools/chrome-devtools-mcp": "2026-11-30T06:13:55+00:00",
     "DietrichGebert/ponytail": "2026-12-03T01:13:26+00:00",
     "Ebony-Vinyl/dsh-our-free-model": "2026-12-01T04:56:58+00:00",
@@ -642,12 +760,14 @@
     "Infisical/infisical": "2026-12-05T01:07:46+00:00",
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
     "NYLLON-SOFTWARE/SignuDoc": "2026-12-03T01:13:26+00:00",
+    "Niko1221/Strata": "2026-12-06T06:01:41+00:00",
     "Nutlope/hallmark": "2026-11-30T09:17:27+00:00",
     "Shubhamsaboo/awesome-llm-apps": "2026-12-05T01:07:46+00:00",
     "TauricResearch/TradingAgents": "2026-12-05T01:07:46+00:00",
     "Tencent/LoopForge": "2026-12-04T01:38:40+00:00",
     "Tracer-Cloud/opensre": "2026-11-29T08:10:51+00:00",
     "Universidade-Livre/ciencia-da-computacao": "2026-12-05T01:07:46+00:00",
+    "VoltAgent/awesome-design-md": "2026-12-06T06:01:41+00:00",
     "XiaoYouChR/Ghost-Downloader-3": "2026-11-29T08:10:51+00:00",
     "ZhuLinsen/daily_stock_analysis": "2026-12-04T01:38:40+00:00",
     "affaan-m/ECC": "2026-12-03T01:13:26+00:00",
@@ -659,16 +779,19 @@
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
     "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
     "backnotprop/plannotator": "2026-11-30T06:13:55+00:00",
+    "bitcoin/bitcoin": "2026-12-06T06:01:41+00:00",
     "cathrynlavery/diagram-design": "2026-11-30T05:48:31+00:00",
     "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
     "colbymchenry/codegraph": "2026-12-02T02:09:27+00:00",
     "cursor/plugins": "2026-11-30T05:48:31+00:00",
+    "debpalash/VoiceStudio": "2026-12-06T06:01:41+00:00",
     "dream-num/univer": "2026-11-30T09:17:27+00:00",
     "earendil-works/pi": "2026-12-03T01:13:26+00:00",
     "egoist/mygo": "2026-12-04T01:38:40+00:00",
     "elementalsouls/Claude-BugHunter": "2026-11-30T05:48:31+00:00",
     "ethanplusai/sellbird": "2026-12-05T01:07:46+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
+    "ggml-org/llama.cpp": "2026-12-06T06:01:41+00:00",
     "github/spec-kit": "2026-12-02T02:09:27+00:00",
     "google-labs-code/stitch-skills": "2026-11-29T08:10:51+00:00",
     "google-research/paper-orchestra": "2026-12-02T02:09:27+00:00",
@@ -676,7 +799,9 @@
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
     "jingyaogong/minimind": "2026-11-30T05:48:31+00:00",
     "jiwoochris/artex-global": "2026-12-04T01:38:40+00:00",
+    "jundot/omlx": "2026-12-06T06:01:41+00:00",
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
+    "karpathy/autoresearch": "2026-12-06T06:01:41+00:00",
     "lbjlaq/Antigravity-Manager": "2026-12-04T01:38:40+00:00",
     "mattpocock/skills": "2026-12-05T01:07:46+00:00",
     "meta/astryx": "2026-11-30T06:13:55+00:00",
@@ -708,6 +833,7 @@
     "toeverything/AFFiNE": "2026-11-29T08:10:51+00:00",
     "tradermonty/claude-trading-skills": "2026-11-30T06:13:55+00:00",
     "twentyhq/twenty": "2026-12-02T02:09:27+00:00",
+    "unslothai/unsloth": "2026-12-06T06:01:41+00:00",
     "vercel-labs/agent-browser": "2026-12-01T04:56:58+00:00",
     "vercel-labs/agent-skills": "2026-12-03T01:13:26+00:00",
     "vllm-project/vllm": "2026-12-05T01:07:46+00:00",
