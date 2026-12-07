@@ -22,6 +22,19 @@
       "total": 3326,
       "url": "https://github.com/ArnasDon/wacrm"
     },
+    "BitterSecurity/Decepticon": {
+      "at": "2026-12-07T09:19:04+00:00",
+      "gained": 73,
+      "intro": "Decepticon 是一个面向红队的自主攻击智能体，用于把授权测试里重复的侦察与验证流程自动跑起来；你只需给出目标，它就会规划并调用工具执行，省去手工拼命令、切换环境和反复记录的时间。",
+      "language": "Python",
+      "topics": [
+        "agent",
+        "ai",
+        "cybersecurity"
+      ],
+      "total": 8119,
+      "url": "https://github.com/BitterSecurity/Decepticon"
+    },
     "DietrichGebert/ponytail": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 772,
@@ -60,6 +73,19 @@
       ],
       "total": 5644,
       "url": "https://github.com/FlashML-org/FreeVideo"
+    },
+    "Hao0321/Editkin": {
+      "at": "2026-12-07T09:19:04+00:00",
+      "gained": 269,
+      "intro": "Editkin 是一个本地运行的开源视频剪辑器，让 AI 按结构化命令改时间线，每次剪辑都留成可编辑片段，而不是一段改不动的成片。素材不用上传云端，省掉导出后反复返工的麻烦。",
+      "language": "TypeScript",
+      "topics": [
+        "ai-video-editing",
+        "local-first",
+        "open-source"
+      ],
+      "total": 1262,
+      "url": "https://github.com/Hao0321/Editkin"
     },
     "Imbad0202/academic-research-skills": {
       "at": "2026-12-01T07:17:17+00:00",
@@ -122,6 +148,28 @@
       "topics": [],
       "total": 63232,
       "url": "https://github.com/Nutlope/hallmark"
+    },
+    "PurpleDoubleD/locally-uncensored": {
+      "at": "2026-12-07T09:19:04+00:00",
+      "gained": 81,
+      "intro": "本地 AI 桌面工具，把聊天、图片视频生成和编码助手装进同一个应用。Windows 和 Linux 双击安装即用，不用 Docker、不用敲命令、不用联网，省掉搭环境的时间，数据也留在本机。",
+      "language": "TypeScript",
+      "topics": [
+        "ai-chat",
+        "image-generation",
+        "llm"
+      ],
+      "total": 5171,
+      "url": "https://github.com/PurpleDoubleD/locally-uncensored"
+    },
+    "RinDig/icm-architect": {
+      "at": "2026-12-07T09:19:04+00:00",
+      "gained": 2723,
+      "intro": "这是一个给 AI agent 用的技能：把流程、想法或问题设计成一套 ICM 工作区，也就是用文件夹结构当 agent 的架构，已有目录也能按这个思路重构。不用自己想上下文怎么分层、文件放哪，目录搭好就能开工。",
+      "language": "Python",
+      "topics": [],
+      "total": 7758,
+      "url": "https://github.com/RinDig/icm-architect"
     },
     "Shubhamsaboo/awesome-llm-apps": {
       "at": "2026-12-05T01:07:46+00:00",
@@ -269,6 +317,18 @@
       "total": 58818,
       "url": "https://github.com/appwrite/appwrite"
     },
+    "ashishpatel26/500-AI-Agents-Projects": {
+      "at": "2026-12-07T09:19:04+00:00",
+      "gained": 77,
+      "intro": "这是一个按行业整理的 500 个 AI Agent 应用案例集，覆盖医疗、金融、教育、零售等场景，每个案例都附有开源项目链接；想找方向时，不必到处翻仓库，按行业对号入座就能看到别人怎么落地，省下筛选资料的时间。",
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "genai"
+      ],
+      "total": 41155,
+      "url": "https://github.com/ashishpatel26/500-AI-Agents-Projects"
+    },
     "bitcoin/bitcoin": {
       "at": "2026-12-06T06:01:41+00:00",
       "gained": 307,
@@ -281,6 +341,19 @@
       ],
       "total": 91356,
       "url": "https://github.com/bitcoin/bitcoin"
+    },
+    "cheaper-inference/OmniRoute": {
+      "at": "2026-12-07T09:19:04+00:00",
+      "gained": 221,
+      "intro": "OmniRoute 是开源 OpenAI 兼容网关，把多家模型服务收拢成一个接口，按额度和可用性自动切到免费模型并做缓存压缩；在 Claude Code、Cursor 等工具里改个地址就能用，省去多平台密钥配置和费用。",
+      "language": "TypeScript",
+      "topics": [
+        "a2a",
+        "ai-agents",
+        "ai-gateway"
+      ],
+      "total": 92691,
+      "url": "https://github.com/cheaper-inference/OmniRoute"
     },
     "cloudflare/security-audit-skill": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -357,6 +430,15 @@
       "total": 8365,
       "url": "https://github.com/ethanplusai/sellbird"
     },
+    "figma/mcp-server-guide": {
+      "at": "2026-12-07T09:19:04+00:00",
+      "gained": 160,
+      "intro": "这是 Figma MCP server 的使用指南，帮你把 Figma 设计稿接入支持 MCP 的 AI 编程工具，让模型直接读取图层、样式和布局信息来生成代码；按文档配置服务后，能少手动量尺寸、抄样式和反复沟通。",
+      "language": "Python",
+      "topics": [],
+      "total": 2484,
+      "url": "https://github.com/figma/mcp-server-guide"
+    },
     "ggml-org/llama.cpp": {
       "at": "2026-12-06T06:01:41+00:00",
       "gained": 173,
@@ -405,6 +487,15 @@
       ],
       "total": 8286,
       "url": "https://github.com/hieunc229/mailflare"
+    },
+    "jesdga95/basalt": {
+      "at": "2026-12-07T09:19:04+00:00",
+      "gained": 304,
+      "intro": "Basalt 是面向 NVIDIA Blackwell 的本地推理引擎，用 C++ 编写，让模型直接在本机显卡上跑；你按项目说明编译后加载模型即可，省去云端调用和通用框架在特定硬件上的折腾。",
+      "language": "C++",
+      "topics": [],
+      "total": 3679,
+      "url": "https://github.com/jesdga95/basalt"
     },
     "jiwoochris/artex-global": {
       "at": "2026-12-04T01:38:40+00:00",
@@ -523,6 +614,19 @@
       "total": 59028,
       "url": "https://github.com/multica-ai/multica"
     },
+    "nextlevelbuilder/ui-ux-pro-max-skill": {
+      "at": "2026-12-07T09:19:04+00:00",
+      "gained": 606,
+      "intro": "这是一个给 AI 编程助手用的 UI/UX 设计技能包，能让它生成的网页和 App 界面更接近专业设计；安装后按说明调用，做多端页面时少翻设计规范，也少来回改样式，省下不少调细节的时间。",
+      "language": "Python",
+      "topics": [
+        "ai-skills",
+        "antigravity",
+        "claude"
+      ],
+      "total": 160112,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
     "obsidianmd/obsidian-skills": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 1465,
@@ -535,6 +639,19 @@
       ],
       "total": 55170,
       "url": "https://github.com/obsidianmd/obsidian-skills"
+    },
+    "openclaw/openclaw": {
+      "at": "2026-12-07T09:19:04+00:00",
+      "gained": 103,
+      "intro": "OpenClaw是一个能真正替你动手的开源AI助手，支持跨系统运行，接入常用聊天工具后，你用自然语言派活，它来执行命令、处理文件，省去自己写脚本和切换工具的时间。",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "assistant",
+        "own-your-data"
+      ],
+      "total": 395754,
+      "url": "https://github.com/openclaw/openclaw"
     },
     "p-e-w/heretic": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -748,6 +865,7 @@
     "AgriciDaniel/claude-seo": "2026-12-01T04:56:58+00:00",
     "Alishahryar1/free-claude-code": "2026-12-06T06:01:41+00:00",
     "ArnasDon/wacrm": "2026-12-06T06:01:41+00:00",
+    "BitterSecurity/Decepticon": "2026-12-07T09:19:04+00:00",
     "ChromeDevTools/chrome-devtools-mcp": "2026-11-30T06:13:55+00:00",
     "DietrichGebert/ponytail": "2026-12-03T01:13:26+00:00",
     "Ebony-Vinyl/dsh-our-free-model": "2026-12-01T04:56:58+00:00",
@@ -756,12 +874,15 @@
     "GoogleChrome/modern-web-guidance-src": "2026-11-30T06:13:55+00:00",
     "HKUDS/CLI-Anything": "2026-11-30T05:48:31+00:00",
     "HKUDS/DeepTutor": "2026-12-01T04:56:58+00:00",
+    "Hao0321/Editkin": "2026-12-07T09:19:04+00:00",
     "Imbad0202/academic-research-skills": "2026-12-01T07:17:17+00:00",
     "Infisical/infisical": "2026-12-05T01:07:46+00:00",
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
     "NYLLON-SOFTWARE/SignuDoc": "2026-12-03T01:13:26+00:00",
     "Niko1221/Strata": "2026-12-06T06:01:41+00:00",
     "Nutlope/hallmark": "2026-11-30T09:17:27+00:00",
+    "PurpleDoubleD/locally-uncensored": "2026-12-07T09:19:04+00:00",
+    "RinDig/icm-architect": "2026-12-07T09:19:04+00:00",
     "Shubhamsaboo/awesome-llm-apps": "2026-12-05T01:07:46+00:00",
     "TauricResearch/TradingAgents": "2026-12-05T01:07:46+00:00",
     "Tencent/LoopForge": "2026-12-04T01:38:40+00:00",
@@ -778,9 +899,11 @@
     "anomalyco/opencode": "2026-12-03T01:13:26+00:00",
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
     "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
+    "ashishpatel26/500-AI-Agents-Projects": "2026-12-07T09:19:04+00:00",
     "backnotprop/plannotator": "2026-11-30T06:13:55+00:00",
     "bitcoin/bitcoin": "2026-12-06T06:01:41+00:00",
     "cathrynlavery/diagram-design": "2026-11-30T05:48:31+00:00",
+    "cheaper-inference/OmniRoute": "2026-12-07T09:19:04+00:00",
     "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
     "colbymchenry/codegraph": "2026-12-02T02:09:27+00:00",
     "cursor/plugins": "2026-11-30T05:48:31+00:00",
@@ -790,6 +913,7 @@
     "egoist/mygo": "2026-12-04T01:38:40+00:00",
     "elementalsouls/Claude-BugHunter": "2026-11-30T05:48:31+00:00",
     "ethanplusai/sellbird": "2026-12-05T01:07:46+00:00",
+    "figma/mcp-server-guide": "2026-12-07T09:19:04+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
     "ggml-org/llama.cpp": "2026-12-06T06:01:41+00:00",
     "github/spec-kit": "2026-12-02T02:09:27+00:00",
@@ -797,6 +921,7 @@
     "google-research/paper-orchestra": "2026-12-02T02:09:27+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
+    "jesdga95/basalt": "2026-12-07T09:19:04+00:00",
     "jingyaogong/minimind": "2026-11-30T05:48:31+00:00",
     "jiwoochris/artex-global": "2026-12-04T01:38:40+00:00",
     "jundot/omlx": "2026-12-06T06:01:41+00:00",
@@ -812,9 +937,11 @@
     "multica-ai/multica": "2026-12-04T01:38:40+00:00",
     "mvanhorn/last30days-skill": "2026-11-30T05:48:31+00:00",
     "n8n-io/nod": "2026-11-30T06:13:55+00:00",
+    "nextlevelbuilder/ui-ux-pro-max-skill": "2026-12-07T09:19:04+00:00",
     "nginx/nginx": "2026-11-30T05:48:31+00:00",
     "obra/superpowers": "2026-11-30T05:48:31+00:00",
     "obsidianmd/obsidian-skills": "2026-11-30T09:17:27+00:00",
+    "openclaw/openclaw": "2026-12-07T09:19:04+00:00",
     "openvinotoolkit/openvino": "2026-11-30T05:48:31+00:00",
     "p-e-w/heretic": "2026-12-02T02:09:27+00:00",
     "pbakaus/impeccable": "2026-12-01T04:56:58+00:00",
