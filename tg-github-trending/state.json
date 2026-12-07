@@ -859,7 +859,8 @@
     }
   },
   "pins": {
-    "daily_pick": 181
+    "daily_pick": 181,
+    "weekly": 278
   },
   "posted": {
     "AgriciDaniel/claude-seo": "2026-12-01T04:56:58+00:00",
