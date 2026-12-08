@@ -329,6 +329,19 @@
       "total": 41155,
       "url": "https://github.com/ashishpatel26/500-AI-Agents-Projects"
     },
+    "ayghri/i-have-adhd": {
+      "at": "2026-12-08T11:31:30+00:00",
+      "gained": 337,
+      "intro": "让 coding agent 别把答案埋在长篇解释里。这个 skill 约束模型输出：先给结论和要执行的命令，细节放后面，篇幅短、重点前置。",
+      "language": "Python",
+      "topics": [
+        "adhd",
+        "claude-",
+        "claude-code-plugin"
+      ],
+      "total": 65400,
+      "url": "https://github.com/ayghri/i-have-adhd"
+    },
     "bitcoin/bitcoin": {
       "at": "2026-12-06T06:01:41+00:00",
       "gained": 307,
@@ -341,6 +354,19 @@
       ],
       "total": 91356,
       "url": "https://github.com/bitcoin/bitcoin"
+    },
+    "cactus-compute/cactus": {
+      "at": "2026-12-08T11:31:30+00:00",
+      "gained": 65,
+      "intro": "消费级设备内存和算力有限，常见推理框架很难跑。Cactus 把 agent、语音和视觉能力压到 50MB 以内，让它们能在手机、嵌入式终端本地运行，不必把数据传到云端，也省掉网络往返延迟，适合做离线助手。",
+      "language": "Python",
+      "topics": [
+        "cactus",
+        "llm",
+        "on-device-ai"
+      ],
+      "total": 15229,
+      "url": "https://github.com/cactus-compute/cactus"
     },
     "cheaper-inference/OmniRoute": {
       "at": "2026-12-07T09:19:04+00:00",
@@ -488,6 +514,32 @@
       "total": 8286,
       "url": "https://github.com/hieunc229/mailflare"
     },
+    "jackwener/OpenCLI": {
+      "at": "2026-12-08T11:31:30+00:00",
+      "gained": 576,
+      "intro": "很多网站只有网页界面，想让 AI agent 去操作就得自己写爬虫或模拟点击。OpenCLI 把网站包装成命令行：内置 170 多个站点适配器，也能用通用浏览器能力操作你已登录的 Chrome，供 Claude Code…",
+      "language": "JavaScript",
+      "topics": [
+        "ai-agent",
+        "ai-agents",
+        "ai-tools"
+      ],
+      "total": 32522,
+      "url": "https://github.com/jackwener/OpenCLI"
+    },
+    "jamiepine/voicebox": {
+      "at": "2026-12-08T11:31:30+00:00",
+      "gained": 88,
+      "intro": "想克隆音色、做语音转写或生成配音，往往要在几个工具间来回切换。VoiceBox 是开源的 AI 语音工作室，把声音克隆、听写和创作放进同一个界面完成，本地跑就能出结果，省掉订阅费和上传素材的顾虑。",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "voice-clone",
+        "qwen3-tts"
+      ],
+      "total": 62015,
+      "url": "https://github.com/jamiepine/voicebox"
+    },
     "jesdga95/basalt": {
       "at": "2026-12-07T09:19:04+00:00",
       "gained": 304,
@@ -545,6 +597,19 @@
       "total": 101449,
       "url": "https://github.com/karpathy/autoresearch"
     },
+    "langbot-app/LangBot": {
+      "at": "2026-12-08T11:31:30+00:00",
+      "gained": 338,
+      "intro": "想在 Discord、Slack、Telegram、微信、飞书等平台做智能机器人，通常每个平台都要单独对接。LangBot 提供统一开发平台：接上大模型和知识库，编排 agent 与插件，再发布到各 IM 渠道，省掉重复…",
+      "language": "Python",
+      "topics": [
+        "qq",
+        "openai",
+        "agent"
+      ],
+      "total": 19996,
+      "url": "https://github.com/langbot-app/LangBot"
+    },
     "lbjlaq/Antigravity-Manager": {
       "at": "2026-12-04T01:38:40+00:00",
       "gained": 88,
@@ -556,6 +621,15 @@
       ],
       "total": 34859,
       "url": "https://github.com/lbjlaq/Antigravity-Manager"
+    },
+    "magnitudedev/magnitude": {
+      "at": "2026-12-08T11:31:30+00:00",
+      "gained": 1416,
+      "intro": "本地跑大模型，显存不够是常事。Magnitude 是开源推理引擎，把模型摊到 GPU、内存和 SSD 上，让普通 Mac 和 PC 也能跑起来。",
+      "language": "Rust",
+      "topics": [],
+      "total": 12365,
+      "url": "https://github.com/magnitudedev/magnitude"
     },
     "mattpocock/skills": {
       "at": "2026-12-05T01:07:46+00:00",
@@ -626,6 +700,19 @@
       ],
       "total": 160112,
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    "nodejs/node": {
+      "at": "2026-12-08T11:31:30+00:00",
+      "gained": 79,
+      "intro": "Node.js 是把 JavaScript 跑在服务端和命令行里的运行时，基于 V8。这个仓库就是它本体：源码、构建脚本和 issue 都在这。想用 JS 写后端服务、CLI 工具或脚本，装好就能跑；",
+      "language": "JavaScript",
+      "topics": [
+        "nodejs",
+        "javascript",
+        "node"
+      ],
+      "total": 123672,
+      "url": "https://github.com/nodejs/node"
     },
     "obsidianmd/obsidian-skills": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -705,6 +792,19 @@
       "total": 3079,
       "url": "https://github.com/ravindu644/Droidspaces-OSS"
     },
+    "rohitg00/ai-engineering-from-scratch": {
+      "at": "2026-12-08T11:31:30+00:00",
+      "gained": 219,
+      "intro": "AI 工程的学习资料不少，但大多停在调 API。这个仓库从零带你走完整流程：先搞懂原理，再自己动手实现，最后做成能交付给别人的东西。适合想补基础、又不满足于只抄示例代码的开发者，按章节推进即可。",
+      "language": "Python",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents"
+      ],
+      "total": 82129,
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch"
+    },
     "rtk-ai/rtk": {
       "at": "2026-12-04T01:38:40+00:00",
       "gained": 140,
@@ -730,6 +830,19 @@
       ],
       "total": 133054,
       "url": "https://github.com/rustdesk/rustdesk"
+    },
+    "ruvnet/ruflo": {
+      "at": "2026-12-08T11:31:30+00:00",
+      "gained": 135,
+      "intro": "搭多智能体系统，调度、记忆和工具调用常要从头写。ruflo 提供现成的 agent 运行框架：用 TypeScript 定义各 agent 的分工，让它们并行跑工作流、共享可更新的记忆，也能接成对话式应用，省掉编排层的重…",
+      "language": "TypeScript",
+      "topics": [
+        "agent-memory",
+        "agent-orchestration",
+        "agentic-ai"
+      ],
+      "total": 83175,
+      "url": "https://github.com/ruvnet/ruflo"
     },
     "superdesigndev/treg": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -856,6 +969,19 @@
       ],
       "total": 35643,
       "url": "https://github.com/vxcontrol/pentagi"
+    },
+    "zeux/meshoptimizer": {
+      "at": "2026-12-08T11:31:30+00:00",
+      "gained": 60,
+      "intro": "网格模型面数一多，加载和渲染都会变慢。meshoptimizer 是 C++ 库，对网格做顶点缓存优化、简化、压缩等处理，让模型体积更小、GPU 渲染更快。游戏或三维工具接入它，就能在不明显掉画质的前提下提升帧率。",
+      "language": "C++",
+      "topics": [
+        "gpu",
+        "mesh-processing",
+        "optimization"
+      ],
+      "total": 9222,
+      "url": "https://github.com/zeux/meshoptimizer"
     }
   },
   "pins": {
@@ -901,8 +1027,10 @@
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
     "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
     "ashishpatel26/500-AI-Agents-Projects": "2026-12-07T09:19:04+00:00",
+    "ayghri/i-have-adhd": "2026-12-08T11:31:30+00:00",
     "backnotprop/plannotator": "2026-11-30T06:13:55+00:00",
     "bitcoin/bitcoin": "2026-12-06T06:01:41+00:00",
+    "cactus-compute/cactus": "2026-12-08T11:31:30+00:00",
     "cathrynlavery/diagram-design": "2026-11-30T05:48:31+00:00",
     "cheaper-inference/OmniRoute": "2026-12-07T09:19:04+00:00",
     "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
@@ -922,13 +1050,17 @@
     "google-research/paper-orchestra": "2026-12-02T02:09:27+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
+    "jackwener/OpenCLI": "2026-12-08T11:31:30+00:00",
+    "jamiepine/voicebox": "2026-12-08T11:31:30+00:00",
     "jesdga95/basalt": "2026-12-07T09:19:04+00:00",
     "jingyaogong/minimind": "2026-11-30T05:48:31+00:00",
     "jiwoochris/artex-global": "2026-12-04T01:38:40+00:00",
     "jundot/omlx": "2026-12-06T06:01:41+00:00",
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
     "karpathy/autoresearch": "2026-12-06T06:01:41+00:00",
+    "langbot-app/LangBot": "2026-12-08T11:31:30+00:00",
     "lbjlaq/Antigravity-Manager": "2026-12-04T01:38:40+00:00",
+    "magnitudedev/magnitude": "2026-12-08T11:31:30+00:00",
     "mattpocock/skills": "2026-12-05T01:07:46+00:00",
     "meta/astryx": "2026-11-30T06:13:55+00:00",
     "michael-denyer/pstack-claude": "2026-12-03T01:13:26+00:00",
@@ -940,6 +1072,7 @@
     "n8n-io/nod": "2026-11-30T06:13:55+00:00",
     "nextlevelbuilder/ui-ux-pro-max-skill": "2026-12-07T09:19:04+00:00",
     "nginx/nginx": "2026-11-30T05:48:31+00:00",
+    "nodejs/node": "2026-12-08T11:31:30+00:00",
     "obra/superpowers": "2026-11-30T05:48:31+00:00",
     "obsidianmd/obsidian-skills": "2026-11-30T09:17:27+00:00",
     "openclaw/openclaw": "2026-12-07T09:19:04+00:00",
@@ -950,8 +1083,10 @@
     "pingdotgg/t3code": "2026-11-30T09:17:27+00:00",
     "pookjw/HermesEnabler": "2026-11-30T06:13:55+00:00",
     "ravindu644/Droidspaces-OSS": "2026-12-05T01:07:46+00:00",
+    "rohitg00/ai-engineering-from-scratch": "2026-12-08T11:31:30+00:00",
     "rtk-ai/rtk": "2026-12-04T01:38:40+00:00",
     "rustdesk/rustdesk": "2026-12-04T01:38:40+00:00",
+    "ruvnet/ruflo": "2026-12-08T11:31:30+00:00",
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
     "superdesigndev/treg": "2026-12-02T02:09:27+00:00",
     "sveltejs/svelte": "2026-12-03T01:13:26+00:00",
@@ -968,6 +1103,7 @@
     "vxcontrol/pentagi": "2026-12-04T01:38:40+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
+    "zeux/meshoptimizer": "2026-12-08T11:31:30+00:00",
     "zhouxiaoka/autoclip": "2026-11-29T08:10:51+00:00"
   }
 }
