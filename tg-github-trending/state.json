@@ -223,6 +223,19 @@
       "total": 21312,
       "url": "https://github.com/Universidade-Livre/ciencia-da-computacao"
     },
+    "Usagi-org/ai-goofish-monitor": {
+      "at": "2026-12-09T12:16:20+00:00",
+      "gained": 113,
+      "intro": "它是闲鱼商品监控工具，用 Playwright 同时跑多个实时或定时监控任务，再由 AI 分析筛选商品，后台 UI 可管理任务和结果。这样不用一直手动刷闲鱼，能减少翻找时间，更快找到想买的东西。",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "playwright",
+        "automation"
+      ],
+      "total": 21914,
+      "url": "https://github.com/Usagi-org/ai-goofish-monitor"
+    },
     "VoltAgent/awesome-design-md": {
       "at": "2026-12-06T06:01:41+00:00",
       "gained": 1600,
@@ -235,6 +248,18 @@
       ],
       "total": 135072,
       "url": "https://github.com/VoltAgent/awesome-design-md"
+    },
+    "XiaomingX/ai-money-maker-handbook": {
+      "at": "2026-12-09T12:16:20+00:00",
+      "gained": 217,
+      "intro": "这是一个把 AI 副业项目和操作思路整理成手册的仓库，帮想用 AI 赚点额外收入的新手解决不知道从哪下手的问题；你可以按案例选方向、看工具和流程后自己试做，省去到处搜教程和反复踩坑的时间。",
+      "language": "CSS",
+      "topics": [
+        "awesome",
+        "jobleap"
+      ],
+      "total": 9316,
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook"
     },
     "ZhuLinsen/daily_stock_analysis": {
       "at": "2026-12-04T01:38:40+00:00",
@@ -274,6 +299,19 @@
       ],
       "total": 37009,
       "url": "https://github.com/agentscope-ai/agentscope"
+    },
+    "ahmedkhaleel2004/gitdiagram": {
+      "at": "2026-12-09T12:16:20+00:00",
+      "gained": 192,
+      "intro": "GitDiagram 能把任意 GitHub 仓库转成可交互架构图和一分钟讲解视频，让你读陌生代码前先看清整体结构；把仓库链接里的 hub 改成 diagram 就能用，省去自己翻目录、画图和梳理依赖的时间。",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "github",
+        "system-design"
+      ],
+      "total": 19480,
+      "url": "https://github.com/ahmedkhaleel2004/gitdiagram"
     },
     "andrewyng/openworker": {
       "at": "2026-12-05T01:07:46+00:00",
@@ -399,6 +437,19 @@
       "total": 79366,
       "url": "https://github.com/colbymchenry/codegraph"
     },
+    "datawhalechina/hello-agents": {
+      "at": "2026-12-09T12:16:20+00:00",
+      "gained": 166,
+      "intro": "这是一本用 Python 从零实现智能体的开源教程，先讲清智能体的基本原理，再带你一步步写代码做出来，适合想弄懂它到底怎么运行的人。照着章节边学边练，能省去四处找资料、拼示例的时间。",
+      "language": "Python",
+      "topics": [
+        "agent",
+        "tutorial",
+        "llm"
+      ],
+      "total": 89530,
+      "url": "https://github.com/datawhalechina/hello-agents"
+    },
     "debpalash/VoiceStudio": {
       "at": "2026-12-06T06:01:41+00:00",
       "gained": 756,
@@ -442,6 +493,19 @@
       "topics": [],
       "total": 7477,
       "url": "https://github.com/egoist/mygo"
+    },
+    "elastic/elasticsearch": {
+      "at": "2026-12-09T12:16:20+00:00",
+      "gained": 196,
+      "intro": "Elasticsearch 是开源分布式搜索和分析引擎，能在大量数据中快速查询和聚合；用 REST 接口提交 JSON 就能接入，省去自建索引与分布式检索系统的开发和运维。",
+      "language": "Java",
+      "topics": [
+        "elasticsearch",
+        "java",
+        "search-engine"
+      ],
+      "total": 79197,
+      "url": "https://github.com/elastic/elasticsearch"
     },
     "ethanplusai/sellbird": {
       "at": "2026-12-05T01:07:46+00:00",
@@ -513,6 +577,19 @@
       ],
       "total": 8286,
       "url": "https://github.com/hieunc229/mailflare"
+    },
+    "hindsightai/hindsight": {
+      "at": "2026-12-09T12:16:20+00:00",
+      "gained": 1563,
+      "intro": "Hindsight 是给 AI Agent 加的一层会学习的记忆：把智能体跑过的任务和结果存下来，下次遇到类似情况直接调用，不用每次从零试错。接入后不必自己搭记忆存储和召回，agent 也能靠历史经验少犯重复的错。",
+      "language": "Python",
+      "topics": [
+        "agentic-ai",
+        "memory",
+        "agents"
+      ],
+      "total": 66947,
+      "url": "https://github.com/hindsightai/hindsight"
     },
     "jackwener/OpenCLI": {
       "at": "2026-12-08T11:31:30+00:00",
@@ -679,6 +756,19 @@
       "total": 29194,
       "url": "https://github.com/milind-soni/OpenMausBot"
     },
+    "mksglu/context-mode": {
+      "at": "2026-12-09T12:16:20+00:00",
+      "gained": 117,
+      "intro": "这是一个本地插件，把编码代理的工具输出移出上下文窗口，存进沙箱用 SQLite FTS5 检索，只让模型按需取回相关片段。",
+      "language": "JavaScript",
+      "topics": [
+        "claude",
+        "claude-code",
+        "claude-code-plugins"
+      ],
+      "total": 35216,
+      "url": "https://github.com/mksglu/context-mode"
+    },
     "multica-ai/multica": {
       "at": "2026-12-04T01:38:40+00:00",
       "gained": 164,
@@ -779,6 +869,19 @@
       "total": 84409,
       "url": "https://github.com/pingdotgg/t3code"
     },
+    "rancher/rancher": {
+      "at": "2026-12-09T12:16:20+00:00",
+      "gained": 168,
+      "intro": "Rancher 是开源的容器管理平台，可以把自建机房、公有云和边缘的多套 Kubernetes 集群纳入同一个界面统一部署和运维；",
+      "language": "Go",
+      "topics": [
+        "rancher",
+        "docker",
+        "kubernetes"
+      ],
+      "total": 26298,
+      "url": "https://github.com/rancher/rancher"
+    },
     "ravindu644/Droidspaces-OSS": {
       "at": "2026-12-05T01:07:46+00:00",
       "gained": 135,
@@ -843,6 +946,19 @@
       ],
       "total": 83175,
       "url": "https://github.com/ruvnet/ruflo"
+    },
+    "stablyai/orca": {
+      "at": "2026-12-09T12:16:20+00:00",
+      "gained": 3082,
+      "intro": "Orca 是一个用你自己的订阅批量运行多个 AI 机器人的工具，电脑、手机和远程环境都能用。你接入已有账号后即可统一调度这些机器人，省去重复配置、多端切换和另买服务的一堆麻烦。",
+      "language": "TypeScript",
+      "topics": [
+        "claude-code",
+        "codex",
+        "ghostty"
+      ],
+      "total": 168344,
+      "url": "https://github.com/stablyai/orca"
     },
     "superdesigndev/treg": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -957,6 +1073,19 @@
       "total": 98220,
       "url": "https://github.com/vllm-project/vllm"
     },
+    "volcengine/OpenViking": {
+      "at": "2026-12-09T12:16:20+00:00",
+      "gained": 50,
+      "intro": "OpenViking 是给 AI Agent 用的上下文数据库，把记忆、知识检索和技能统一存放，不用再分别搭记忆系统、向量库和技能管理。",
+      "language": "Python",
+      "topics": [
+        "context-database",
+        "agentic-rag",
+        "agent-memory"
+      ],
+      "total": 43418,
+      "url": "https://github.com/volcengine/OpenViking"
+    },
     "vxcontrol/pentagi": {
       "at": "2026-12-04T01:38:40+00:00",
       "gained": 88,
@@ -1015,12 +1144,15 @@
     "Tencent/LoopForge": "2026-12-04T01:38:40+00:00",
     "Tracer-Cloud/opensre": "2026-11-29T08:10:51+00:00",
     "Universidade-Livre/ciencia-da-computacao": "2026-12-05T01:07:46+00:00",
+    "Usagi-org/ai-goofish-monitor": "2026-12-09T12:16:20+00:00",
     "VoltAgent/awesome-design-md": "2026-12-06T06:01:41+00:00",
     "XiaoYouChR/Ghost-Downloader-3": "2026-11-29T08:10:51+00:00",
+    "XiaomingX/ai-money-maker-handbook": "2026-12-09T12:16:20+00:00",
     "ZhuLinsen/daily_stock_analysis": "2026-12-04T01:38:40+00:00",
     "affaan-m/ECC": "2026-12-03T01:13:26+00:00",
     "ag-ui-protocol/ag-ui": "2026-11-30T06:13:55+00:00",
     "agentscope-ai/agentscope": "2026-12-02T02:09:27+00:00",
+    "ahmedkhaleel2004/gitdiagram": "2026-12-09T12:16:20+00:00",
     "alibaba/open-code-review": "2026-11-30T06:13:55+00:00",
     "andrewyng/openworker": "2026-12-05T01:07:46+00:00",
     "anomalyco/opencode": "2026-12-03T01:13:26+00:00",
@@ -1036,10 +1168,12 @@
     "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
     "colbymchenry/codegraph": "2026-12-02T02:09:27+00:00",
     "cursor/plugins": "2026-11-30T05:48:31+00:00",
+    "datawhalechina/hello-agents": "2026-12-09T12:16:20+00:00",
     "debpalash/VoiceStudio": "2026-12-06T06:01:41+00:00",
     "dream-num/univer": "2026-11-30T09:17:27+00:00",
     "earendil-works/pi": "2026-12-03T01:13:26+00:00",
     "egoist/mygo": "2026-12-04T01:38:40+00:00",
+    "elastic/elasticsearch": "2026-12-09T12:16:20+00:00",
     "elementalsouls/Claude-BugHunter": "2026-11-30T05:48:31+00:00",
     "ethanplusai/sellbird": "2026-12-05T01:07:46+00:00",
     "figma/mcp-server-guide": "2026-12-07T09:19:04+00:00",
@@ -1050,6 +1184,7 @@
     "google-research/paper-orchestra": "2026-12-02T02:09:27+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
+    "hindsightai/hindsight": "2026-12-09T12:16:20+00:00",
     "jackwener/OpenCLI": "2026-12-08T11:31:30+00:00",
     "jamiepine/voicebox": "2026-12-08T11:31:30+00:00",
     "jesdga95/basalt": "2026-12-07T09:19:04+00:00",
@@ -1067,6 +1202,7 @@
     "microsoft/markitdown": "2026-12-01T07:17:17+00:00",
     "milind-soni/OpenMausBot": "2026-11-30T09:17:27+00:00",
     "mjmirza/app-store-compliance": "2026-11-29T08:10:51+00:00",
+    "mksglu/context-mode": "2026-12-09T12:16:20+00:00",
     "multica-ai/multica": "2026-12-04T01:38:40+00:00",
     "mvanhorn/last30days-skill": "2026-11-30T05:48:31+00:00",
     "n8n-io/nod": "2026-11-30T06:13:55+00:00",
@@ -1082,12 +1218,14 @@
     "phone-harness/phone-harness": "2026-12-02T02:09:27+00:00",
     "pingdotgg/t3code": "2026-11-30T09:17:27+00:00",
     "pookjw/HermesEnabler": "2026-11-30T06:13:55+00:00",
+    "rancher/rancher": "2026-12-09T12:16:20+00:00",
     "ravindu644/Droidspaces-OSS": "2026-12-05T01:07:46+00:00",
     "rohitg00/ai-engineering-from-scratch": "2026-12-08T11:31:30+00:00",
     "rtk-ai/rtk": "2026-12-04T01:38:40+00:00",
     "rustdesk/rustdesk": "2026-12-04T01:38:40+00:00",
     "ruvnet/ruflo": "2026-12-08T11:31:30+00:00",
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
+    "stablyai/orca": "2026-12-09T12:16:20+00:00",
     "superdesigndev/treg": "2026-12-02T02:09:27+00:00",
     "sveltejs/svelte": "2026-12-03T01:13:26+00:00",
     "t8y2/dbx": "2026-12-03T01:13:26+00:00",
@@ -1100,6 +1238,7 @@
     "vercel-labs/agent-browser": "2026-12-01T04:56:58+00:00",
     "vercel-labs/agent-skills": "2026-12-03T01:13:26+00:00",
     "vllm-project/vllm": "2026-12-05T01:07:46+00:00",
+    "volcengine/OpenViking": "2026-12-09T12:16:20+00:00",
     "vxcontrol/pentagi": "2026-12-04T01:38:40+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
