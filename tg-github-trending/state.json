@@ -74,6 +74,19 @@
       "total": 5644,
       "url": "https://github.com/FlashML-org/FreeVideo"
     },
+    "Graphify-Labs/graphify": {
+      "at": "2026-12-10T14:58:23+00:00",
+      "gained": 464,
+      "intro": "把代码库连同文档、SQL 表结构、配置和 PDF 变成可查询的知识图谱，并提供 /graphify 技能给 Claude Code、Cursor、Codex、Gemini CLI 使用。",
+      "language": "Python",
+      "topics": [
+        "claude-code",
+        "graphrag",
+        "knowledge-graph"
+      ],
+      "total": 159374,
+      "url": "https://github.com/Graphify-Labs/graphify"
+    },
     "Hao0321/Editkin": {
       "at": "2026-12-07T09:19:04+00:00",
       "gained": 269,
@@ -122,6 +135,19 @@
       "total": 10507,
       "url": "https://github.com/Jakeschincariol/instagram-agent-skill"
     },
+    "MiniMax-AI/minimax-code": {
+      "at": "2026-12-10T14:58:23+00:00",
+      "gained": 200,
+      "intro": "MiniMax 的编码项目，重点解决算力与注意力都受限时，怎样让代码模型依然给出靠谱结果，把成本压下来又不牺牲可用性。适合研究或直接接入低成本编码助手的人，TypeScript 实现，方便按需改造。",
+      "language": "TypeScript",
+      "topics": [
+        "coding-agents",
+        "harness",
+        "minimax"
+      ],
+      "total": 2851,
+      "url": "https://github.com/MiniMax-AI/minimax-code"
+    },
     "NYLLON-SOFTWARE/SignuDoc": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 53,
@@ -139,6 +165,19 @@
       "topics": [],
       "total": 52256,
       "url": "https://github.com/Niko1221/Strata"
+    },
+    "NousResearch/hermes-agent": {
+      "at": "2026-12-10T14:58:23+00:00",
+      "gained": 376,
+      "intro": "一个会随使用成长的智能体框架：把每次任务的经验、记忆和工具调用沉淀下来，让助手越用越贴合你的习惯，不必每次重新交代背景。Python 编写，可自行部署改造，适合长期养一个自用 agent 的人。",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents"
+      ],
+      "total": 269974,
+      "url": "https://github.com/NousResearch/hermes-agent"
     },
     "Nutlope/hallmark": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -330,6 +369,24 @@
       "topics": [],
       "total": 230693,
       "url": "https://github.com/anomalyco/opencode"
+    },
+    "anthropics/claude-code": {
+      "at": "2026-12-10T14:58:23+00:00",
+      "gained": 181,
+      "intro": "跑在终端里的 AI 编程助手：能读懂你的代码库，替你改代码、解释复杂逻辑、处理 git 流程这类日常琐事。装在命令行里随手调用，省去在编辑器和浏览器之间来回切换、以及手写重复脚本的时间。",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 158792,
+      "url": "https://github.com/anthropics/claude-code"
+    },
+    "anthropics/claude-quickstarts": {
+      "at": "2026-12-10T14:58:23+00:00",
+      "gained": 80,
+      "intro": "Anthropic 官方的入门示例集：一批小而完整的项目，演示怎样用 Claude API 搭出能真正部署的应用。照着改就能跑通自己的第一个功能，省去读文档时不知道从哪下手、以及搭脚手架的功夫。",
+      "language": "Python",
+      "topics": [],
+      "total": 22316,
+      "url": "https://github.com/anthropics/claude-quickstarts"
     },
     "anthropics/skills": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -529,6 +586,19 @@
       "total": 2484,
       "url": "https://github.com/figma/mcp-server-guide"
     },
+    "genspark-ai/genoffice": {
+      "at": "2026-12-10T14:58:23+00:00",
+      "gained": 260,
+      "intro": "免费开源的 AI 办公套件，含文档、表格、幻灯片、PDF 以及 Markdown、HTML 编辑器，内置 AI 助手，还提供 CLI 和 agent 技能，让 Claude Code、Codex、Cursor 能直接生成…",
+      "language": "TypeScript",
+      "topics": [
+        "office-suite",
+        "ai-agent",
+        "ai"
+      ],
+      "total": 13969,
+      "url": "https://github.com/genspark-ai/genoffice"
+    },
     "ggml-org/llama.cpp": {
       "at": "2026-12-06T06:01:41+00:00",
       "gained": 173,
@@ -564,6 +634,19 @@
       ],
       "total": 7096,
       "url": "https://github.com/google-research/paper-orchestra"
+    },
+    "google/artemis": {
+      "at": "2026-12-10T14:58:23+00:00",
+      "gained": 119,
+      "intro": "谷歌的安卓自动化工具：用自然语言描述要走的流程，它就在真机或模拟器上点按、输入、跑完整条链路，并顺手记下日志。适合做回归测试或重复操作的人，省去写脚本和维护选择器的时间。",
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "android",
+        "google"
+      ],
+      "total": 18877,
+      "url": "https://github.com/google/artemis"
     },
     "hieunc229/mailflare": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -674,6 +757,19 @@
       "total": 101449,
       "url": "https://github.com/karpathy/autoresearch"
     },
+    "koala73/worldmonitor": {
+      "at": "2026-12-10T14:58:23+00:00",
+      "gained": 104,
+      "intro": "开源的实时全球情报面板：把地缘政治、冲突、航运要道、市场行情和国家风险放在一张看板上，同时提供 REST API 和 MCP 服务，方便接进自己的程序或 AI 助手。想盯全球局势又不想四处翻新闻，一个界面就够。",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "dashboard",
+        "geopolitics"
+      ],
+      "total": 92078,
+      "url": "https://github.com/koala73/worldmonitor"
+    },
     "langbot-app/LangBot": {
       "at": "2026-12-08T11:31:30+00:00",
       "gained": 338,
@@ -707,6 +803,15 @@
       "topics": [],
       "total": 12365,
       "url": "https://github.com/magnitudedev/magnitude"
+    },
+    "majidmanzarpour/threejs-game-skills": {
+      "at": "2026-12-10T14:58:23+00:00",
+      "gained": 77,
+      "intro": "给 AI 编程助手用的一套 Three.js 游戏开发技能包：装上后，助手能按玩法、画面、UI 和测试的套路帮你搭出可玩的浏览器小游戏，还能生成 3D、图像和音频素材，省下从零拼框架、反复调效果的时间。",
+      "language": "Python",
+      "topics": [],
+      "total": 3620,
+      "url": "https://github.com/majidmanzarpour/threejs-game-skills"
     },
     "mattpocock/skills": {
       "at": "2026-12-05T01:07:46+00:00",
@@ -1099,6 +1204,19 @@
       "total": 35643,
       "url": "https://github.com/vxcontrol/pentagi"
     },
+    "zed-industries/gpui": {
+      "at": "2026-12-10T14:58:23+00:00",
+      "gained": 918,
+      "intro": "Zed 编辑器团队开源的 Rust GPU 界面框架，把即时模式与保留模式两种写法结合起来，直接走 GPU 绘制，滚动和动画更跟手。适合想在 Rust 里做高性能桌面应用的开发者，省去自己搭渲染层。",
+      "language": "Rust",
+      "topics": [
+        "cross-platform",
+        "desktop",
+        "gpu"
+      ],
+      "total": 4185,
+      "url": "https://github.com/zed-industries/gpui"
+    },
     "zeux/meshoptimizer": {
       "at": "2026-12-08T11:31:30+00:00",
       "gained": 60,
@@ -1128,14 +1246,17 @@
     "Fission-AI/OpenSpec": "2026-12-03T01:13:26+00:00",
     "FlashML-org/FreeVideo": "2026-12-02T02:09:27+00:00",
     "GoogleChrome/modern-web-guidance-src": "2026-11-30T06:13:55+00:00",
+    "Graphify-Labs/graphify": "2026-12-10T14:58:23+00:00",
     "HKUDS/CLI-Anything": "2026-11-30T05:48:31+00:00",
     "HKUDS/DeepTutor": "2026-12-01T04:56:58+00:00",
     "Hao0321/Editkin": "2026-12-07T09:19:04+00:00",
     "Imbad0202/academic-research-skills": "2026-12-01T07:17:17+00:00",
     "Infisical/infisical": "2026-12-05T01:07:46+00:00",
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
+    "MiniMax-AI/minimax-code": "2026-12-10T14:58:23+00:00",
     "NYLLON-SOFTWARE/SignuDoc": "2026-12-03T01:13:26+00:00",
     "Niko1221/Strata": "2026-12-06T06:01:41+00:00",
+    "NousResearch/hermes-agent": "2026-12-10T14:58:23+00:00",
     "Nutlope/hallmark": "2026-11-30T09:17:27+00:00",
     "PurpleDoubleD/locally-uncensored": "2026-12-07T09:19:04+00:00",
     "RinDig/icm-architect": "2026-12-07T09:19:04+00:00",
@@ -1156,6 +1277,8 @@
     "alibaba/open-code-review": "2026-11-30T06:13:55+00:00",
     "andrewyng/openworker": "2026-12-05T01:07:46+00:00",
     "anomalyco/opencode": "2026-12-03T01:13:26+00:00",
+    "anthropics/claude-code": "2026-12-10T14:58:23+00:00",
+    "anthropics/claude-quickstarts": "2026-12-10T14:58:23+00:00",
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
     "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
     "ashishpatel26/500-AI-Agents-Projects": "2026-12-07T09:19:04+00:00",
@@ -1178,10 +1301,12 @@
     "ethanplusai/sellbird": "2026-12-05T01:07:46+00:00",
     "figma/mcp-server-guide": "2026-12-07T09:19:04+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
+    "genspark-ai/genoffice": "2026-12-10T14:58:23+00:00",
     "ggml-org/llama.cpp": "2026-12-06T06:01:41+00:00",
     "github/spec-kit": "2026-12-02T02:09:27+00:00",
     "google-labs-code/stitch-skills": "2026-11-29T08:10:51+00:00",
     "google-research/paper-orchestra": "2026-12-02T02:09:27+00:00",
+    "google/artemis": "2026-12-10T14:58:23+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
     "hindsightai/hindsight": "2026-12-09T12:16:20+00:00",
@@ -1193,9 +1318,11 @@
     "jundot/omlx": "2026-12-06T06:01:41+00:00",
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
     "karpathy/autoresearch": "2026-12-06T06:01:41+00:00",
+    "koala73/worldmonitor": "2026-12-10T14:58:23+00:00",
     "langbot-app/LangBot": "2026-12-08T11:31:30+00:00",
     "lbjlaq/Antigravity-Manager": "2026-12-04T01:38:40+00:00",
     "magnitudedev/magnitude": "2026-12-08T11:31:30+00:00",
+    "majidmanzarpour/threejs-game-skills": "2026-12-10T14:58:23+00:00",
     "mattpocock/skills": "2026-12-05T01:07:46+00:00",
     "meta/astryx": "2026-11-30T06:13:55+00:00",
     "michael-denyer/pstack-claude": "2026-12-03T01:13:26+00:00",
@@ -1242,6 +1369,7 @@
     "vxcontrol/pentagi": "2026-12-04T01:38:40+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
+    "zed-industries/gpui": "2026-12-10T14:58:23+00:00",
     "zeux/meshoptimizer": "2026-12-08T11:31:30+00:00",
     "zhouxiaoka/autoclip": "2026-11-29T08:10:51+00:00"
   }
