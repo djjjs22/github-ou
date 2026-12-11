@@ -74,6 +74,19 @@
       "total": 5644,
       "url": "https://github.com/FlashML-org/FreeVideo"
     },
+    "GeorgeXie2333/usque-app": {
+      "at": "2026-12-11T01:08:49+00:00",
+      "gained": 127,
+      "intro": "这是一个非官方的 Cloudflare WARP MASQUE 客户端，能把 WARP 的 MASQUE 连接变成本机系统 VPN，也能开 SOCKS5/HTTP 代理给其他应用用；",
+      "language": "Rust",
+      "topics": [
+        "android-application",
+        "connect-ip",
+        "masque"
+      ],
+      "total": 912,
+      "url": "https://github.com/GeorgeXie2333/usque-app"
+    },
     "Graphify-Labs/graphify": {
       "at": "2026-12-10T14:58:23+00:00",
       "gained": 464,
@@ -223,6 +236,15 @@
       "total": 146887,
       "url": "https://github.com/Shubhamsaboo/awesome-llm-apps"
     },
+    "THU-MAIC/OpenMAIC": {
+      "at": "2026-12-11T01:08:49+00:00",
+      "gained": 207,
+      "intro": "OpenMAIC 是清华 MAIC 团队开源的 AI 互动课堂：一节课由多个 AI 智能体分别扮演讲者、助教和同学，自动讲解、提问、答疑。使用者不用自己搭多智能体流程，点一下就能开课，省掉设计角色分工和编排对话的功夫。",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 46700,
+      "url": "https://github.com/THU-MAIC/OpenMAIC"
+    },
     "TauricResearch/TradingAgents": {
       "at": "2026-12-05T01:07:46+00:00",
       "gained": 215,
@@ -313,6 +335,19 @@
       "total": 75862,
       "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
     },
+    "addyosmani/agent-skills": {
+      "at": "2026-12-11T01:08:49+00:00",
+      "gained": 215,
+      "intro": "这是一个给 AI 编程助手用的工程技能包，把代码审查、测试等日常规范写成可复用指令，让助手按稳定流程改代码。放进它能读取的目录后直接调用，省去反复写提示词和事后补规范。",
+      "language": "JavaScript",
+      "topics": [
+        "agent-skills",
+        "antigravity",
+        "claude-code"
+      ],
+      "total": 124012,
+      "url": "https://github.com/addyosmani/agent-skills"
+    },
     "affaan-m/ECC": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 845,
@@ -399,6 +434,19 @@
       "total": 202511,
       "url": "https://github.com/anthropics/skills"
     },
+    "apify/apify-mcp-server": {
+      "at": "2026-12-11T01:08:49+00:00",
+      "gained": 179,
+      "intro": "这是一个 MCP 服务器，让 AI 助手直接调用 Apify Store 上数千个现成爬虫，抓取社交平台、搜索引擎、地图、电商等网站的数据。接上 MCP 就能用，不必自己写爬虫、搭代理池，省掉数据采集的前期开发。",
+      "language": "TypeScript",
+      "topics": [
+        "agents",
+        "ai",
+        "mcp"
+      ],
+      "total": 20263,
+      "url": "https://github.com/apify/apify-mcp-server"
+    },
     "appwrite/appwrite": {
       "at": "2026-12-04T01:38:40+00:00",
       "gained": 59,
@@ -437,6 +485,19 @@
       "total": 65400,
       "url": "https://github.com/ayghri/i-have-adhd"
     },
+    "bilawalsidhu/gods-eye-view": {
+      "at": "2026-12-11T01:08:49+00:00",
+      "gained": 165,
+      "intro": "这是一个跑在浏览器里的卫星侦察模拟器，用真实公开数据在逼真的3D地球上查看卫星和空间信息，解决想观察实时空间情报却要自己找数据、搭可视化的问题；打开网页就能操作，省去采集、拼接和部署的功夫。",
+      "language": "JavaScript",
+      "topics": [
+        "3d-globe",
+        "cesium",
+        "flight-tracking"
+      ],
+      "total": 68949,
+      "url": "https://github.com/bilawalsidhu/gods-eye-view"
+    },
     "bitcoin/bitcoin": {
       "at": "2026-12-06T06:01:41+00:00",
       "gained": 307,
@@ -449,6 +510,19 @@
       ],
       "total": 91356,
       "url": "https://github.com/bitcoin/bitcoin"
+    },
+    "bookorbit/bookorbit": {
+      "at": "2026-12-11T01:08:49+00:00",
+      "gained": 120,
+      "intro": "BookOrbit 是一个自托管的阅读空间，用 TypeScript 写成；它把书单、阅读进度和笔记都集中到由你自己掌控的地方，不再分散在书签、表格和各个阅读 App 里。",
+      "language": "TypeScript",
+      "topics": [
+        "library-management",
+        "audiobook-player",
+        "digital-library"
+      ],
+      "total": 7480,
+      "url": "https://github.com/bookorbit/bookorbit"
     },
     "cactus-compute/cactus": {
       "at": "2026-12-08T11:31:30+00:00",
@@ -735,6 +809,19 @@
       "total": 24537,
       "url": "https://github.com/jundot/omlx"
     },
+    "juspay/hyperswitch": {
+      "at": "2026-12-11T01:08:49+00:00",
+      "gained": 164,
+      "intro": "Hyperswitch 是一个开源的支付路由与编排平台，帮你用一套接口接入多家支付、代付和风控服务，按规则切流、重试并查看成本；支持云端或自托管，省去逐个对接和维护支付通道的重复工作。",
+      "language": "Rust",
+      "topics": [
+        "payments",
+        "rust",
+        "orchestration"
+      ],
+      "total": 46473,
+      "url": "https://github.com/juspay/hyperswitch"
+    },
     "kajisho5/ffmpeg-skill": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 3016,
@@ -795,6 +882,19 @@
       "total": 34859,
       "url": "https://github.com/lbjlaq/Antigravity-Manager"
     },
+    "longbridge/gpui-kit": {
+      "at": "2026-12-11T01:08:49+00:00",
+      "gained": 74,
+      "intro": "gpui-kit 是一套基于 GPUI 的 Rust 桌面 UI 组件集，让跨平台应用可以直接拼出按钮、列表、对话框等常见界面，复用现成组件，不用从零手写控件、处理布局和样式适配，省下重复搭界面的时间。",
+      "language": "Rust",
+      "topics": [
+        "gpui",
+        "desktop-application",
+        "uikit"
+      ],
+      "total": 22252,
+      "url": "https://github.com/longbridge/gpui-kit"
+    },
     "magnitudedev/magnitude": {
       "at": "2026-12-08T11:31:30+00:00",
       "gained": 1416,
@@ -812,6 +912,19 @@
       "topics": [],
       "total": 3620,
       "url": "https://github.com/majidmanzarpour/threejs-game-skills"
+    },
+    "martin-olivier/airgorah": {
+      "at": "2026-12-11T01:08:49+00:00",
+      "gained": 90,
+      "intro": "Airgorah 是一个用 Rust 写的 Wi-Fi 安全审计工具，帮 Linux 用户检查无线网络的安全弱点。它把 aircrack-ng 常用操作放进图形界面，点选网卡和目标就能测试，省去记参数和切终端的麻烦。",
+      "language": "Rust",
+      "topics": [
+        "gui",
+        "security",
+        "security-audit"
+      ],
+      "total": 7623,
+      "url": "https://github.com/martin-olivier/airgorah"
     },
     "mattpocock/skills": {
       "at": "2026-12-05T01:07:46+00:00",
@@ -895,6 +1008,19 @@
       ],
       "total": 160112,
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    "nightly-labs/openbot": {
+      "at": "2026-12-11T01:08:49+00:00",
+      "gained": 359,
+      "intro": "OpenBot 是本地桌面工作台，让 Codex、Claude、Grok 成为常驻 AI 队友，各有工作区、任务队列和共享文件，还能控制浏览器并互相协作；任务排进队列，它负责调度和上下文交接，省去搭环境、传文件的麻烦。",
+      "language": "TypeScript",
+      "topics": [
+        "ai-agents",
+        "bun",
+        "codex"
+      ],
+      "total": 16072,
+      "url": "https://github.com/nightly-labs/openbot"
     },
     "nodejs/node": {
       "at": "2026-12-08T11:31:30+00:00",
@@ -1245,6 +1371,7 @@
     "Ebony-Vinyl/dsh-our-free-model": "2026-12-01T04:56:58+00:00",
     "Fission-AI/OpenSpec": "2026-12-03T01:13:26+00:00",
     "FlashML-org/FreeVideo": "2026-12-02T02:09:27+00:00",
+    "GeorgeXie2333/usque-app": "2026-12-11T01:08:49+00:00",
     "GoogleChrome/modern-web-guidance-src": "2026-11-30T06:13:55+00:00",
     "Graphify-Labs/graphify": "2026-12-10T14:58:23+00:00",
     "HKUDS/CLI-Anything": "2026-11-30T05:48:31+00:00",
@@ -1261,6 +1388,7 @@
     "PurpleDoubleD/locally-uncensored": "2026-12-07T09:19:04+00:00",
     "RinDig/icm-architect": "2026-12-07T09:19:04+00:00",
     "Shubhamsaboo/awesome-llm-apps": "2026-12-05T01:07:46+00:00",
+    "THU-MAIC/OpenMAIC": "2026-12-11T01:08:49+00:00",
     "TauricResearch/TradingAgents": "2026-12-05T01:07:46+00:00",
     "Tencent/LoopForge": "2026-12-04T01:38:40+00:00",
     "Tracer-Cloud/opensre": "2026-11-29T08:10:51+00:00",
@@ -1270,6 +1398,7 @@
     "XiaoYouChR/Ghost-Downloader-3": "2026-11-29T08:10:51+00:00",
     "XiaomingX/ai-money-maker-handbook": "2026-12-09T12:16:20+00:00",
     "ZhuLinsen/daily_stock_analysis": "2026-12-04T01:38:40+00:00",
+    "addyosmani/agent-skills": "2026-12-11T01:08:49+00:00",
     "affaan-m/ECC": "2026-12-03T01:13:26+00:00",
     "ag-ui-protocol/ag-ui": "2026-11-30T06:13:55+00:00",
     "agentscope-ai/agentscope": "2026-12-02T02:09:27+00:00",
@@ -1280,11 +1409,14 @@
     "anthropics/claude-code": "2026-12-10T14:58:23+00:00",
     "anthropics/claude-quickstarts": "2026-12-10T14:58:23+00:00",
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
+    "apify/apify-mcp-server": "2026-12-11T01:08:49+00:00",
     "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
     "ashishpatel26/500-AI-Agents-Projects": "2026-12-07T09:19:04+00:00",
     "ayghri/i-have-adhd": "2026-12-08T11:31:30+00:00",
     "backnotprop/plannotator": "2026-11-30T06:13:55+00:00",
+    "bilawalsidhu/gods-eye-view": "2026-12-11T01:08:49+00:00",
     "bitcoin/bitcoin": "2026-12-06T06:01:41+00:00",
+    "bookorbit/bookorbit": "2026-12-11T01:08:49+00:00",
     "cactus-compute/cactus": "2026-12-08T11:31:30+00:00",
     "cathrynlavery/diagram-design": "2026-11-30T05:48:31+00:00",
     "cheaper-inference/OmniRoute": "2026-12-07T09:19:04+00:00",
@@ -1316,13 +1448,16 @@
     "jingyaogong/minimind": "2026-11-30T05:48:31+00:00",
     "jiwoochris/artex-global": "2026-12-04T01:38:40+00:00",
     "jundot/omlx": "2026-12-06T06:01:41+00:00",
+    "juspay/hyperswitch": "2026-12-11T01:08:49+00:00",
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
     "karpathy/autoresearch": "2026-12-06T06:01:41+00:00",
     "koala73/worldmonitor": "2026-12-10T14:58:23+00:00",
     "langbot-app/LangBot": "2026-12-08T11:31:30+00:00",
     "lbjlaq/Antigravity-Manager": "2026-12-04T01:38:40+00:00",
+    "longbridge/gpui-kit": "2026-12-11T01:08:49+00:00",
     "magnitudedev/magnitude": "2026-12-08T11:31:30+00:00",
     "majidmanzarpour/threejs-game-skills": "2026-12-10T14:58:23+00:00",
+    "martin-olivier/airgorah": "2026-12-11T01:08:49+00:00",
     "mattpocock/skills": "2026-12-05T01:07:46+00:00",
     "meta/astryx": "2026-11-30T06:13:55+00:00",
     "michael-denyer/pstack-claude": "2026-12-03T01:13:26+00:00",
@@ -1335,6 +1470,7 @@
     "n8n-io/nod": "2026-11-30T06:13:55+00:00",
     "nextlevelbuilder/ui-ux-pro-max-skill": "2026-12-07T09:19:04+00:00",
     "nginx/nginx": "2026-11-30T05:48:31+00:00",
+    "nightly-labs/openbot": "2026-12-11T01:08:49+00:00",
     "nodejs/node": "2026-12-08T11:31:30+00:00",
     "obra/superpowers": "2026-11-30T05:48:31+00:00",
     "obsidianmd/obsidian-skills": "2026-11-30T09:17:27+00:00",
