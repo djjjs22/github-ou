@@ -35,6 +35,32 @@
       "total": 8119,
       "url": "https://github.com/BitterSecurity/Decepticon"
     },
+    "ComposioHQ/awesome-claude-skills": {
+      "at": "2026-12-12T06:57:01+00:00",
+      "gained": 84,
+      "intro": "这是一个收录 Claude Skills、配套资源和工具的精选清单，解决想自定义 Claude 工作流却不知道去哪找可靠示例的问题。",
+      "language": "Python",
+      "topics": [
+        "claude",
+        "claude-code",
+        "agent-skills"
+      ],
+      "total": 81488,
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills"
+    },
+    "D4Vinci/Scrapling": {
+      "at": "2026-12-12T06:57:01+00:00",
+      "gained": 166,
+      "intro": "Scrapling 是一个 Python 网页抓取框架，解决从单次请求到批量爬取时反复写请求、解析和重试逻辑的问题，按它的接口定义抓取规则就能复用同一套代码跑小任务或全站采集，省去为页面结构变动和反爬做重复适配。",
+      "language": "Python",
+      "topics": [
+        "crawler",
+        "crawling",
+        "crawling-python"
+      ],
+      "total": 109098,
+      "url": "https://github.com/D4Vinci/Scrapling"
+    },
     "DietrichGebert/ponytail": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 772,
@@ -147,6 +173,28 @@
       "topics": [],
       "total": 10507,
       "url": "https://github.com/Jakeschincariol/instagram-agent-skill"
+    },
+    "KKKKhazix/khazix-skills": {
+      "at": "2026-12-12T06:57:01+00:00",
+      "gained": 178,
+      "intro": "这是数字生命卡兹克开源的 AI Skills 合集，把零散的 AI 工作流封装成可直接调用的技能，装进 Claude Code、Codex 等 40+ agent 就能用，省去自己写提示词、串联工具和反复调试的时间。",
+      "language": "Python",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude"
+      ],
+      "total": 23552,
+      "url": "https://github.com/KKKKhazix/khazix-skills"
+    },
+    "Kruk2/jasna": {
+      "at": "2026-12-12T06:57:01+00:00",
+      "gained": 72,
+      "intro": "这是一个 Python 写的视频修复工具，用来处理老视频里的噪点、划痕这类画质问题；装好依赖、按说明跑一条命令就能批量导出修好的片子，省去逐帧手调滤镜、自己拼处理流程的麻烦。",
+      "language": "Python",
+      "topics": [],
+      "total": 6346,
+      "url": "https://github.com/Kruk2/jasna"
     },
     "MiniMax-AI/minimax-code": {
       "at": "2026-12-10T14:58:23+00:00",
@@ -524,6 +572,15 @@
       "total": 7480,
       "url": "https://github.com/bookorbit/bookorbit"
     },
+    "browser-use/video-use": {
+      "at": "2026-12-12T06:57:01+00:00",
+      "gained": 56,
+      "intro": "video-use 是给写代码的 AI 代理用的视频剪辑工具：你用自然语言说清要怎么剪，它生成并执行 ffmpeg 命令完成剪切、拼接和加字幕，省去手动拖时间线和反复导出。",
+      "language": "Python",
+      "topics": [],
+      "total": 32246,
+      "url": "https://github.com/browser-use/video-use"
+    },
     "cactus-compute/cactus": {
       "at": "2026-12-08T11:31:30+00:00",
       "gained": 65,
@@ -660,6 +717,15 @@
       "total": 2484,
       "url": "https://github.com/figma/mcp-server-guide"
     },
+    "forcedotcom/sf-skills": {
+      "at": "2026-12-12T06:57:01+00:00",
+      "gained": 213,
+      "intro": "这是 Salesforce 整理的 AI 技能集合，把应用开发中的常见操作做成可调用技能，优化 Agentforce Vibes 并兼容其他 AI 工具；让 AI 按固定步骤生成和修改代码，少写提示词，少反复对齐规范。",
+      "language": "Python",
+      "topics": [],
+      "total": 1553,
+      "url": "https://github.com/forcedotcom/sf-skills"
+    },
     "genspark-ai/genoffice": {
       "at": "2026-12-10T14:58:23+00:00",
       "gained": 260,
@@ -696,6 +762,15 @@
       ],
       "total": 153348,
       "url": "https://github.com/github/spec-kit"
+    },
+    "google-research/harness2": {
+      "at": "2026-12-12T06:57:01+00:00",
+      "gained": 187,
+      "intro": "Harness2 是 Google Research 用 Python 写的实验编排工具，帮研究者把模型、数据和评测流程串成可重复运行的管线；你按配置接入自己的组件就能跑，少写胶水代码，也更容易对比不同方案。",
+      "language": "Python",
+      "topics": [],
+      "total": 28109,
+      "url": "https://github.com/google-research/harness2"
     },
     "google-research/paper-orchestra": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -869,6 +944,19 @@
       ],
       "total": 19996,
       "url": "https://github.com/langbot-app/LangBot"
+    },
+    "langchain-ai/langgraph": {
+      "at": "2026-12-12T06:57:01+00:00",
+      "gained": 81,
+      "intro": "LangGraph 是用图结构编排大模型应用的 Python 库：每一步写成节点、用边连起来，Agent 就能记住状态、断点续跑、出错重来，还能中途插人工确认。",
+      "language": "Python",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents"
+      ],
+      "total": 46214,
+      "url": "https://github.com/langchain-ai/langgraph"
     },
     "lbjlaq/Antigravity-Manager": {
       "at": "2026-12-04T01:38:40+00:00",
@@ -1282,6 +1370,19 @@
       "total": 81308,
       "url": "https://github.com/unslothai/unsloth"
     },
+    "usemoss/moss": {
+      "at": "2026-12-12T06:57:01+00:00",
+      "gained": 547,
+      "intro": "Moss 是面向语音、网页和常驻智能体的低延迟 LLM 推理服务，内置检索，省去搭向量库和检索链路。提供 Python、TypeScript SDK 和 OpenAI 兼容 API，代码改地址就能接，适合边生成边查资料。",
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "ai-infra",
+        "real-time"
+      ],
+      "total": 4618,
+      "url": "https://github.com/usemoss/moss"
+    },
     "vercel-labs/agent-skills": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 60,
@@ -1330,6 +1431,19 @@
       "total": 35643,
       "url": "https://github.com/vxcontrol/pentagi"
     },
+    "xtool-org/xtool": {
+      "at": "2026-12-12T06:57:01+00:00",
+      "gained": 530,
+      "intro": "xtool 是跨平台 Xcode 替代工具，用 SwiftPM 在 Linux、Windows、macOS 上构建和部署 iOS 应用；",
+      "language": "Swift",
+      "topics": [
+        "ios",
+        "linux",
+        "swift"
+      ],
+      "total": 17593,
+      "url": "https://github.com/xtool-org/xtool"
+    },
     "zed-industries/gpui": {
       "at": "2026-12-10T14:58:23+00:00",
       "gained": 918,
@@ -1367,6 +1481,8 @@
     "ArnasDon/wacrm": "2026-12-06T06:01:41+00:00",
     "BitterSecurity/Decepticon": "2026-12-07T09:19:04+00:00",
     "ChromeDevTools/chrome-devtools-mcp": "2026-11-30T06:13:55+00:00",
+    "ComposioHQ/awesome-claude-skills": "2026-12-12T06:57:01+00:00",
+    "D4Vinci/Scrapling": "2026-12-12T06:57:01+00:00",
     "DietrichGebert/ponytail": "2026-12-03T01:13:26+00:00",
     "Ebony-Vinyl/dsh-our-free-model": "2026-12-01T04:56:58+00:00",
     "Fission-AI/OpenSpec": "2026-12-03T01:13:26+00:00",
@@ -1380,6 +1496,8 @@
     "Imbad0202/academic-research-skills": "2026-12-01T07:17:17+00:00",
     "Infisical/infisical": "2026-12-05T01:07:46+00:00",
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
+    "KKKKhazix/khazix-skills": "2026-12-12T06:57:01+00:00",
+    "Kruk2/jasna": "2026-12-12T06:57:01+00:00",
     "MiniMax-AI/minimax-code": "2026-12-10T14:58:23+00:00",
     "NYLLON-SOFTWARE/SignuDoc": "2026-12-03T01:13:26+00:00",
     "Niko1221/Strata": "2026-12-06T06:01:41+00:00",
@@ -1417,6 +1535,7 @@
     "bilawalsidhu/gods-eye-view": "2026-12-11T01:08:49+00:00",
     "bitcoin/bitcoin": "2026-12-06T06:01:41+00:00",
     "bookorbit/bookorbit": "2026-12-11T01:08:49+00:00",
+    "browser-use/video-use": "2026-12-12T06:57:01+00:00",
     "cactus-compute/cactus": "2026-12-08T11:31:30+00:00",
     "cathrynlavery/diagram-design": "2026-11-30T05:48:31+00:00",
     "cheaper-inference/OmniRoute": "2026-12-07T09:19:04+00:00",
@@ -1433,10 +1552,12 @@
     "ethanplusai/sellbird": "2026-12-05T01:07:46+00:00",
     "figma/mcp-server-guide": "2026-12-07T09:19:04+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
+    "forcedotcom/sf-skills": "2026-12-12T06:57:01+00:00",
     "genspark-ai/genoffice": "2026-12-10T14:58:23+00:00",
     "ggml-org/llama.cpp": "2026-12-06T06:01:41+00:00",
     "github/spec-kit": "2026-12-02T02:09:27+00:00",
     "google-labs-code/stitch-skills": "2026-11-29T08:10:51+00:00",
+    "google-research/harness2": "2026-12-12T06:57:01+00:00",
     "google-research/paper-orchestra": "2026-12-02T02:09:27+00:00",
     "google/artemis": "2026-12-10T14:58:23+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
@@ -1453,6 +1574,7 @@
     "karpathy/autoresearch": "2026-12-06T06:01:41+00:00",
     "koala73/worldmonitor": "2026-12-10T14:58:23+00:00",
     "langbot-app/LangBot": "2026-12-08T11:31:30+00:00",
+    "langchain-ai/langgraph": "2026-12-12T06:57:01+00:00",
     "lbjlaq/Antigravity-Manager": "2026-12-04T01:38:40+00:00",
     "longbridge/gpui-kit": "2026-12-11T01:08:49+00:00",
     "magnitudedev/magnitude": "2026-12-08T11:31:30+00:00",
@@ -1498,12 +1620,14 @@
     "tradermonty/claude-trading-skills": "2026-11-30T06:13:55+00:00",
     "twentyhq/twenty": "2026-12-02T02:09:27+00:00",
     "unslothai/unsloth": "2026-12-06T06:01:41+00:00",
+    "usemoss/moss": "2026-12-12T06:57:01+00:00",
     "vercel-labs/agent-browser": "2026-12-01T04:56:58+00:00",
     "vercel-labs/agent-skills": "2026-12-03T01:13:26+00:00",
     "vllm-project/vllm": "2026-12-05T01:07:46+00:00",
     "volcengine/OpenViking": "2026-12-09T12:16:20+00:00",
     "vxcontrol/pentagi": "2026-12-04T01:38:40+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
+    "xtool-org/xtool": "2026-12-12T06:57:01+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
     "zed-industries/gpui": "2026-12-10T14:58:23+00:00",
     "zeux/meshoptimizer": "2026-12-08T11:31:30+00:00",
