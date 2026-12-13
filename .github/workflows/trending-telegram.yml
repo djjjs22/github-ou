@@ -41,7 +41,8 @@ jobs:
       - name: 安装中文字体
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-cjk
+          # 卡片里的 📦💻⭐ 等图标要彩色 emoji 字体，缺了会渲染成空心方块
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji
 
       - name: 抓取并发送
         env:

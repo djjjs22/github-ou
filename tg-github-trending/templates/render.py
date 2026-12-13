@@ -56,14 +56,29 @@ def render_one(browser, tpl, data, index, total):
     name = f"{index:02d}-{safe}.png"
     dest = os.path.join(OUT, name)
 
-    subprocess.run(
-        [browser, "--headless", "--disable-gpu", "--no-sandbox",
-         f"--screenshot={dest}", "--window-size=1080,1400",
-         "file://" + tmp.name],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True,
-    )
+    # 新版 Chrome 的 --headless 未必支持 --screenshot，失败就换 --headless=new 再试一次；
+    # 两次都不出图就报错，由调用方回退到仓库预览图。
+    base = [browser, "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+            "--force-device-scale-factor=1",
+            f"--screenshot={dest}", "--window-size=1080,1400"]
+    last_error = ""
+    for mode in ("--headless", "--headless=new"):
+        if os.path.exists(dest):
+            os.unlink(dest)
+        try:
+            proc = subprocess.run(
+                base[:1] + [mode] + base[1:] + ["file://" + tmp.name],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90,
+            )
+            last_error = (proc.stderr or b"").decode("utf-8", "ignore").strip()[-200:]
+        except subprocess.TimeoutExpired:
+            last_error = "渲染超时 90s"
+        if os.path.exists(dest) and os.path.getsize(dest) > 0:
+            os.unlink(tmp.name)
+            return dest
+
     os.unlink(tmp.name)
-    return dest
+    raise RuntimeError(f"出图失败：{name}（{last_error or '浏览器没有产出文件'}）")
 
 
 def main():

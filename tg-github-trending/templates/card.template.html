@@ -5,16 +5,19 @@
 <title>{{title}}</title>
 <style>
   /* ────────────────────────────────────────────────
-     变量区：改这里就能统一换皮
+     变量区：accent 系由卡片数据按「编程语言」注入，
+     同一批卡片每张主色不同，避免整屏同款。
      ──────────────────────────────────────────────── */
   :root{
-    --wall:#A8C99B;          /* 卡片外层背景（绿壁纸），导出时会被裁掉 */
-    --card:#FFFFFF;          /* 卡片底色 */
-    --ink:#1A1A1A;           /* 主文字 */
-    --sub:#3D3D3D;           /* 次要文字 */
-    --link:#3B82F6;          /* 链接蓝 */
-    --up:#1FA85C;            /* 上涨绿 */
-    --pad:96px;              /* 左右统一内边距 = 全卡对齐线，所有元素压这条线 */
+    --wall:{{accent_soft}};        /* 卡片外层背景，导出时会被裁掉 */
+    --accent:{{accent}};           /* 主色：色条、简介竖条 */
+    --accent-deep:{{accent_deep}}; /* 深色：序号、高亮、logo 方块底 */
+    --accent-soft:{{accent_soft}}; /* 同色浅色，用于色条渐变收尾 */
+    --card:#FFFFFF;
+    --ink:#1A1A1A;
+    --sub:#3D3D3D;
+    --link:#3B82F6;
+    --pad:96px;                    /* 左右统一内边距 = 全卡对齐线 */
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:var(--wall)}
@@ -29,77 +32,101 @@
     width:100%;height:100%;
     background:var(--card);
     border-radius:36px;
-    padding:44px var(--pad) 0;
+    padding:40px var(--pad) 0;
     display:flex;flex-direction:column;
     overflow:hidden;
   }
 
-  /* ── 顶部：今日热门徽章 + 绿横条 + 大标题 + 右上 logo ── */
-  .head{flex:none}
+  /* ── 顶部：语言色条 ── */
   .rule{
-    height:10px;background:#B5E6A0;border-radius:2px;
-    margin-bottom:26px;
+    height:10px;border-radius:2px;flex:none;
+    background:linear-gradient(90deg,var(--accent) 0%,var(--accent) 62%,var(--accent-soft) 100%);
+    margin-bottom:22px;
     clip-path:polygon(0 0,100% 0,calc(100% - 24px) 100%,0 100%);
   }
-  .title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:28px}
+
+  /* ── 序号行：大号排名 + 榜单说明 ── */
+  .kicker{flex:none;display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+  .kicker .num{
+    font-size:72px;font-weight:900;line-height:.86;
+    color:var(--accent-deep);letter-spacing:-.04em;
+    font-variant-numeric:tabular-nums;
+  }
+  .kicker .num .slash{color:#C9C9C9;font-size:32px;font-weight:700;letter-spacing:0}
+  .kicker .meta{
+    font-size:24px;font-weight:700;color:#8A8A8A;
+    letter-spacing:.12em;text-transform:uppercase;
+  }
+
+  /* ── 标题行：仓库名 + owner logo ── */
+  .title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex:none}
   .title{
-    font-size:56px;font-weight:800;line-height:1.2;
+    font-size:54px;font-weight:800;line-height:1.18;
     color:var(--ink);letter-spacing:-.015em;overflow-wrap:anywhere;
   }
+  /* 仓库名很长时缩字号，避免在单词中间硬断行 */
+  .title.long{font-size:46px}
+  .title.xlong{font-size:40px;line-height:1.22}
   .logo{
-    flex:none;width:128px;height:128px;border-radius:26px;
-    background:#1B2838;color:#fff;
+    flex:none;width:120px;height:120px;border-radius:26px;
+    background:var(--accent-deep);color:#fff;
     display:flex;align-items:center;justify-content:center;
-    text-align:center;font-size:21px;font-weight:700;line-height:1.32;
+    text-align:center;font-size:20px;font-weight:700;line-height:1.32;
     padding:10px;
   }
 
   /* ── 字段区：emoji 方块左边缘 = --pad ── */
-  .fields{margin-top:44px;flex:none}
-  .row{display:flex;align-items:center;gap:22px;margin-bottom:20px}
+  .fields{margin-top:30px;flex:none}
+  .row{display:flex;align-items:center;gap:22px;margin-bottom:18px}
   .row .em{
-    flex:none;width:56px;height:56px;border-radius:16px;
-    display:flex;align-items:center;justify-content:center;font-size:30px;
+    flex:none;width:54px;height:54px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;font-size:28px;
   }
-  /* 每个字段一个浅色底，按顺序循环使用 */
   .row:nth-child(5n+1) .em{background:#F1E3D9}
   .row:nth-child(5n+2) .em{background:#F6E7DB}
   .row:nth-child(5n+3) .em{background:#FFF4D4}
   .row:nth-child(5n+4) .em{background:#DFF2E5}
   .row:nth-child(5n+5) .em{background:#F0E5FA}
-  .row .txt{font-size:38px;line-height:1.45;color:var(--ink)}
+  .row .txt{font-size:36px;line-height:1.45;color:var(--ink)}
   .row .k{font-weight:700}
   .row .v{color:var(--sub)}
   .row a{color:var(--link);text-decoration:none}
-  .row .up{color:var(--up);font-weight:800}
+  .row .up{color:var(--accent-deep);font-weight:800}
   .chip{
-    display:inline-block;background:#E8F2FE;color:#1D5FBF;
-    font-size:30px;font-weight:700;padding:6px 18px;border-radius:10px;margin-right:10px;
+    display:inline-block;background:#F2F4F7;color:#4A5563;
+    font-size:28px;font-weight:700;padding:6px 16px;border-radius:10px;margin-right:10px;
   }
 
-  /* ── 项目简介块 ── */
-  .intro{margin-top:14px;background:#F1F5F1;border-radius:24px;padding:28px 32px;flex:none}
+  /* ── 项目简介块：左侧主色竖条做区分 ── */
+  .intro{
+    margin-top:10px;background:#F7F8F7;border-radius:24px;
+    border-left:10px solid var(--accent);
+    padding:26px 30px;flex:1 1 auto;min-height:0;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
   .intro h3{
-    font-size:38px;font-weight:800;color:var(--ink);
-    display:flex;align-items:center;gap:14px;margin-bottom:14px;
+    font-size:36px;font-weight:800;color:var(--ink);
+    display:flex;align-items:center;gap:14px;margin-bottom:12px;flex:none;
   }
   .intro h3 .em{
-    width:48px;height:48px;border-radius:14px;background:#DFF2E5;
-    display:flex;align-items:center;justify-content:center;font-size:26px;
+    width:46px;height:46px;border-radius:14px;background:#FFFFFF;
+    display:flex;align-items:center;justify-content:center;font-size:25px;
   }
-  .intro p{font-size:36px;line-height:1.62;color:var(--sub)}
+  .intro p{font-size:34px;line-height:1.58;color:var(--sub);flex:1 1 auto;min-height:0;overflow:hidden}
+  .intro .hint{
+    margin-top:14px;flex:none;text-align:right;
+    font-size:23px;font-weight:600;color:#A8A8A8;letter-spacing:.02em;
+  }
 
-  /* ── 底部反应条（静态展示用；真互动见 telegram-reactions.md） ── */
+  /* ── 底部信息条 ── */
   .foot{
-    margin-top:auto;border-top:2px solid #EEEEEE;
-    padding:28px 0 40px;display:flex;gap:16px;align-items:center;
+    margin-top:auto;border-top:2px solid #EFEFEF;
+    padding:24px 0 34px;display:flex;align-items:center;justify-content:space-between;
+    font-size:24px;color:#9A9A9A;font-weight:600;letter-spacing:.02em;
   }
-  .reaction{
-    display:inline-flex;align-items:center;gap:10px;
-    background:#E8F2FE;border-radius:999px;padding:9px 24px;
-    font-size:30px;font-weight:700;color:#2E6FC4;
-  }
-  .reaction .em{font-size:32px;line-height:1}
+  .foot .brand{display:inline-flex;align-items:center;gap:10px}
+  .foot .dot{width:12px;height:12px;border-radius:50%;background:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -107,24 +134,24 @@
 
     <header class="head">
       <div class="rule"></div>
+      <div class="kicker">
+        <span class="num">{{rank}}<span class="slash">/{{total}}</span></span>
+        <span class="meta">GitHub Trending · {{period}}</span>
+      </div>
       <div class="title-row">
-        <h1 class="title">{{repo}}</h1>
+        <h1 class="title {{title_class}}">{{repo}}</h1>
         <div class="logo">{{logo}}</div>
       </div>
     </header>
 
     <section class="fields">
       <div class="row">
-        <span class="em">📦</span>
-        <span class="txt"><span class="k">项目名称：</span><span class="v">{{repo}}</span></span>
-      </div>
-      <div class="row">
         <span class="em">💻</span>
         <span class="txt"><span class="k">开发语言：</span><span class="v">{{language}}</span></span>
       </div>
       <div class="row">
         <span class="em">⭐</span>
-        <span class="txt"><span class="k">热度：</span><span class="v">{{stars}} Stars · </span><span class="up">今日 {{delta}}</span></span>
+        <span class="txt"><span class="k">热度：</span><span class="v">{{stars}} Stars · </span><span class="up">{{period}} {{delta}}</span></span>
       </div>
       <div class="row">
         <span class="em">🔗</span>
@@ -139,12 +166,12 @@
     <section class="intro">
       <h3><span class="em">📖</span>项目简介</h3>
       <p>{{intro}}</p>
+      <div class="hint">{{hint}}</div>
     </section>
 
     <footer class="foot">
-      <span class="reaction"><span class="em">👍</span> 2</span>
-      <span class="reaction"><span class="em">❤️</span> 1</span>
-      <span class="reaction"><span class="em">🤌</span> 1</span>
+      <span class="brand"><span class="dot"></span>GitHub 每日热门</span>
+      <span>{{page}}</span>
     </footer>
 
   </article>

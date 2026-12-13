@@ -1,10 +1,20 @@
 {
+  "title": "HKUDS/CLI-Anything · GitHub 每日热门",
   "repo": "HKUDS/CLI-Anything",
-  "logo": "Open<br>DataScience",
+  "rank": "01",
+  "total": "10",
+  "period": "今日",
+  "page": "01 / 10",
+  "title_class": "",
+  "logo": "HKUDS",
   "language": "Python · 开源免费",
   "stars": "66,822",
   "delta": "+668",
   "url": "https://github.com/HKUDS/CLI-Anything",
   "tags": "<span class=\"chip\">#AI Agent</span><span class=\"chip\">#CLI</span><span class=\"chip\">#开发工具</span>",
-  "intro": "让所有软件都能被 Agent 直接调用。CLI-Anything 把传统命令行工具自动封装成 AI Agent 可以理解和调用的接口，开发者不必为每个软件单独写集成代码。你只需描述软件能做什么，Agent 就能自动操作它，大幅降低把现有工具接入 AI 工作流的门槛。"
+  "intro": "让所有软件都能被 Agent 直接调用。CLI-Anything 把传统命令行工具自动封装成 AI Agent 可以理解和调用的接口，开发者不必为每个软件单独写集成代码。你只需描述软件能做什么，Agent 就能自动操作它，大幅降低把现有工具接入 AI 工作流的门槛。",
+  "hint": "完整介绍与同类项目　djjjs22.github.io/github-ou",
+  "accent": "#3572A5",
+  "accent_deep": "#1A3952",
+  "accent_soft": "#EDF2F6"
 }

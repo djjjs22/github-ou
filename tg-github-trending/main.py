@@ -710,17 +710,133 @@ def format_daily_pick(
     return "\n".join(lines)
 
 
-def build_card(repo: Repo, topics: list[str], cfg: Config) -> dict:
+# 卡片主色按编程语言取 GitHub linguist 官方色，让同一批卡片彼此可辨
+LANGUAGE_COLORS = {
+    "Python": "#3572A5",
+    "TypeScript": "#3178C6",
+    "JavaScript": "#F1E05A",
+    "Rust": "#DEA584",
+    "Go": "#00ADD8",
+    "C++": "#F34B7D",
+    "C": "#555555",
+    "C#": "#178600",
+    "Java": "#B07219",
+    "Ruby": "#701516",
+    "PHP": "#4F5D95",
+    "Swift": "#F05138",
+    "Kotlin": "#A97BFF",
+    "Dart": "#00B4AB",
+    "HTML": "#E34C26",
+    "CSS": "#563D7C",
+    "Shell": "#89E051",
+    "Vue": "#41B883",
+    "Svelte": "#FF3E00",
+    "Astro": "#FF5A03",
+    "Zig": "#EC915C",
+    "Lua": "#000080",
+    "Jupyter Notebook": "#DA5B0B",
+    "Objective-C": "#438EFF",
+    "Dockerfile": "#384D54",
+    "Makefile": "#427819",
+    "TeX": "#3D6117",
+    "Solidity": "#AA6746",
+    "Elixir": "#6E4A7E",
+    "Scala": "#C22D40",
+    "Haskell": "#5E5086",
+    "Perl": "#0298C3",
+}
+CARD_FALLBACK_COLOR = "#6E7681"  # 语言未知时的中性灰
+
+
+def _hex_to_rgb(value: str) -> tuple[int, int, int]:
+    value = value.lstrip("#")
+    return int(value[0:2], 16), int(value[2:4], 16), int(value[4:6], 16)
+
+
+def _rgb_to_hex(rgb: tuple[float, float, float]) -> str:
+    return "#%02X%02X%02X" % tuple(max(0, min(255, round(c))) for c in rgb)
+
+
+def _mix(color: str, target: tuple[int, int, int], ratio: float) -> str:
+    """把 color 朝 target 混合 ratio（0~1），用于压暗/提亮。"""
+    r, g, b = _hex_to_rgb(color)
+    return _rgb_to_hex(
+        (
+            r + (target[0] - r) * ratio,
+            g + (target[1] - g) * ratio,
+            b + (target[2] - b) * ratio,
+        )
+    )
+
+
+def _luminance(color: str) -> float:
+    r, g, b = (c / 255 for c in _hex_to_rgb(color))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def card_palette(language: str) -> tuple[str, str, str]:
+    """返回 (accent, accent_deep, accent_soft)。
+
+    accent 用于色条 / 简介竖条；accent_deep 用于序号与 logo 底色，
+    保证在白底上可读（JavaScript 黄这类浅色会继续压暗到够深）；
+    accent_soft 是接近白的同色，仅作卡片外壁纸。
+    """
+    accent = LANGUAGE_COLORS.get(language, CARD_FALLBACK_COLOR)
+    deep = accent
+    for ratio in (0.35, 0.5, 0.65):
+        if _luminance(deep) <= 0.26:
+            break
+        deep = _mix(accent, (0, 0, 0), ratio)
+    return accent, deep, _mix(accent, (255, 255, 255), 0.88)
+
+
+def clamp_card_intro(text: str, repo_len: int) -> str:
+    """卡片高度固定（1080×1400），简介按标题占的行数留预算，超出按句末截断。
+
+    标题一行时留 180 字，超过 28 个字符的仓库名会折行，预算收到 150 字。
+    图上的简介只是摘要，完整内容仍在图说和网页版里。
+    """
+    budget = 150 if repo_len > 28 else 180
+    if len(text) <= budget:
+        return text
+    cut = text[:budget]
+    idx = max(cut.rfind("。"), cut.rfind("！"), cut.rfind("？"), cut.rfind("；"))
+    if idx >= 60:
+        return cut[: idx + 1]
+    return cut.rstrip("，、,;； ") + "…"
+
+
+def build_card(
+    repo: Repo,
+    topics: list[str],
+    cfg: Config,
+    index: int = 1,
+    total: int = 1,
+) -> dict:
     tags = topics[:3] or ["开源"]
+    accent, accent_deep, accent_soft = card_palette(repo.language)
+    site = cfg.site_base_url.replace("https://", "").replace("http://", "").rstrip("/")
+    name_len = len(repo.full_name)
+    title_class = "xlong" if name_len > 34 else ("long" if name_len > 26 else "")
     return {
+        "title": f"{repo.full_name} · GitHub 每日热门",
+        "title_class": title_class,
         "repo": repo.full_name,
+        "rank": f"{index:02d}",
+        "total": f"{total:02d}",
+        "period": repo.period_label or "今日",
+        "page": f"{index:02d} / {total:02d}",
         "logo": logo_text(repo.owner),
         "language": f"{repo.language or '未知'} · 开源免费",
         "stars": f"{repo.stars_total:,}",
         "delta": f"+{repo.stars_gained:,}",
         "url": repo.url,
         "tags": "".join(f'<span class="chip">#{t}</span>' for t in tags),
-        "intro": intro_text(repo, cfg),
+        "intro": clamp_card_intro(intro_text(repo, cfg), len(repo.full_name)),
+        "hint": f"完整介绍与同类项目　{site}" if site else "",
+        "accent": accent,
+        "accent_deep": accent_deep,
+        "accent_soft": accent_soft,
     }
 
 
@@ -923,6 +1039,38 @@ def format_post(repo: Repo, index: int, total: int, topics: list[str], cfg: Conf
         lines += ["", "<b>📖 项目简介</b>", esc(intro)]
 
     return "\n".join(lines)
+
+
+def format_card_caption(
+    repo: Repo,
+    topics: list[str],
+    index: int,
+    total: int,
+    page_url: str,
+    cfg: Config,
+) -> str:
+    """卡片图里已经有名称/语言/热度/链接/标签，图说只留排名、一句话和出口，避免重复。"""
+    head = f'<a href="{repo.url}"><b>#{index:02d}</b> {esc(repo.full_name)}</a>'
+    if repo.stars_gained:
+        head += f" · {repo.period_label} <b>+{repo.stars_gained:,}</b> ★"
+    lines = [head]
+
+    intro = intro_text(repo, cfg)
+    if intro:
+        budget = 260  # caption 上限 1024，留足空间给链接行
+        if len(intro) > budget:
+            cut = intro[:budget]
+            idx = max(cut.rfind("。"), cut.rfind("！"), cut.rfind("？"))
+            intro = cut[: idx + 1] if idx >= 80 else cut
+        lines += ["", esc(intro)]
+
+    links = [f'<a href="{repo.url}">仓库</a>']
+    if page_url:
+        links.append(f'<a href="{page_url}">网页版</a>')
+    if topics:
+        links.append(f'<a href="https://github.com/topics/{esc(topics[0])}">#{esc(topics[0])}</a>')
+    lines += ["", " ｜ ".join(links)]
+    return "\n".join(lines).strip()
 
 
 def format_caption(repo: Repo, topics: list[str], cfg: Config) -> str:
@@ -1559,18 +1707,34 @@ def main(argv: list[str] | None = None) -> int:
         _, _, topics = fetch_repo_meta(repo, with_image=False)
         metas.append(topics)
 
-    # 卡片数据（出图和网页版都要用）
-    cards = [build_card(repo, topics, cfg) for repo, topics in zip(picked, metas)]
+    # 卡片数据（出图和网页版都要用），带排名让每张图彼此可辨
+    cards = [
+        build_card(repo, topics, cfg, index=i, total=total)
+        for i, (repo, topics) in enumerate(zip(picked, metas), 1)
+    ]
 
-    # 用仓库自带的社交预览图（og:image），不再渲染卡片图
+    # 本地渲染卡片（排名 + 语言主色）；失败则退回仓库 og:image，不阻断发布
     rendered: dict[str, Path] = {}
+    if cfg.with_image:
+        try:
+            rendered = render_cards(cards)
+            print(f"✅ 卡片渲染：{len(rendered)} 张", file=sys.stderr)
+        except Exception as exc:  # noqa: BLE001 - 出图失败不该挡住发布
+            print(f"[warn] 本地渲染失败，退回仓库预览图：{exc}", file=sys.stderr)
+            rendered = {}
 
     # 网页版（可交互），一条卡片一个页面
     page_urls: dict[str, str] = {}
     if cfg.site_base_url:
         items = [
-            {**card, "topics": topics, "channel": f"https://t.me/{cfg.handle.lstrip('@')}"}
-            for card, topics in zip(cards, metas)
+            {
+                **card,
+                # 卡片按固定高度截断过简介，网页版要放全文
+                "intro": intro_text(repo, cfg),
+                "topics": topics,
+                "channel": f"https://t.me/{cfg.handle.lstrip('@')}",
+            }
+            for repo, card, topics in zip(picked, cards, metas)
         ]
         try:
             page_urls = webpage.build_pages(items, date_label, cfg.site_base_url, ROOT.parent)
@@ -1605,12 +1769,22 @@ def main(argv: list[str] | None = None) -> int:
         page_url = page_urls.get(repo.full_name, "")
 
         if cfg.with_image:
-            try:
-                image, content_type, _ = fetch_repo_meta(repo, with_image=True)
-                caption = format_caption(repo, topics, cfg)
-            except Exception as exc:  # noqa: BLE001 - 取图失败就退回纯文字
-                print(f"[warn] {repo.full_name} 预览图失败，改发纯文字：{exc}", file=sys.stderr)
-                image = None
+            card_path = rendered.get(repo.full_name)
+            if card_path:
+                try:
+                    image = card_path.read_bytes()
+                    content_type = "image/png"
+                    caption = format_card_caption(repo, topics, index, total, page_url, cfg)
+                except OSError as exc:  # noqa: BLE001 - 读图失败退回远程预览图
+                    print(f"[warn] {repo.full_name} 读渲染图失败：{exc}", file=sys.stderr)
+                    image = None
+            if image is None:
+                try:
+                    image, content_type, _ = fetch_repo_meta(repo, with_image=True)
+                    caption = format_caption(repo, topics, cfg)
+                except Exception as exc:  # noqa: BLE001 - 取图失败就退回纯文字
+                    print(f"[warn] {repo.full_name} 预览图失败，改发纯文字：{exc}", file=sys.stderr)
+                    image = None
 
         if cfg.dry_run:
             print("\n" + "─" * 50)
