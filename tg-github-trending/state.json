@@ -1,5 +1,18 @@
 {
   "history": {
+    "AlexsJones/llmfit": {
+      "at": "2026-12-14T01:06:11+00:00",
+      "gained": 202,
+      "intro": "llmfit 解决本地该跑哪个模型的问题：用一条命令检测你的硬件，在几百个模型和提供商中筛出真能运行的选项。省去逐个查显存、试配置的时间，换机器或上新模型时也能快速重选。",
+      "language": "Rust",
+      "topics": [
+        "llm",
+        "skill",
+        "localai"
+      ],
+      "total": 40198,
+      "url": "https://github.com/AlexsJones/llmfit"
+    },
     "Alishahryar1/free-claude-code": {
       "at": "2026-12-06T06:01:41+00:00",
       "gained": 397,
@@ -8,6 +21,19 @@
       "topics": [],
       "total": 77469,
       "url": "https://github.com/Alishahryar1/free-claude-code"
+    },
+    "Anjok07/ultimatevocalremovergui": {
+      "at": "2026-12-14T01:06:11+00:00",
+      "gained": 50,
+      "intro": "Ultimate Vocal Remover 给分离人声和伴奏的模型套上图形界面：选音频、选模型、点开始，就能导出分轨。做翻唱、混音或采样时不用啃命令行，也省去自己搭环境和调参数的时间。",
+      "language": "Python",
+      "topics": [
+        "vocal-remover",
+        "pytorch",
+        "source"
+      ],
+      "total": 27755,
+      "url": "https://github.com/Anjok07/ultimatevocalremovergui"
     },
     "ArnasDon/wacrm": {
       "at": "2026-12-06T06:01:41+00:00",
@@ -213,6 +239,19 @@
       "total": 23552,
       "url": "https://github.com/KKKKhazix/khazix-skills"
     },
+    "KeygraphHQ/shannon": {
+      "at": "2026-12-14T01:06:11+00:00",
+      "gained": 83,
+      "intro": "Shannon 面向 Web 应用和 API 做自动化渗透测试：读取源码，找出可能的攻击路径，再实际发起利用来验证漏洞。适合上线前自查，把人工漏测和误报成本降下来，让安全问题更早暴露。",
+      "language": "TypeScript",
+      "topics": [
+        "penetration-testing",
+        "pentesting",
+        "security-audit"
+      ],
+      "total": 53406,
+      "url": "https://github.com/KeygraphHQ/shannon"
+    },
     "Kruk2/jasna": {
       "at": "2026-12-12T06:57:01+00:00",
       "gained": 72,
@@ -406,6 +445,19 @@
       "total": 21914,
       "url": "https://github.com/Usagi-org/ai-goofish-monitor"
     },
+    "VectifyAI/PageIndex": {
+      "at": "2026-12-14T01:06:11+00:00",
+      "gained": 245,
+      "intro": "PageIndex 做的是不靠向量检索的文档索引：把长文档组织成可推理的目录结构，让 RAG 先定位相关章节再回答。适合合同、报告这类结构强的资料，减少切块和向量库调优，也更容易追溯答案来源。",
+      "language": "Python",
+      "topics": [
+        "agentic-ai",
+        "agents",
+        "ai"
+      ],
+      "total": 41233,
+      "url": "https://github.com/VectifyAI/PageIndex"
+    },
     "VoltAgent/awesome-design-md": {
       "at": "2026-12-06T06:01:41+00:00",
       "gained": 1600,
@@ -418,6 +470,18 @@
       ],
       "total": 135072,
       "url": "https://github.com/VoltAgent/awesome-design-md"
+    },
+    "Wan-Video/Wan2.2": {
+      "at": "2026-12-14T01:06:11+00:00",
+      "gained": 118,
+      "intro": "Wan2.2 提供开源的大规模视频生成模型，目标是把文本或图像变成较高质量的视频。开发者可拿它做视频创作、模型评测或二次开发，不必从零训练大模型，省下算力和调参成本。",
+      "language": "Python",
+      "topics": [
+        "aigc",
+        "video-generation"
+      ],
+      "total": 19788,
+      "url": "https://github.com/Wan-Video/Wan2.2"
     },
     "XiaomingX/ai-money-maker-handbook": {
       "at": "2026-12-09T12:16:20+00:00",
@@ -443,6 +507,19 @@
       ],
       "total": 75862,
       "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+    },
+    "abhinavxd/libredesk": {
+      "at": "2026-12-14T01:06:11+00:00",
+      "gained": 134,
+      "intro": "libredesk 是开源的客户支持工单系统，编译成单个二进制，自己部署就能收邮件、管会话、跟进度。适合想替掉 Zendesk、Intercom 又不想维护一堆服务的团队，省下订阅费和部署运维时间。",
+      "language": "Go",
+      "topics": [
+        "customer-support",
+        "helpdesk",
+        "ticketing-system"
+      ],
+      "total": 4208,
+      "url": "https://github.com/abhinavxd/libredesk"
     },
     "addyosmani/agent-skills": {
       "at": "2026-12-11T01:08:49+00:00",
@@ -542,6 +619,19 @@
       ],
       "total": 202511,
       "url": "https://github.com/anthropics/skills"
+    },
+    "antoniaci/blackbird": {
+      "at": "2026-12-14T01:06:11+00:00",
+      "gained": 67,
+      "intro": "blackbird 用于开源情报排查：输入用户名或邮箱，就能在多个社交平台检索可能关联的账号。做账号归属核实、品牌保护或安全调查时，不用逐个平台手工搜，能更快圈定可疑账号再人工确认。",
+      "language": "Python",
+      "topics": [
+        "osint",
+        "pentesting",
+        "cybersecurity"
+      ],
+      "total": 10869,
+      "url": "https://github.com/antoniaci/blackbird"
     },
     "apify/apify-mcp-server": {
       "at": "2026-12-11T01:08:49+00:00",
@@ -853,6 +943,15 @@
       ],
       "total": 7096,
       "url": "https://github.com/google-research/paper-orchestra"
+    },
+    "google-research/timesfm": {
+      "at": "2026-12-14T01:06:11+00:00",
+      "gained": 69,
+      "intro": "TimesFM 是 Google Research 开源的预训练时间序列基础模型，用来做销量、流量、传感器等预测。可以直接加载模型推理，也能按任务微调，减少从零搭预测模型时的训练和数据准备工作。",
+      "language": "Python",
+      "topics": [],
+      "total": 36313,
+      "url": "https://github.com/google-research/timesfm"
     },
     "google/artemis": {
       "at": "2026-12-10T14:58:23+00:00",
@@ -1219,6 +1318,15 @@
       "total": 55170,
       "url": "https://github.com/obsidianmd/obsidian-skills"
     },
+    "openai/skills": {
+      "at": "2026-12-14T01:06:11+00:00",
+      "gained": 99,
+      "intro": "openai/skills 是 Codex 的技能目录，把常见任务的可复用能力整理成可按需加载的 skill。开发者可参考或直接取用这些技能，让编码助手按固定流程做事，减少重复写提示词和搭工具调用的时间。",
+      "language": "Python",
+      "topics": [],
+      "total": 29594,
+      "url": "https://github.com/openai/skills"
+    },
     "openclaw/openclaw": {
       "at": "2026-12-07T09:19:04+00:00",
       "gained": 103,
@@ -1348,6 +1456,15 @@
       ],
       "total": 83175,
       "url": "https://github.com/ruvnet/ruflo"
+    },
+    "shiyu-coder/Kronos": {
+      "at": "2026-12-14T01:06:11+00:00",
+      "gained": 67,
+      "intro": "Kronos 是面向金融市场语言的基础模型，把行情数据当成可学习的序列，用于建模和预测价格走势。研究者可基于它做微调或实验，减少从零训练金融时序模型的算力与数据准备成本。",
+      "language": "Python",
+      "topics": [],
+      "total": 49067,
+      "url": "https://github.com/shiyu-coder/Kronos"
     },
     "spin311/epic-free-games-claim": {
       "at": "2026-12-13T01:08:26+00:00",
@@ -1595,7 +1712,9 @@
   },
   "posted": {
     "AgriciDaniel/claude-seo": "2026-12-01T04:56:58+00:00",
+    "AlexsJones/llmfit": "2026-12-14T01:06:11+00:00",
     "Alishahryar1/free-claude-code": "2026-12-06T06:01:41+00:00",
+    "Anjok07/ultimatevocalremovergui": "2026-12-14T01:06:11+00:00",
     "ArnasDon/wacrm": "2026-12-06T06:01:41+00:00",
     "BaaRai/ARTEX": "2026-12-13T01:08:26+00:00",
     "BitterSecurity/Decepticon": "2026-12-07T09:19:04+00:00",
@@ -1617,6 +1736,7 @@
     "Infisical/infisical": "2026-12-05T01:07:46+00:00",
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
     "KKKKhazix/khazix-skills": "2026-12-12T06:57:01+00:00",
+    "KeygraphHQ/shannon": "2026-12-14T01:06:11+00:00",
     "Kruk2/jasna": "2026-12-12T06:57:01+00:00",
     "MervinPraison/PraisonAI": "2026-12-13T01:08:26+00:00",
     "MiniMax-AI/minimax-code": "2026-12-10T14:58:23+00:00",
@@ -1635,10 +1755,13 @@
     "Tracer-Cloud/opensre": "2026-11-29T08:10:51+00:00",
     "Universidade-Livre/ciencia-da-computacao": "2026-12-05T01:07:46+00:00",
     "Usagi-org/ai-goofish-monitor": "2026-12-09T12:16:20+00:00",
+    "VectifyAI/PageIndex": "2026-12-14T01:06:11+00:00",
     "VoltAgent/awesome-design-md": "2026-12-06T06:01:41+00:00",
+    "Wan-Video/Wan2.2": "2026-12-14T01:06:11+00:00",
     "XiaoYouChR/Ghost-Downloader-3": "2026-11-29T08:10:51+00:00",
     "XiaomingX/ai-money-maker-handbook": "2026-12-09T12:16:20+00:00",
     "ZhuLinsen/daily_stock_analysis": "2026-12-04T01:38:40+00:00",
+    "abhinavxd/libredesk": "2026-12-14T01:06:11+00:00",
     "addyosmani/agent-skills": "2026-12-11T01:08:49+00:00",
     "affaan-m/ECC": "2026-12-03T01:13:26+00:00",
     "ag-ui-protocol/ag-ui": "2026-11-30T06:13:55+00:00",
@@ -1650,6 +1773,7 @@
     "anthropics/claude-code": "2026-12-10T14:58:23+00:00",
     "anthropics/claude-quickstarts": "2026-12-10T14:58:23+00:00",
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
+    "antoniaci/blackbird": "2026-12-14T01:06:11+00:00",
     "apify/apify-mcp-server": "2026-12-11T01:08:49+00:00",
     "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
     "ashishpatel26/500-AI-Agents-Projects": "2026-12-07T09:19:04+00:00",
@@ -1683,6 +1807,7 @@
     "google-labs-code/stitch-skills": "2026-11-29T08:10:51+00:00",
     "google-research/harness2": "2026-12-12T06:57:01+00:00",
     "google-research/paper-orchestra": "2026-12-02T02:09:27+00:00",
+    "google-research/timesfm": "2026-12-14T01:06:11+00:00",
     "google/artemis": "2026-12-10T14:58:23+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
@@ -1721,6 +1846,7 @@
     "nodejs/node": "2026-12-08T11:31:30+00:00",
     "obra/superpowers": "2026-11-30T05:48:31+00:00",
     "obsidianmd/obsidian-skills": "2026-11-30T09:17:27+00:00",
+    "openai/skills": "2026-12-14T01:06:11+00:00",
     "openclaw/openclaw": "2026-12-07T09:19:04+00:00",
     "openvinotoolkit/openvino": "2026-11-30T05:48:31+00:00",
     "p-e-w/heretic": "2026-12-02T02:09:27+00:00",
@@ -1735,6 +1861,7 @@
     "rustdesk/rustdesk": "2026-12-04T01:38:40+00:00",
     "ruvnet/ruflo": "2026-12-08T11:31:30+00:00",
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
+    "shiyu-coder/Kronos": "2026-12-14T01:06:11+00:00",
     "spin311/epic-free-games-claim": "2026-12-13T01:08:26+00:00",
     "stablyai/orca": "2026-12-09T12:16:20+00:00",
     "superdesigndev/treg": "2026-12-02T02:09:27+00:00",
