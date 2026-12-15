@@ -152,6 +152,19 @@
       "total": 5644,
       "url": "https://github.com/FlashML-org/FreeVideo"
     },
+    "Genymobile/scrcpy": {
+      "at": "2026-12-15T07:20:12+00:00",
+      "gained": 174,
+      "intro": "scrcpy 把安卓手机画面投到电脑，并可用键盘鼠标直接操作，USB 或无线连接都行，不需要 root。装好客户端和 adb 后一条命令启动，就能在电脑上回消息、演示 App、录屏。",
+      "language": "C",
+      "topics": [
+        "android",
+        "c",
+        "libav"
+      ],
+      "total": 158012,
+      "url": "https://github.com/Genymobile/scrcpy"
+    },
     "GeorgeXie2333/usque-app": {
       "at": "2026-12-11T01:08:49+00:00",
       "gained": 127,
@@ -226,6 +239,15 @@
       "total": 10507,
       "url": "https://github.com/Jakeschincariol/instagram-agent-skill"
     },
+    "Jakeschincariol/youtube-agent-skill": {
+      "at": "2026-12-15T07:20:12+00:00",
+      "gained": 175,
+      "intro": "这套 Claude 技能把运营 YouTube 频道的流程拆成十一步：用 21 种开场公式写脚本并给钩子打分，把标题和缩略图作为一组检查，还能从转录稿生成剪辑决策表、分析留存。",
+      "language": "Python",
+      "topics": [],
+      "total": 10116,
+      "url": "https://github.com/Jakeschincariol/youtube-agent-skill"
+    },
     "KKKKhazix/khazix-skills": {
       "at": "2026-12-12T06:57:01+00:00",
       "gained": 178,
@@ -260,6 +282,19 @@
       "topics": [],
       "total": 6346,
       "url": "https://github.com/Kruk2/jasna"
+    },
+    "Marker-Inc-Korea/AutoRAG": {
+      "at": "2026-12-15T07:20:12+00:00",
+      "gained": 148,
+      "intro": "AutoRAG 是放在本机的个人资料管家 Agent，可以检索电脑里的文件、整理目录，并记住你交代的重要信息和文件位置。安装后把常用文件夹交给它索引，直接用自然语言提问就能找到内容或让它归档。",
+      "language": "TypeScript",
+      "topics": [
+        "document-parser",
+        "embeddings",
+        "llm"
+      ],
+      "total": 7014,
+      "url": "https://github.com/Marker-Inc-Korea/AutoRAG"
     },
     "MervinPraison/PraisonAI": {
       "at": "2026-12-13T01:08:26+00:00",
@@ -659,6 +694,19 @@
       "total": 58818,
       "url": "https://github.com/appwrite/appwrite"
     },
+    "arjun988/blender-skills": {
+      "at": "2026-12-15T07:20:12+00:00",
+      "gained": 328,
+      "intro": "Blender 技能包，给 Cursor、Claude Code 等 AI 助手用，内置 94 个专业流程，能从白模做到导出游戏引擎。",
+      "language": "TypeScript",
+      "topics": [
+        "3d-models",
+        "agent",
+        "agent-skills"
+      ],
+      "total": 7905,
+      "url": "https://github.com/arjun988/blender-skills"
+    },
     "ashishpatel26/500-AI-Agents-Projects": {
       "at": "2026-12-07T09:19:04+00:00",
       "gained": 77,
@@ -823,6 +871,19 @@
       "topics": [],
       "total": 125304,
       "url": "https://github.com/earendil-works/pi"
+    },
+    "earthtojake/text-to-cad": {
+      "at": "2026-12-15T07:20:12+00:00",
+      "gained": 89,
+      "intro": "text-to-cad 让你用自然语言描述产品，由 AI 生成可编辑的 CAD 模型，再导出用于 3D 打印或加工。仓库提供 Python 工具和示例，按说明配置模型接口后输入需求即可迭代外形。",
+      "language": "Python",
+      "topics": [
+        "agents",
+        "ai-agents",
+        "cad"
+      ],
+      "total": 28789,
+      "url": "https://github.com/earthtojake/text-to-cad"
     },
     "egoist/mygo": {
       "at": "2026-12-04T01:38:40+00:00",
@@ -992,6 +1053,19 @@
       "total": 66947,
       "url": "https://github.com/hindsightai/hindsight"
     },
+    "horizon-rust/horizon": {
+      "at": "2026-12-15T07:20:12+00:00",
+      "gained": 85,
+      "intro": "用 Rust 重写 Minecraft 26.3，保留原有玩法并带来更好的性能和内存安全。按仓库文档构建运行，可替代原版服务端做实验或二次开发。",
+      "language": "Rust",
+      "topics": [
+        "game-engine",
+        "linux",
+        "minecraft"
+      ],
+      "total": 13259,
+      "url": "https://github.com/horizon-rust/horizon"
+    },
     "is-a-dev/register": {
       "at": "2026-12-13T01:08:26+00:00",
       "gained": 59,
@@ -1078,6 +1152,15 @@
       ],
       "total": 46473,
       "url": "https://github.com/juspay/hyperswitch"
+    },
+    "k2-fsa/OmniVoice": {
+      "at": "2026-12-15T07:20:12+00:00",
+      "gained": 179,
+      "intro": "OmniVoice 是支持 600 多种语言的高质量语音克隆 TTS，给一段参考音频和文本就能合成接近原声的语音。项目提供 Python 接口和推理脚本，按文档装依赖后即可本地跑。",
+      "language": "Python",
+      "topics": [],
+      "total": 18442,
+      "url": "https://github.com/k2-fsa/OmniVoice"
     },
     "kajisho5/ffmpeg-skill": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -1218,6 +1301,19 @@
       "total": 5151,
       "url": "https://github.com/michael-denyer/pstack-claude"
     },
+    "microsoft/TokenEconomizer": {
+      "at": "2026-12-15T07:20:12+00:00",
+      "gained": 82,
+      "intro": "TokenEconomizer 针对编程 Agent 调用大模型时 token 花费不可控的问题，通过记录历史调用经验做黑盒成本控制，在不改模型的情况下压缩输入、减少无效反复。",
+      "language": "Python",
+      "topics": [
+        "agentic-ai",
+        "agentic-coding",
+        "ai-coding"
+      ],
+      "total": 9218,
+      "url": "https://github.com/microsoft/TokenEconomizer"
+    },
     "microsoft/markitdown": {
       "at": "2026-12-01T07:17:17+00:00",
       "gained": 149,
@@ -1318,6 +1414,19 @@
       "total": 55170,
       "url": "https://github.com/obsidianmd/obsidian-skills"
     },
+    "openai/openai-cookbook": {
+      "at": "2026-12-15T07:20:12+00:00",
+      "gained": 61,
+      "intro": "OpenAI 官方示例库，按主题给出调用 API 的 Notebook 和指南，覆盖文本、图像、语音、检索等常见场景。遇到不会写的接口时，直接找对应示例改参数就能跑，省去翻文档和试错的时间。",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "openai",
+        "chatgpt",
+        "gpt-4"
+      ],
+      "total": 78253,
+      "url": "https://github.com/openai/openai-cookbook"
+    },
     "openai/skills": {
       "at": "2026-12-14T01:06:11+00:00",
       "gained": 99,
@@ -1352,6 +1461,19 @@
       ],
       "total": 44757,
       "url": "https://github.com/p-e-w/heretic"
+    },
+    "paperclipai/paperclip": {
+      "at": "2026-12-15T07:20:12+00:00",
+      "gained": 391,
+      "intro": "paperclip 是开源的工作场景 Agent 管理应用，把多个 AI Agent 的任务、状态和产出集中到一个界面里，方便分配工作、查看进度和交接。部署后把常用 Agent 接进来，就能像管理同事一样派活和追踪结果。",
+      "language": "TypeScript",
+      "topics": [
+        "agent-orchestration",
+        "agentic-ai",
+        "ai-agents"
+      ],
+      "total": 121991,
+      "url": "https://github.com/paperclipai/paperclip"
     },
     "phone-harness/phone-harness": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -1726,6 +1848,7 @@
     "Ebony-Vinyl/dsh-our-free-model": "2026-12-01T04:56:58+00:00",
     "Fission-AI/OpenSpec": "2026-12-03T01:13:26+00:00",
     "FlashML-org/FreeVideo": "2026-12-02T02:09:27+00:00",
+    "Genymobile/scrcpy": "2026-12-15T07:20:12+00:00",
     "GeorgeXie2333/usque-app": "2026-12-11T01:08:49+00:00",
     "GoogleChrome/modern-web-guidance-src": "2026-11-30T06:13:55+00:00",
     "Graphify-Labs/graphify": "2026-12-10T14:58:23+00:00",
@@ -1735,9 +1858,11 @@
     "Imbad0202/academic-research-skills": "2026-12-01T07:17:17+00:00",
     "Infisical/infisical": "2026-12-05T01:07:46+00:00",
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
+    "Jakeschincariol/youtube-agent-skill": "2026-12-15T07:20:12+00:00",
     "KKKKhazix/khazix-skills": "2026-12-12T06:57:01+00:00",
     "KeygraphHQ/shannon": "2026-12-14T01:06:11+00:00",
     "Kruk2/jasna": "2026-12-12T06:57:01+00:00",
+    "Marker-Inc-Korea/AutoRAG": "2026-12-15T07:20:12+00:00",
     "MervinPraison/PraisonAI": "2026-12-13T01:08:26+00:00",
     "MiniMax-AI/minimax-code": "2026-12-10T14:58:23+00:00",
     "NYLLON-SOFTWARE/SignuDoc": "2026-12-03T01:13:26+00:00",
@@ -1776,6 +1901,7 @@
     "antoniaci/blackbird": "2026-12-14T01:06:11+00:00",
     "apify/apify-mcp-server": "2026-12-11T01:08:49+00:00",
     "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
+    "arjun988/blender-skills": "2026-12-15T07:20:12+00:00",
     "ashishpatel26/500-AI-Agents-Projects": "2026-12-07T09:19:04+00:00",
     "ayghri/i-have-adhd": "2026-12-08T11:31:30+00:00",
     "backnotprop/plannotator": "2026-11-30T06:13:55+00:00",
@@ -1793,6 +1919,7 @@
     "debpalash/VoiceStudio": "2026-12-06T06:01:41+00:00",
     "dream-num/univer": "2026-11-30T09:17:27+00:00",
     "earendil-works/pi": "2026-12-03T01:13:26+00:00",
+    "earthtojake/text-to-cad": "2026-12-15T07:20:12+00:00",
     "egoist/mygo": "2026-12-04T01:38:40+00:00",
     "elastic/elasticsearch": "2026-12-09T12:16:20+00:00",
     "elder-plinius/OBLITERATUS": "2026-12-13T01:08:26+00:00",
@@ -1812,6 +1939,7 @@
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
     "hindsightai/hindsight": "2026-12-09T12:16:20+00:00",
+    "horizon-rust/horizon": "2026-12-15T07:20:12+00:00",
     "is-a-dev/register": "2026-12-13T01:08:26+00:00",
     "jackwener/OpenCLI": "2026-12-08T11:31:30+00:00",
     "jamiepine/voicebox": "2026-12-08T11:31:30+00:00",
@@ -1820,6 +1948,7 @@
     "jiwoochris/artex-global": "2026-12-04T01:38:40+00:00",
     "jundot/omlx": "2026-12-06T06:01:41+00:00",
     "juspay/hyperswitch": "2026-12-11T01:08:49+00:00",
+    "k2-fsa/OmniVoice": "2026-12-15T07:20:12+00:00",
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
     "karpathy/autoresearch": "2026-12-06T06:01:41+00:00",
     "koala73/worldmonitor": "2026-12-10T14:58:23+00:00",
@@ -1833,6 +1962,7 @@
     "mattpocock/skills": "2026-12-05T01:07:46+00:00",
     "meta/astryx": "2026-11-30T06:13:55+00:00",
     "michael-denyer/pstack-claude": "2026-12-03T01:13:26+00:00",
+    "microsoft/TokenEconomizer": "2026-12-15T07:20:12+00:00",
     "microsoft/markitdown": "2026-12-01T07:17:17+00:00",
     "milind-soni/OpenMausBot": "2026-11-30T09:17:27+00:00",
     "mjmirza/app-store-compliance": "2026-11-29T08:10:51+00:00",
@@ -1846,10 +1976,12 @@
     "nodejs/node": "2026-12-08T11:31:30+00:00",
     "obra/superpowers": "2026-11-30T05:48:31+00:00",
     "obsidianmd/obsidian-skills": "2026-11-30T09:17:27+00:00",
+    "openai/openai-cookbook": "2026-12-15T07:20:12+00:00",
     "openai/skills": "2026-12-14T01:06:11+00:00",
     "openclaw/openclaw": "2026-12-07T09:19:04+00:00",
     "openvinotoolkit/openvino": "2026-11-30T05:48:31+00:00",
     "p-e-w/heretic": "2026-12-02T02:09:27+00:00",
+    "paperclipai/paperclip": "2026-12-15T07:20:12+00:00",
     "pbakaus/impeccable": "2026-12-01T04:56:58+00:00",
     "phone-harness/phone-harness": "2026-12-02T02:09:27+00:00",
     "pingdotgg/t3code": "2026-11-30T09:17:27+00:00",
