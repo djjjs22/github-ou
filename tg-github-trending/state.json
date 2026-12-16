@@ -1,5 +1,14 @@
 {
   "history": {
+    "AgnesAI-Labs/agnes-harness": {
+      "at": "2026-12-16T00:03:57+00:00",
+      "gained": 172,
+      "intro": "把 AI 代理放到真实业务环境时，工具接入、权限和过程记录常要自己造轮子。Agnes Harness 是可插拔的代理框架，面向现场交付工程，按项目接入模型、工具和流程，并保留可审计的执行过程，省去重复搭底座，适合需要可控…",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 4588,
+      "url": "https://github.com/AgnesAI-Labs/agnes-harness"
+    },
     "AlexsJones/llmfit": {
       "at": "2026-12-14T01:06:11+00:00",
       "gained": 202,
@@ -190,6 +199,19 @@
       ],
       "total": 159374,
       "url": "https://github.com/Graphify-Labs/graphify"
+    },
+    "HaD0Yun/CozyClay": {
+      "at": "2026-12-16T00:03:57+00:00",
+      "gained": 57,
+      "intro": "用 AI 生成视频前，构图和镜头常靠反复写提示词试。CozyClay 是浏览器里的开源预演工具，可以先搭场景、摆角色姿势、设计机位和剪辑，再把这些镜头交给 AI 视频模型，省去盲猜提示词和反复重生成，适合做分镜预演的人。",
+      "language": "JavaScript",
+      "topics": [
+        "3d",
+        "ai",
+        "animation"
+      ],
+      "total": 1881,
+      "url": "https://github.com/HaD0Yun/CozyClay"
     },
     "Hao0321/Editkin": {
       "at": "2026-12-07T09:19:04+00:00",
@@ -635,6 +657,19 @@
       "total": 158792,
       "url": "https://github.com/anthropics/claude-code"
     },
+    "anthropics/claude-plugins-official": {
+      "at": "2026-12-16T00:03:57+00:00",
+      "gained": 70,
+      "intro": "Claude Code 插件越来越多，装到不靠谱的来源容易踩坑。这个仓库是 Anthropic 官方维护的插件目录，按说明挑插件并接入 Claude Code，就能扩展代码库理解、命令和工作流，省去到处搜罗和甄别的时间…",
+      "language": "Python",
+      "topics": [
+        "claude-code",
+        "mcp",
+        "skills"
+      ],
+      "total": 49951,
+      "url": "https://github.com/anthropics/claude-plugins-official"
+    },
     "anthropics/claude-quickstarts": {
       "at": "2026-12-10T14:58:23+00:00",
       "gained": 80,
@@ -732,6 +767,19 @@
       "total": 65400,
       "url": "https://github.com/ayghri/i-have-adhd"
     },
+    "beenuar/AiSOC": {
+      "at": "2026-12-16T00:03:57+00:00",
+      "gained": 153,
+      "intro": "安全告警多而杂，人工分诊慢，还难复盘。AiSOC 可自托管，把各类告警汇聚后交给 LLM 代理分诊，并按 MITRE ATT&CK 做调查；",
+      "language": "Python",
+      "topics": [
+        "ai-security",
+        "alert-triage",
+        "cybersecurity"
+      ],
+      "total": 9004,
+      "url": "https://github.com/beenuar/AiSOC"
+    },
     "bilawalsidhu/gods-eye-view": {
       "at": "2026-12-11T01:08:49+00:00",
       "gained": 165,
@@ -823,6 +871,19 @@
       "topics": [],
       "total": 79366,
       "url": "https://github.com/colbymchenry/codegraph"
+    },
+    "danieldaeschle/rusty-teams": {
+      "at": "2026-12-16T00:03:57+00:00",
+      "gained": 621,
+      "intro": "微软 Teams 客户端启动慢、吃内存。这个项目用 Rust 写了原生聊天客户端，安装后登录账号就能收发消息，省去等待 Electron 加载，日常沟通更轻快，适合只处理聊天、想让电脑更流畅的人。",
+      "language": "Rust",
+      "topics": [
+        "artcraft",
+        "gpui",
+        "ms-teams"
+      ],
+      "total": 1847,
+      "url": "https://github.com/danieldaeschle/rusty-teams"
     },
     "datawhalechina/hello-agents": {
       "at": "2026-12-09T12:16:20+00:00",
@@ -1197,6 +1258,15 @@
       "total": 92078,
       "url": "https://github.com/koala73/worldmonitor"
     },
+    "koush/scrypted": {
+      "at": "2026-12-16T00:03:57+00:00",
+      "gained": 50,
+      "intro": "家里不同品牌的摄像头各用各的 App，想看回放和联动很麻烦。Scrypted 把摄像头统一接入，支持 HomeKit、Google、Alexa 等平台，还能做录像和自动化，本地运行效率高，省去多套客户端切换和额外转接服务…",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 6283,
+      "url": "https://github.com/koush/scrypted"
+    },
     "langbot-app/LangBot": {
       "at": "2026-12-08T11:31:30+00:00",
       "gained": 338,
@@ -1353,6 +1423,32 @@
       "total": 35216,
       "url": "https://github.com/mksglu/context-mode"
     },
+    "motion-canvas/motion-canvas": {
+      "at": "2026-12-16T00:03:57+00:00",
+      "gained": 77,
+      "intro": "做技术讲解或演示动画，用传统时间线工具反复对齐很费劲。Motion Canvas 让你用代码描述动画过程，在浏览器里实时预览并导出视频，改动可版本管理，适合需要精确控制元素出场、制作说明视频的开发者，省去手动拖关键帧的麻…",
+      "language": "TypeScript",
+      "topics": [
+        "animation",
+        "presentation",
+        "visualization"
+      ],
+      "total": 21131,
+      "url": "https://github.com/motion-canvas/motion-canvas"
+    },
+    "motiondivision/motion": {
+      "at": "2026-12-16T00:03:57+00:00",
+      "gained": 128,
+      "intro": "网页和 React 里做动画常要自己处理缓动、手势和布局变化。Motion 提供一套声明式动画 API，直接给组件或 DOM 元素绑定动画、拖拽与滚动效果，不用写大量状态和定时逻辑，适合想快速做出顺滑动效、又不想堆代码的…",
+      "language": "TypeScript",
+      "topics": [
+        "animation",
+        "animation-js",
+        "motion"
+      ],
+      "total": 36676,
+      "url": "https://github.com/motiondivision/motion"
+    },
     "multica-ai/multica": {
       "at": "2026-12-04T01:38:40+00:00",
       "gained": 164,
@@ -1414,6 +1510,19 @@
       "total": 55170,
       "url": "https://github.com/obsidianmd/obsidian-skills"
     },
+    "ocsjs/ocsjs": {
+      "at": "2026-12-16T00:03:57+00:00",
+      "gained": 89,
+      "intro": "网课平台多，重复点击和等待很耗时间。OCS 网课助手是可装在油猴、脚本猫里的脚本，支持学习通、智慧树、职教云、中国大学 MOOC 等平台，自动处理播放和部分交互，省去守在电脑前反复操作，适合需要集中完成网课的学生。",
+      "language": "TypeScript",
+      "topics": [
+        "ocs",
+        "vue3",
+        "ant-desgin-vue"
+      ],
+      "total": 6076,
+      "url": "https://github.com/ocsjs/ocsjs"
+    },
     "openai/openai-cookbook": {
       "at": "2026-12-15T07:20:12+00:00",
       "gained": 61,
@@ -1426,6 +1535,15 @@
       ],
       "total": 78253,
       "url": "https://github.com/openai/openai-cookbook"
+    },
+    "openai/plugins": {
+      "at": "2026-12-16T00:03:57+00:00",
+      "gained": 106,
+      "intro": "想给 OpenAI 模型接外部工具时，最麻烦的是协议、鉴权和示例。这个仓库给出一组插件示例与基础代码，照着改清单、接口就能把自己的服务接进去，少走从零搭骨架的弯路，适合想快速做 ChatGPT 插件或工具调用的开发者。",
+      "language": "JavaScript",
+      "topics": [],
+      "total": 9177,
+      "url": "https://github.com/openai/plugins"
     },
     "openai/skills": {
       "at": "2026-12-14T01:06:11+00:00",
@@ -1833,6 +1951,7 @@
     "weekly": 367
   },
   "posted": {
+    "AgnesAI-Labs/agnes-harness": "2026-12-16T00:03:57+00:00",
     "AgriciDaniel/claude-seo": "2026-12-01T04:56:58+00:00",
     "AlexsJones/llmfit": "2026-12-14T01:06:11+00:00",
     "Alishahryar1/free-claude-code": "2026-12-06T06:01:41+00:00",
@@ -1854,6 +1973,7 @@
     "Graphify-Labs/graphify": "2026-12-10T14:58:23+00:00",
     "HKUDS/CLI-Anything": "2026-11-30T05:48:31+00:00",
     "HKUDS/DeepTutor": "2026-12-01T04:56:58+00:00",
+    "HaD0Yun/CozyClay": "2026-12-16T00:03:57+00:00",
     "Hao0321/Editkin": "2026-12-07T09:19:04+00:00",
     "Imbad0202/academic-research-skills": "2026-12-01T07:17:17+00:00",
     "Infisical/infisical": "2026-12-05T01:07:46+00:00",
@@ -1896,6 +2016,7 @@
     "andrewyng/openworker": "2026-12-05T01:07:46+00:00",
     "anomalyco/opencode": "2026-12-03T01:13:26+00:00",
     "anthropics/claude-code": "2026-12-10T14:58:23+00:00",
+    "anthropics/claude-plugins-official": "2026-12-16T00:03:57+00:00",
     "anthropics/claude-quickstarts": "2026-12-10T14:58:23+00:00",
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
     "antoniaci/blackbird": "2026-12-14T01:06:11+00:00",
@@ -1905,6 +2026,7 @@
     "ashishpatel26/500-AI-Agents-Projects": "2026-12-07T09:19:04+00:00",
     "ayghri/i-have-adhd": "2026-12-08T11:31:30+00:00",
     "backnotprop/plannotator": "2026-11-30T06:13:55+00:00",
+    "beenuar/AiSOC": "2026-12-16T00:03:57+00:00",
     "bilawalsidhu/gods-eye-view": "2026-12-11T01:08:49+00:00",
     "bitcoin/bitcoin": "2026-12-06T06:01:41+00:00",
     "bookorbit/bookorbit": "2026-12-11T01:08:49+00:00",
@@ -1915,6 +2037,7 @@
     "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
     "colbymchenry/codegraph": "2026-12-02T02:09:27+00:00",
     "cursor/plugins": "2026-11-30T05:48:31+00:00",
+    "danieldaeschle/rusty-teams": "2026-12-16T00:03:57+00:00",
     "datawhalechina/hello-agents": "2026-12-09T12:16:20+00:00",
     "debpalash/VoiceStudio": "2026-12-06T06:01:41+00:00",
     "dream-num/univer": "2026-11-30T09:17:27+00:00",
@@ -1952,6 +2075,7 @@
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
     "karpathy/autoresearch": "2026-12-06T06:01:41+00:00",
     "koala73/worldmonitor": "2026-12-10T14:58:23+00:00",
+    "koush/scrypted": "2026-12-16T00:03:57+00:00",
     "langbot-app/LangBot": "2026-12-08T11:31:30+00:00",
     "langchain-ai/langgraph": "2026-12-12T06:57:01+00:00",
     "lbjlaq/Antigravity-Manager": "2026-12-04T01:38:40+00:00",
@@ -1967,6 +2091,8 @@
     "milind-soni/OpenMausBot": "2026-11-30T09:17:27+00:00",
     "mjmirza/app-store-compliance": "2026-11-29T08:10:51+00:00",
     "mksglu/context-mode": "2026-12-09T12:16:20+00:00",
+    "motion-canvas/motion-canvas": "2026-12-16T00:03:57+00:00",
+    "motiondivision/motion": "2026-12-16T00:03:57+00:00",
     "multica-ai/multica": "2026-12-04T01:38:40+00:00",
     "mvanhorn/last30days-skill": "2026-11-30T05:48:31+00:00",
     "n8n-io/nod": "2026-11-30T06:13:55+00:00",
@@ -1976,7 +2102,9 @@
     "nodejs/node": "2026-12-08T11:31:30+00:00",
     "obra/superpowers": "2026-11-30T05:48:31+00:00",
     "obsidianmd/obsidian-skills": "2026-11-30T09:17:27+00:00",
+    "ocsjs/ocsjs": "2026-12-16T00:03:57+00:00",
     "openai/openai-cookbook": "2026-12-15T07:20:12+00:00",
+    "openai/plugins": "2026-12-16T00:03:57+00:00",
     "openai/skills": "2026-12-14T01:06:11+00:00",
     "openclaw/openclaw": "2026-12-07T09:19:04+00:00",
     "openvinotoolkit/openvino": "2026-11-30T05:48:31+00:00",
