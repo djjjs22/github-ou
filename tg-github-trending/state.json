@@ -552,6 +552,19 @@
       "total": 9316,
       "url": "https://github.com/XiaomingX/ai-money-maker-handbook"
     },
+    "Zaneris/passenger": {
+      "at": "2026-12-17T01:09:56+00:00",
+      "gained": 523,
+      "intro": "用 Avalonia 写的开源 C#/.NET IDE，Windows、macOS、Linux 都能直接写 .NET。自带 Roslyn 编辑器、调试器和热重载，XAML 工具、性能分析也在。",
+      "language": "C#",
+      "topics": [
+        "avalonia",
+        "csharp",
+        "debugger"
+      ],
+      "total": 1898,
+      "url": "https://github.com/Zaneris/passenger"
+    },
     "ZhuLinsen/daily_stock_analysis": {
       "at": "2026-12-04T01:38:40+00:00",
       "gained": 1161,
@@ -678,6 +691,15 @@
       "topics": [],
       "total": 22316,
       "url": "https://github.com/anthropics/claude-quickstarts"
+    },
+    "anthropics/knowledge-work-plugins": {
+      "at": "2026-12-17T01:09:56+00:00",
+      "gained": 196,
+      "intro": "这是 Anthropic 开源的插件集，给用 Claude Cowork 做知识工作的人用：写文档、整理资料、跑重复流程时不用从零写提示词，装上插件按场景调用就行。",
+      "language": "Python",
+      "topics": [],
+      "total": 38314,
+      "url": "https://github.com/anthropics/knowledge-work-plugins"
     },
     "anthropics/skills": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -871,6 +893,19 @@
       "topics": [],
       "total": 79366,
       "url": "https://github.com/colbymchenry/codegraph"
+    },
+    "commaai/openpilot": {
+      "at": "2026-12-17T01:09:56+00:00",
+      "gained": 359,
+      "intro": "openpilot 是一套开源的辅助驾驶系统，支持三百多款车型，能把原本只有定速巡航的车升级出自动跟车和车道居中功能。用法是接一台支持的小主机和对应线束，跑一遍安装脚本；这样省下原厂高配智驾选装的钱，也不用等厂商推送。",
+      "language": "Python",
+      "topics": [
+        "driver-assistance-systems",
+        "robotics",
+        "advanced-driver-assistance-systems"
+      ],
+      "total": 64844,
+      "url": "https://github.com/commaai/openpilot"
     },
     "danieldaeschle/rusty-teams": {
       "at": "2026-12-16T00:03:57+00:00",
@@ -1166,6 +1201,15 @@
       "total": 62015,
       "url": "https://github.com/jamiepine/voicebox"
     },
+    "jamwithai/production-agentic-rag-course": {
+      "at": "2026-12-17T01:09:56+00:00",
+      "gained": 173,
+      "intro": "这是一个带你动手搭出可上线 Agentic RAG 应用的 Python 课程仓库，内容覆盖检索、工具调用和多步智能体编排。",
+      "language": "Python",
+      "topics": [],
+      "total": 10901,
+      "url": "https://github.com/jamwithai/production-agentic-rag-course"
+    },
     "jesdga95/basalt": {
       "at": "2026-12-07T09:19:04+00:00",
       "gained": 304,
@@ -1258,6 +1302,19 @@
       "total": 92078,
       "url": "https://github.com/koala73/worldmonitor"
     },
+    "konvajs/konva": {
+      "at": "2026-12-17T01:09:56+00:00",
+      "gained": 59,
+      "intro": "Konva 是一个基于 HTML5 Canvas 的 JS 图形框架，用来做交互式图形、设计编辑器、白板和图表。它用场景树管理图形，自带事件、拖拽、变换、动画和导出，省去自己处理 Canvas 重绘和交互的麻烦。",
+      "language": "TypeScript",
+      "topics": [
+        "konva",
+        "javascript",
+        "shape"
+      ],
+      "total": 15299,
+      "url": "https://github.com/konvajs/konva"
+    },
     "koush/scrypted": {
       "at": "2026-12-16T00:03:57+00:00",
       "gained": 50,
@@ -1317,6 +1374,19 @@
       ],
       "total": 22252,
       "url": "https://github.com/longbridge/gpui-kit"
+    },
+    "maboloshi/github-chinese": {
+      "at": "2026-12-17T01:09:56+00:00",
+      "gained": 148,
+      "intro": "把 GitHub 界面翻成中文的油猴脚本，仓库菜单、设置项、提示语都能对照中文看，英文不熟也能顺着操作。装好 Tampermonkey 后加上脚本，或直接装配套浏览器扩展即可，省得对着英文反复查词，也不用改浏览器语言设置…",
+      "language": "JavaScript",
+      "topics": [
+        "github",
+        "userscript",
+        "tampermonkey"
+      ],
+      "total": 41073,
+      "url": "https://github.com/maboloshi/github-chinese"
     },
     "magnitudedev/magnitude": {
       "at": "2026-12-08T11:31:30+00:00",
@@ -1619,6 +1689,19 @@
       "total": 84409,
       "url": "https://github.com/pingdotgg/t3code"
     },
+    "promptfoo/promptfoo": {
+      "at": "2026-12-17T01:09:56+00:00",
+      "gained": 52,
+      "intro": "一个给大模型应用做评测的工具，能在同一批提示词上对比 GPT、Claude，也能对 prompt、agent 和 RAG 做红队扫描查漏洞。",
+      "language": "TypeScript",
+      "topics": [
+        "llm",
+        "prompt-engineering",
+        "prompts"
+      ],
+      "total": 28520,
+      "url": "https://github.com/promptfoo/promptfoo"
+    },
     "rancher/rancher": {
       "at": "2026-12-09T12:16:20+00:00",
       "gained": 168,
@@ -1697,6 +1780,19 @@
       "total": 83175,
       "url": "https://github.com/ruvnet/ruflo"
     },
+    "shanraisshan/claude-code-best-practice": {
+      "at": "2026-12-17T01:09:56+00:00",
+      "gained": 753,
+      "intro": "这是一个收集 Claude Code 实战经验的仓库，教你把「凭感觉写」变成可控的流程：从写 CLAUDE.md、拆任务、配子代理到管上下文都有具体做法可以照抄。卡住时翻一翻，能少踩一堆重复的坑。",
+      "language": "HTML",
+      "topics": [
+        "claude-ai",
+        "claude-code",
+        "best-practices"
+      ],
+      "total": 71310,
+      "url": "https://github.com/shanraisshan/claude-code-best-practice"
+    },
     "shiyu-coder/Kronos": {
       "at": "2026-12-14T01:06:11+00:00",
       "gained": 67,
@@ -1718,6 +1814,19 @@
       ],
       "total": 1218,
       "url": "https://github.com/spin311/epic-free-games-claim"
+    },
+    "sqfcyily/deva": {
+      "at": "2026-12-17T01:09:56+00:00",
+      "gained": 82,
+      "intro": "Deva 是一个把 Agent 能力塞进聊天窗口的对话式 AI 助手，你在对话框里就能让它干活，不用先写一堆配置、自己拼工具链。装好之后像平时聊天一样发消息就行，省掉搭 Agent 框架和反复调参数的时间。",
+      "language": "TypeScript",
+      "topics": [
+        "ai-agent",
+        "ai-assistants",
+        "chatbot"
+      ],
+      "total": 2361,
+      "url": "https://github.com/sqfcyily/deva"
     },
     "stablyai/orca": {
       "at": "2026-12-09T12:16:20+00:00",
@@ -1906,6 +2015,19 @@
       "total": 6303,
       "url": "https://github.com/weave-os/router"
     },
+    "wshobson/agents": {
+      "at": "2026-12-17T01:09:56+00:00",
+      "gained": 221,
+      "intro": "这是一套用 Markdown 写的 AI 编程助手插件、agent 与命令合集，适配 Claude Code、Cursor 等工具。",
+      "language": "Python",
+      "topics": [
+        "anthropic",
+        "agent-skills",
+        "agentic-ai"
+      ],
+      "total": 43847,
+      "url": "https://github.com/wshobson/agents"
+    },
     "xtool-org/xtool": {
       "at": "2026-12-12T06:57:01+00:00",
       "gained": 530,
@@ -2005,6 +2127,7 @@
     "Wan-Video/Wan2.2": "2026-12-14T01:06:11+00:00",
     "XiaoYouChR/Ghost-Downloader-3": "2026-11-29T08:10:51+00:00",
     "XiaomingX/ai-money-maker-handbook": "2026-12-09T12:16:20+00:00",
+    "Zaneris/passenger": "2026-12-17T01:09:56+00:00",
     "ZhuLinsen/daily_stock_analysis": "2026-12-04T01:38:40+00:00",
     "abhinavxd/libredesk": "2026-12-14T01:06:11+00:00",
     "addyosmani/agent-skills": "2026-12-11T01:08:49+00:00",
@@ -2018,6 +2141,7 @@
     "anthropics/claude-code": "2026-12-10T14:58:23+00:00",
     "anthropics/claude-plugins-official": "2026-12-16T00:03:57+00:00",
     "anthropics/claude-quickstarts": "2026-12-10T14:58:23+00:00",
+    "anthropics/knowledge-work-plugins": "2026-12-17T01:09:56+00:00",
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
     "antoniaci/blackbird": "2026-12-14T01:06:11+00:00",
     "apify/apify-mcp-server": "2026-12-11T01:08:49+00:00",
@@ -2036,6 +2160,7 @@
     "cheaper-inference/OmniRoute": "2026-12-07T09:19:04+00:00",
     "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
     "colbymchenry/codegraph": "2026-12-02T02:09:27+00:00",
+    "commaai/openpilot": "2026-12-17T01:09:56+00:00",
     "cursor/plugins": "2026-11-30T05:48:31+00:00",
     "danieldaeschle/rusty-teams": "2026-12-16T00:03:57+00:00",
     "datawhalechina/hello-agents": "2026-12-09T12:16:20+00:00",
@@ -2066,6 +2191,7 @@
     "is-a-dev/register": "2026-12-13T01:08:26+00:00",
     "jackwener/OpenCLI": "2026-12-08T11:31:30+00:00",
     "jamiepine/voicebox": "2026-12-08T11:31:30+00:00",
+    "jamwithai/production-agentic-rag-course": "2026-12-17T01:09:56+00:00",
     "jesdga95/basalt": "2026-12-07T09:19:04+00:00",
     "jingyaogong/minimind": "2026-11-30T05:48:31+00:00",
     "jiwoochris/artex-global": "2026-12-04T01:38:40+00:00",
@@ -2075,11 +2201,13 @@
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
     "karpathy/autoresearch": "2026-12-06T06:01:41+00:00",
     "koala73/worldmonitor": "2026-12-10T14:58:23+00:00",
+    "konvajs/konva": "2026-12-17T01:09:56+00:00",
     "koush/scrypted": "2026-12-16T00:03:57+00:00",
     "langbot-app/LangBot": "2026-12-08T11:31:30+00:00",
     "langchain-ai/langgraph": "2026-12-12T06:57:01+00:00",
     "lbjlaq/Antigravity-Manager": "2026-12-04T01:38:40+00:00",
     "longbridge/gpui-kit": "2026-12-11T01:08:49+00:00",
+    "maboloshi/github-chinese": "2026-12-17T01:09:56+00:00",
     "magnitudedev/magnitude": "2026-12-08T11:31:30+00:00",
     "majidmanzarpour/threejs-game-skills": "2026-12-10T14:58:23+00:00",
     "martin-olivier/airgorah": "2026-12-11T01:08:49+00:00",
@@ -2114,15 +2242,18 @@
     "phone-harness/phone-harness": "2026-12-02T02:09:27+00:00",
     "pingdotgg/t3code": "2026-11-30T09:17:27+00:00",
     "pookjw/HermesEnabler": "2026-11-30T06:13:55+00:00",
+    "promptfoo/promptfoo": "2026-12-17T01:09:56+00:00",
     "rancher/rancher": "2026-12-09T12:16:20+00:00",
     "ravindu644/Droidspaces-OSS": "2026-12-05T01:07:46+00:00",
     "rohitg00/ai-engineering-from-scratch": "2026-12-08T11:31:30+00:00",
     "rtk-ai/rtk": "2026-12-04T01:38:40+00:00",
     "rustdesk/rustdesk": "2026-12-04T01:38:40+00:00",
     "ruvnet/ruflo": "2026-12-08T11:31:30+00:00",
+    "shanraisshan/claude-code-best-practice": "2026-12-17T01:09:56+00:00",
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
     "shiyu-coder/Kronos": "2026-12-14T01:06:11+00:00",
     "spin311/epic-free-games-claim": "2026-12-13T01:08:26+00:00",
+    "sqfcyily/deva": "2026-12-17T01:09:56+00:00",
     "stablyai/orca": "2026-12-09T12:16:20+00:00",
     "superdesigndev/treg": "2026-12-02T02:09:27+00:00",
     "sveltejs/svelte": "2026-12-03T01:13:26+00:00",
@@ -2142,6 +2273,7 @@
     "vxcontrol/pentagi": "2026-12-04T01:38:40+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
     "weave-os/router": "2026-12-13T01:08:26+00:00",
+    "wshobson/agents": "2026-12-17T01:09:56+00:00",
     "xtool-org/xtool": "2026-12-12T06:57:01+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
     "zed-industries/gpui": "2026-12-10T14:58:23+00:00",
