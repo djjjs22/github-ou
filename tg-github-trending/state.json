@@ -83,6 +83,19 @@
       "total": 8119,
       "url": "https://github.com/BitterSecurity/Decepticon"
     },
+    "CodeWithCJ/SparkyFitness": {
+      "at": "2026-12-18T01:09:17+00:00",
+      "gained": 151,
+      "intro": "SparkyFitness 是一个 TypeScript 写的饮食运动记录工具，把食物、锻炼、喝水和健康数据放在一处，家人之间还能互看进度。",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "artificial-intelligence",
+        "fitness"
+      ],
+      "total": 7420,
+      "url": "https://github.com/CodeWithCJ/SparkyFitness"
+    },
     "ComposioHQ/awesome-claude-skills": {
       "at": "2026-12-12T06:57:01+00:00",
       "gained": 84,
@@ -304,6 +317,19 @@
       "topics": [],
       "total": 6346,
       "url": "https://github.com/Kruk2/jasna"
+    },
+    "Leonxlnx/cinetic": {
+      "at": "2026-12-18T01:09:17+00:00",
+      "gained": 812,
+      "intro": "Cinetic 是用代码写发布短片和动效的工具：镜头、节奏和时间轴都写成代码，由你的 AI 编码代理按描述编排成片。做产品视频不用打开剪辑软件，改几行代码或提一句需求就能出片，省掉反复导素材、手动对齐时间轴的麻烦。",
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "claude-skills"
+      ],
+      "total": 3032,
+      "url": "https://github.com/Leonxlnx/cinetic"
     },
     "Marker-Inc-Korea/AutoRAG": {
       "at": "2026-12-15T07:20:12+00:00",
@@ -528,6 +554,18 @@
       "total": 135072,
       "url": "https://github.com/VoltAgent/awesome-design-md"
     },
+    "Wan-Video/Wan2.1": {
+      "at": "2026-12-18T01:09:17+00:00",
+      "gained": 51,
+      "intro": "Wan2.1 是开源的大规模视频生成模型，输入文字或图片就能生成几秒短视频，也支持首尾帧控制。代码和权重都公开，可按显存选 1.3B 或 14B 版本，小显卡也能跑，省去从零训练和搭推理流程的功夫。",
+      "language": "Python",
+      "topics": [
+        "aigc",
+        "videogeneration"
+      ],
+      "total": 17724,
+      "url": "https://github.com/Wan-Video/Wan2.1"
+    },
     "Wan-Video/Wan2.2": {
       "at": "2026-12-14T01:06:11+00:00",
       "gained": 118,
@@ -751,6 +789,19 @@
       "total": 58818,
       "url": "https://github.com/appwrite/appwrite"
     },
+    "aquasecurity/trivy": {
+      "at": "2026-12-18T01:09:17+00:00",
+      "gained": 369,
+      "intro": "Trivy 是开源的安全扫描器，一条命令就能检查容器镜像、K8s 集群、代码仓库和云环境里的漏洞、配置错误和泄露密钥，顺带生成 SBOM。几乎不用配置，接进 CI 就能跑，省掉为不同资产维护多套扫描工具的麻烦。",
+      "language": "Go",
+      "topics": [
+        "security",
+        "security-tools",
+        "docker"
+      ],
+      "total": 40812,
+      "url": "https://github.com/aquasecurity/trivy"
+    },
     "arjun988/blender-skills": {
       "at": "2026-12-15T07:20:12+00:00",
       "gained": 328,
@@ -875,6 +926,19 @@
       ],
       "total": 92691,
       "url": "https://github.com/cheaper-inference/OmniRoute"
+    },
+    "clash-verge-rev/clash-verge-rev": {
+      "at": "2026-12-18T01:09:17+00:00",
+      "gained": 322,
+      "intro": "Clash Verge Rev 是基于 Tauri 的跨平台代理客户端，把 Clash/mihomo 内核做成了图形界面。导入订阅链接就能切换节点和规则，不用手改 YAML，也不用为每个系统分别装一套工具。",
+      "language": "TypeScript",
+      "topics": [
+        "clash",
+        "clash-meta",
+        "clash-verge"
+      ],
+      "total": 165442,
+      "url": "https://github.com/clash-verge-rev/clash-verge-rev"
     },
     "cloudflare/security-audit-skill": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -1079,6 +1143,32 @@
       ],
       "total": 153348,
       "url": "https://github.com/github/spec-kit"
+    },
+    "gofiber/fiber": {
+      "at": "2026-12-18T01:09:17+00:00",
+      "gained": 385,
+      "intro": "Fiber 是 Go 写的 Web 框架，借了 Express 的写法，习惯 Node 的人也能顺手写后端。它基于 fasthttp，路由、中间件、静态文件开箱可用，几行代码跑起一个接口，省去自己拼库、配环境的功夫。",
+      "language": "Go",
+      "topics": [
+        "go",
+        "golang",
+        "fiber"
+      ],
+      "total": 40975,
+      "url": "https://github.com/gofiber/fiber"
+    },
+    "google-gemini/gemini-skills": {
+      "at": "2026-12-18T01:09:17+00:00",
+      "gained": 265,
+      "intro": "一组给 Gemini API 和 SDK 用的 skill 文件，让 Claude Code 这类编码助手真正会用 Gemini 的接口和模型。",
+      "language": "Python",
+      "topics": [
+        "gemini",
+        "gemini-api",
+        "skills"
+      ],
+      "total": 5960,
+      "url": "https://github.com/google-gemini/gemini-skills"
     },
     "google-research/harness2": {
       "at": "2026-12-12T06:57:01+00:00",
@@ -1492,6 +1582,19 @@
       ],
       "total": 35216,
       "url": "https://github.com/mksglu/context-mode"
+    },
+    "morluto/rea": {
+      "at": "2026-12-18T01:09:17+00:00",
+      "gained": 1215,
+      "intro": "rea 是 TypeScript 写的逆向工具，能从应用行为追到原生二进制，帮你搞清程序到底在干什么。把行为观察、反编译和二进制分析串起来用，省得在几款工具间来回倒腾、手动比对，适合想摸清 App 内部逻辑的人。",
+      "language": "TypeScript",
+      "topics": [
+        "cli",
+        "mcp",
+        "agent-skills"
+      ],
+      "total": 502932,
+      "url": "https://github.com/morluto/rea"
     },
     "motion-canvas/motion-canvas": {
       "at": "2026-12-16T00:03:57+00:00",
@@ -1976,6 +2079,19 @@
       "total": 98220,
       "url": "https://github.com/vllm-project/vllm"
     },
+    "vllm-project/vllm-ascend": {
+      "at": "2026-12-18T01:09:17+00:00",
+      "gained": 136,
+      "intro": "vllm-ascend 是让 vLLM 跑在华为昇腾 NPU 上的硬件插件。装上后，原来按 GPU 写的推理代码和 API 基本不用改，就能用昇腾卡跑大模型推理，省去自己适配算子、重写后端的功夫。",
+      "language": "Python",
+      "topics": [
+        "inference",
+        "llm",
+        "llm-serving"
+      ],
+      "total": 3450,
+      "url": "https://github.com/vllm-project/vllm-ascend"
+    },
     "volcengine/OpenViking": {
       "at": "2026-12-09T12:16:20+00:00",
       "gained": 50,
@@ -2041,6 +2157,19 @@
       "total": 17593,
       "url": "https://github.com/xtool-org/xtool"
     },
+    "yikart/AiToEarn": {
+      "at": "2026-12-18T01:09:17+00:00",
+      "gained": 321,
+      "intro": "一个开源的 AI 内容变现工具，可把抖音、小红书、视频号、TikTok 等平台账号接入，再用 AI 批量生成并定时发布内容，并统一查看各平台数据。本地部署后配置好账号即可运行，省得在多个后台来回切换、手动搬运素材。",
+      "language": "TypeScript",
+      "topics": [
+        "auto-publish",
+        "douyin",
+        "electron-app"
+      ],
+      "total": 29911,
+      "url": "https://github.com/yikart/AiToEarn"
+    },
     "zed-industries/gpui": {
       "at": "2026-12-10T14:58:23+00:00",
       "gained": 918,
@@ -2082,6 +2211,7 @@
     "BaaRai/ARTEX": "2026-12-13T01:08:26+00:00",
     "BitterSecurity/Decepticon": "2026-12-07T09:19:04+00:00",
     "ChromeDevTools/chrome-devtools-mcp": "2026-11-30T06:13:55+00:00",
+    "CodeWithCJ/SparkyFitness": "2026-12-18T01:09:17+00:00",
     "ComposioHQ/awesome-claude-skills": "2026-12-12T06:57:01+00:00",
     "CopilotKit/OpenBot": "2026-12-13T01:08:26+00:00",
     "D4Vinci/Scrapling": "2026-12-12T06:57:01+00:00",
@@ -2104,6 +2234,7 @@
     "KKKKhazix/khazix-skills": "2026-12-12T06:57:01+00:00",
     "KeygraphHQ/shannon": "2026-12-14T01:06:11+00:00",
     "Kruk2/jasna": "2026-12-12T06:57:01+00:00",
+    "Leonxlnx/cinetic": "2026-12-18T01:09:17+00:00",
     "Marker-Inc-Korea/AutoRAG": "2026-12-15T07:20:12+00:00",
     "MervinPraison/PraisonAI": "2026-12-13T01:08:26+00:00",
     "MiniMax-AI/minimax-code": "2026-12-10T14:58:23+00:00",
@@ -2124,6 +2255,7 @@
     "Usagi-org/ai-goofish-monitor": "2026-12-09T12:16:20+00:00",
     "VectifyAI/PageIndex": "2026-12-14T01:06:11+00:00",
     "VoltAgent/awesome-design-md": "2026-12-06T06:01:41+00:00",
+    "Wan-Video/Wan2.1": "2026-12-18T01:09:17+00:00",
     "Wan-Video/Wan2.2": "2026-12-14T01:06:11+00:00",
     "XiaoYouChR/Ghost-Downloader-3": "2026-11-29T08:10:51+00:00",
     "XiaomingX/ai-money-maker-handbook": "2026-12-09T12:16:20+00:00",
@@ -2146,6 +2278,7 @@
     "antoniaci/blackbird": "2026-12-14T01:06:11+00:00",
     "apify/apify-mcp-server": "2026-12-11T01:08:49+00:00",
     "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
+    "aquasecurity/trivy": "2026-12-18T01:09:17+00:00",
     "arjun988/blender-skills": "2026-12-15T07:20:12+00:00",
     "ashishpatel26/500-AI-Agents-Projects": "2026-12-07T09:19:04+00:00",
     "ayghri/i-have-adhd": "2026-12-08T11:31:30+00:00",
@@ -2158,6 +2291,7 @@
     "cactus-compute/cactus": "2026-12-08T11:31:30+00:00",
     "cathrynlavery/diagram-design": "2026-11-30T05:48:31+00:00",
     "cheaper-inference/OmniRoute": "2026-12-07T09:19:04+00:00",
+    "clash-verge-rev/clash-verge-rev": "2026-12-18T01:09:17+00:00",
     "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
     "colbymchenry/codegraph": "2026-12-02T02:09:27+00:00",
     "commaai/openpilot": "2026-12-17T01:09:56+00:00",
@@ -2179,6 +2313,8 @@
     "genspark-ai/genoffice": "2026-12-10T14:58:23+00:00",
     "ggml-org/llama.cpp": "2026-12-06T06:01:41+00:00",
     "github/spec-kit": "2026-12-02T02:09:27+00:00",
+    "gofiber/fiber": "2026-12-18T01:09:17+00:00",
+    "google-gemini/gemini-skills": "2026-12-18T01:09:17+00:00",
     "google-labs-code/stitch-skills": "2026-11-29T08:10:51+00:00",
     "google-research/harness2": "2026-12-12T06:57:01+00:00",
     "google-research/paper-orchestra": "2026-12-02T02:09:27+00:00",
@@ -2219,6 +2355,7 @@
     "milind-soni/OpenMausBot": "2026-11-30T09:17:27+00:00",
     "mjmirza/app-store-compliance": "2026-11-29T08:10:51+00:00",
     "mksglu/context-mode": "2026-12-09T12:16:20+00:00",
+    "morluto/rea": "2026-12-18T01:09:17+00:00",
     "motion-canvas/motion-canvas": "2026-12-16T00:03:57+00:00",
     "motiondivision/motion": "2026-12-16T00:03:57+00:00",
     "multica-ai/multica": "2026-12-04T01:38:40+00:00",
@@ -2269,6 +2406,7 @@
     "vercel-labs/agent-browser": "2026-12-01T04:56:58+00:00",
     "vercel-labs/agent-skills": "2026-12-03T01:13:26+00:00",
     "vllm-project/vllm": "2026-12-05T01:07:46+00:00",
+    "vllm-project/vllm-ascend": "2026-12-18T01:09:17+00:00",
     "volcengine/OpenViking": "2026-12-09T12:16:20+00:00",
     "vxcontrol/pentagi": "2026-12-04T01:38:40+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
@@ -2276,6 +2414,7 @@
     "wshobson/agents": "2026-12-17T01:09:56+00:00",
     "xtool-org/xtool": "2026-12-12T06:57:01+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
+    "yikart/AiToEarn": "2026-12-18T01:09:17+00:00",
     "zed-industries/gpui": "2026-12-10T14:58:23+00:00",
     "zeux/meshoptimizer": "2026-12-08T11:31:30+00:00",
     "zhouxiaoka/autoclip": "2026-11-29T08:10:51+00:00"
