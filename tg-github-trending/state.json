@@ -1,5 +1,18 @@
 {
   "history": {
+    "1jehuang/jcode": {
+      "at": "2026-12-21T01:05:56+00:00",
+      "gained": 180,
+      "intro": "jcode 是 Rust 写的高性能编码代理运行框架，面向大量多代理并行开发流程。用它统一调度多个编码代理执行任务、管理上下文和工具调用，减轻并发时的资源与协调开销。适合重度自动化开发，省去自己搭调度与执行层。",
+      "language": "Rust",
+      "topics": [
+        "ai",
+        "claude",
+        "cli"
+      ],
+      "total": 23064,
+      "url": "https://github.com/1jehuang/jcode"
+    },
     "AgnesAI-Labs/agnes-harness": {
       "at": "2026-12-16T00:03:57+00:00",
       "gained": 172,
@@ -239,6 +252,19 @@
       "total": 1262,
       "url": "https://github.com/Hao0321/Editkin"
     },
+    "HiveForensics-AI/knolo-core": {
+      "at": "2026-12-21T01:05:56+00:00",
+      "gained": 327,
+      "intro": "knolo-core 让多个 AI 代理共享可验证的知识：把知识打包成可移植的 Knowledge Image，按摘要固定，再通过 MCP 在本地挂载，并能证明调用时用了哪份内容。",
+      "language": "JavaScript",
+      "topics": [
+        "deterministic-search",
+        "knolo",
+        "agent-skills"
+      ],
+      "total": 822,
+      "url": "https://github.com/HiveForensics-AI/knolo-core"
+    },
     "Imbad0202/academic-research-skills": {
       "at": "2026-12-01T07:17:17+00:00",
       "gained": 127,
@@ -370,6 +396,19 @@
       "total": 2851,
       "url": "https://github.com/MiniMax-AI/minimax-code"
     },
+    "NVIDIA/physicsnemo": {
+      "at": "2026-12-21T01:05:56+00:00",
+      "gained": 325,
+      "intro": "PhysicsNeMo 是 NVIDIA 开源的 Physics-AI 框架，用于研究、实现、训练和部署物理信息神经网络等模型。提供可复用的网络、数据与训练组件，能接入自有物理仿真和工程场景。",
+      "language": "Python",
+      "topics": [
+        "deep-learning",
+        "machine-learning",
+        "nvidia-gpu"
+      ],
+      "total": 4322,
+      "url": "https://github.com/NVIDIA/physicsnemo"
+    },
     "NYLLON-SOFTWARE/SignuDoc": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 53,
@@ -466,6 +505,19 @@
       ],
       "total": 146887,
       "url": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+    },
+    "SnailSploit/Claude-Red": {
+      "at": "2026-12-21T01:05:56+00:00",
+      "gained": 188,
+      "intro": "Claude-Red 是面向 Claude 技能系统的攻防安全技能库，每个技能都是结构化的 SKILL.md，用专家级方法论提示 Claude 完成特定安全测试任务。",
+      "language": "Python",
+      "topics": [
+        "claude-ai",
+        "claude-skills",
+        "redteam"
+      ],
+      "total": 12967,
+      "url": "https://github.com/SnailSploit/Claude-Red"
     },
     "THU-MAIC/OpenMAIC": {
       "at": "2026-12-11T01:08:49+00:00",
@@ -749,6 +801,15 @@
       ],
       "total": 202511,
       "url": "https://github.com/anthropics/skills"
+    },
+    "antirez/ds4": {
+      "at": "2026-12-21T01:05:56+00:00",
+      "gained": 202,
+      "intro": "ds4 是 DeepSeek 4 Flash 与 PRO 的本地推理引擎，支持 Metal、CUDA 和 ROCm。用 C 编写，可在对应 GPU 后端直接跑模型，不必依赖云端 API。",
+      "language": "C",
+      "topics": [],
+      "total": 25048,
+      "url": "https://github.com/antirez/ds4"
     },
     "antoniaci/blackbird": {
       "at": "2026-12-14T01:06:11+00:00",
@@ -1089,6 +1150,19 @@
       "total": 8365,
       "url": "https://github.com/ethanplusai/sellbird"
     },
+    "fastrepl/anarlog": {
+      "at": "2026-12-21T01:05:56+00:00",
+      "gained": 533,
+      "intro": "anarlog 是本地优先的开源 AI 会议记事本，不需要会议机器人入会，数据存在本地 SQLite，模型密钥由自己提供。用 Rust/GPUI 做成桌面应用，可边开会边整理摘要和笔记。",
+      "language": "Rust",
+      "topics": [
+        "local-first",
+        "notetaking",
+        "open-source"
+      ],
+      "total": 11785,
+      "url": "https://github.com/fastrepl/anarlog"
+    },
     "figma/mcp-server-guide": {
       "at": "2026-12-07T09:19:04+00:00",
       "gained": 160,
@@ -1200,6 +1274,19 @@
       "total": 36313,
       "url": "https://github.com/google-research/timesfm"
     },
+    "google/GNM": {
+      "at": "2026-12-21T01:05:56+00:00",
+      "gained": 1240,
+      "intro": "GNM 是谷歌开源的参数化人体模型与感知工具链，先从头部模型 GNM Head 做起。用 Python 加载可驱动的头部参数模型和配套感知组件，直接接入三维重建、动画或生成流程。省去从零搭建头部建模与感知管线的时间。",
+      "language": "Python",
+      "topics": [
+        "3dmm",
+        "gnm",
+        "parametric-model"
+      ],
+      "total": 4245,
+      "url": "https://github.com/google/GNM"
+    },
     "google/artemis": {
       "at": "2026-12-10T14:58:23+00:00",
       "gained": 119,
@@ -1251,6 +1338,19 @@
       ],
       "total": 13259,
       "url": "https://github.com/horizon-rust/horizon"
+    },
+    "immich-app/immich": {
+      "at": "2026-12-21T01:05:56+00:00",
+      "gained": 682,
+      "intro": "Immich 是可自建的照片和视频管理方案，用 Docker 部署在自己的服务器或 NAS 上，配合手机端自动备份和网页端浏览，替代云端相册服务。适合想掌控照片数据、又需要多设备同步的人，省去长期订阅和迁移成本。",
+      "language": "TypeScript",
+      "topics": [
+        "backup-tool",
+        "mobile-app",
+        "photo-gallery"
+      ],
+      "total": 122977,
+      "url": "https://github.com/immich-app/immich"
     },
     "is-a-dev/register": {
       "at": "2026-12-13T01:08:26+00:00",
@@ -1740,6 +1840,19 @@
       "total": 395754,
       "url": "https://github.com/openclaw/openclaw"
     },
+    "openhackai/OpenHack": {
+      "at": "2026-12-21T01:05:56+00:00",
+      "gained": 511,
+      "intro": "OpenHack 是开源的渗透测试运行框架，把侦察、扫描、验证等安全测试工具和代理流程组织到统一环境中执行。用 TypeScript 编写，方便按目标搭建可复现的测试工作流。",
+      "language": "TypeScript",
+      "topics": [
+        "agents",
+        "llm",
+        "ai"
+      ],
+      "total": 2961,
+      "url": "https://github.com/openhackai/OpenHack"
+    },
     "p-e-w/heretic": {
       "at": "2026-12-02T02:09:27+00:00",
       "gained": 520,
@@ -1904,6 +2017,19 @@
       "topics": [],
       "total": 49067,
       "url": "https://github.com/shiyu-coder/Kronos"
+    },
+    "sickn33/agentic-awesome-skills": {
+      "at": "2026-12-21T01:05:56+00:00",
+      "gained": 613,
+      "intro": "给 Claude Code、Cursor 等 AI 编程工具用的技能库，收录了 3800 多个可复用技能。用 CLI、MCP 或插件接入后，agent 会自己在本地技能目录里挑技能，先给出计划再执行，省得每次手写提示词。",
+      "language": "Python",
+      "topics": [
+        "agentic-skills",
+        "ai-agents",
+        "antigravity"
+      ],
+      "total": 52786,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
     },
     "spin311/epic-free-games-claim": {
       "at": "2026-12-13T01:08:26+00:00",
@@ -2202,6 +2328,7 @@
     "weekly": 367
   },
   "posted": {
+    "1jehuang/jcode": "2026-12-21T01:05:56+00:00",
     "AgnesAI-Labs/agnes-harness": "2026-12-16T00:03:57+00:00",
     "AgriciDaniel/claude-seo": "2026-12-01T04:56:58+00:00",
     "AlexsJones/llmfit": "2026-12-14T01:06:11+00:00",
@@ -2227,6 +2354,7 @@
     "HKUDS/DeepTutor": "2026-12-01T04:56:58+00:00",
     "HaD0Yun/CozyClay": "2026-12-16T00:03:57+00:00",
     "Hao0321/Editkin": "2026-12-07T09:19:04+00:00",
+    "HiveForensics-AI/knolo-core": "2026-12-21T01:05:56+00:00",
     "Imbad0202/academic-research-skills": "2026-12-01T07:17:17+00:00",
     "Infisical/infisical": "2026-12-05T01:07:46+00:00",
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
@@ -2238,6 +2366,7 @@
     "Marker-Inc-Korea/AutoRAG": "2026-12-15T07:20:12+00:00",
     "MervinPraison/PraisonAI": "2026-12-13T01:08:26+00:00",
     "MiniMax-AI/minimax-code": "2026-12-10T14:58:23+00:00",
+    "NVIDIA/physicsnemo": "2026-12-21T01:05:56+00:00",
     "NYLLON-SOFTWARE/SignuDoc": "2026-12-03T01:13:26+00:00",
     "Niko1221/Strata": "2026-12-06T06:01:41+00:00",
     "NousResearch/hermes-agent": "2026-12-10T14:58:23+00:00",
@@ -2247,6 +2376,7 @@
     "PurpleDoubleD/locally-uncensored": "2026-12-07T09:19:04+00:00",
     "RinDig/icm-architect": "2026-12-07T09:19:04+00:00",
     "Shubhamsaboo/awesome-llm-apps": "2026-12-05T01:07:46+00:00",
+    "SnailSploit/Claude-Red": "2026-12-21T01:05:56+00:00",
     "THU-MAIC/OpenMAIC": "2026-12-11T01:08:49+00:00",
     "TauricResearch/TradingAgents": "2026-12-05T01:07:46+00:00",
     "Tencent/LoopForge": "2026-12-04T01:38:40+00:00",
@@ -2275,6 +2405,7 @@
     "anthropics/claude-quickstarts": "2026-12-10T14:58:23+00:00",
     "anthropics/knowledge-work-plugins": "2026-12-17T01:09:56+00:00",
     "anthropics/skills": "2026-11-30T09:17:27+00:00",
+    "antirez/ds4": "2026-12-21T01:05:56+00:00",
     "antoniaci/blackbird": "2026-12-14T01:06:11+00:00",
     "apify/apify-mcp-server": "2026-12-11T01:08:49+00:00",
     "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
@@ -2307,6 +2438,7 @@
     "elder-plinius/OBLITERATUS": "2026-12-13T01:08:26+00:00",
     "elementalsouls/Claude-BugHunter": "2026-11-30T05:48:31+00:00",
     "ethanplusai/sellbird": "2026-12-05T01:07:46+00:00",
+    "fastrepl/anarlog": "2026-12-21T01:05:56+00:00",
     "figma/mcp-server-guide": "2026-12-07T09:19:04+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
     "forcedotcom/sf-skills": "2026-12-12T06:57:01+00:00",
@@ -2319,11 +2451,13 @@
     "google-research/harness2": "2026-12-12T06:57:01+00:00",
     "google-research/paper-orchestra": "2026-12-02T02:09:27+00:00",
     "google-research/timesfm": "2026-12-14T01:06:11+00:00",
+    "google/GNM": "2026-12-21T01:05:56+00:00",
     "google/artemis": "2026-12-10T14:58:23+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
     "hindsightai/hindsight": "2026-12-09T12:16:20+00:00",
     "horizon-rust/horizon": "2026-12-15T07:20:12+00:00",
+    "immich-app/immich": "2026-12-21T01:05:56+00:00",
     "is-a-dev/register": "2026-12-13T01:08:26+00:00",
     "jackwener/OpenCLI": "2026-12-08T11:31:30+00:00",
     "jamiepine/voicebox": "2026-12-08T11:31:30+00:00",
@@ -2372,6 +2506,7 @@
     "openai/plugins": "2026-12-16T00:03:57+00:00",
     "openai/skills": "2026-12-14T01:06:11+00:00",
     "openclaw/openclaw": "2026-12-07T09:19:04+00:00",
+    "openhackai/OpenHack": "2026-12-21T01:05:56+00:00",
     "openvinotoolkit/openvino": "2026-11-30T05:48:31+00:00",
     "p-e-w/heretic": "2026-12-02T02:09:27+00:00",
     "paperclipai/paperclip": "2026-12-15T07:20:12+00:00",
@@ -2389,6 +2524,7 @@
     "shanraisshan/claude-code-best-practice": "2026-12-17T01:09:56+00:00",
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
     "shiyu-coder/Kronos": "2026-12-14T01:06:11+00:00",
+    "sickn33/agentic-awesome-skills": "2026-12-21T01:05:56+00:00",
     "spin311/epic-free-games-claim": "2026-12-13T01:08:26+00:00",
     "sqfcyily/deva": "2026-12-17T01:09:56+00:00",
     "stablyai/orca": "2026-12-09T12:16:20+00:00",
