@@ -226,6 +226,19 @@
       "total": 159374,
       "url": "https://github.com/Graphify-Labs/graphify"
     },
+    "HKUDS/Vibe-Trading": {
+      "at": "2026-12-22T01:50:10+00:00",
+      "gained": 311,
+      "intro": "Vibe-Trading 是个人交易智能体，把行情获取、策略分析和下单流程交给 AI 代理处理。用户用自然语言描述交易想法，它调用工具做数据查询、回测与执行，适合快速验证策略，省去手动拼接口和重复盯盘的时间。",
+      "language": "Python",
+      "topics": [
+        "backtesting",
+        "multi-agent",
+        "quantitative-finance"
+      ],
+      "total": 41741,
+      "url": "https://github.com/HKUDS/Vibe-Trading"
+    },
     "HaD0Yun/CozyClay": {
       "at": "2026-12-16T00:03:57+00:00",
       "gained": 57,
@@ -264,6 +277,19 @@
       ],
       "total": 822,
       "url": "https://github.com/HiveForensics-AI/knolo-core"
+    },
+    "HuskerMinion/techo5": {
+      "at": "2026-12-22T01:50:10+00:00",
+      "gained": 159,
+      "intro": "techo5 为 Echo Show 5 一、二代提供开放固件：Alpine Linux 替代 Android，去掉 Alexa，改成 Home Assistant 本地语音终端。闲置音箱可作智能家居面板，省去另买设备。",
+      "language": "Go",
+      "topics": [
+        "cronos",
+        "echo-show",
+        "esphome"
+      ],
+      "total": 1746,
+      "url": "https://github.com/HuskerMinion/techo5"
     },
     "Imbad0202/academic-research-skills": {
       "at": "2026-12-01T07:17:17+00:00",
@@ -370,6 +396,15 @@
       "total": 7014,
       "url": "https://github.com/Marker-Inc-Korea/AutoRAG"
     },
+    "MengTo/Skills": {
+      "at": "2026-12-22T01:50:10+00:00",
+      "gained": 505,
+      "intro": "这是给设计师和开发者用的 AI 代理技能集合，适用于 Codex、Claude、Cursor 等编码工具。把常见设计到开发的流程整理成可复用指令，让代理按步骤产出界面、组件和游戏原型，省去每次从零写提示词。",
+      "language": "HTML",
+      "topics": [],
+      "total": 12488,
+      "url": "https://github.com/MengTo/Skills"
+    },
     "MervinPraison/PraisonAI": {
       "at": "2026-12-13T01:08:26+00:00",
       "gained": 203,
@@ -395,6 +430,28 @@
       ],
       "total": 2851,
       "url": "https://github.com/MiniMax-AI/minimax-code"
+    },
+    "NVIDIA/NOCA": {
+      "at": "2026-12-22T01:50:10+00:00",
+      "gained": 3282,
+      "intro": "NOCA 是 NVIDIA 开源的计算机操作代理及命令行工具，可在隔离的目标机器上完成桌面、浏览器和终端任务。用自然语言下达目标后由代理执行操作，适合自动化测试和重复流程，减少人工点击与脚本维护。",
+      "language": "Python",
+      "topics": [],
+      "total": 6417,
+      "url": "https://github.com/NVIDIA/NOCA"
+    },
+    "NVIDIA/garak": {
+      "at": "2026-12-22T01:50:10+00:00",
+      "gained": 678,
+      "intro": "garak 是面向大模型的漏洞扫描器，内置多种探测插件，覆盖越狱、提示注入、数据泄露等风险。可用命令行对本地或远程模型批量测试，生成报告定位薄弱点，帮安全团队在部署前发现问题，少写定制测试脚本。",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "llm-evaluation",
+        "llm-security"
+      ],
+      "total": 11924,
+      "url": "https://github.com/NVIDIA/garak"
     },
     "NVIDIA/physicsnemo": {
       "at": "2026-12-21T01:05:56+00:00",
@@ -1071,6 +1128,19 @@
       "total": 123637,
       "url": "https://github.com/debpalash/VoiceStudio"
     },
+    "deepseek-ai/3FS": {
+      "at": "2026-12-22T01:50:10+00:00",
+      "gained": 396,
+      "intro": "3FS 是面向 AI 训练与推理的高性能分布式文件系统，针对大模型场景里的海量小文件、高吞吐读取和并发访问做优化。部署后可统一承载训练数据、检查点和推理缓存，减少团队自研存储与调优的成本。",
+      "language": "C++",
+      "topics": [
+        "distributed-file-system",
+        "kvcache",
+        "rdma"
+      ],
+      "total": 11634,
+      "url": "https://github.com/deepseek-ai/3FS"
+    },
     "dream-num/univer": {
       "at": "2026-11-30T09:17:27+00:00",
       "gained": 1068,
@@ -1470,6 +1540,15 @@
       "total": 12816,
       "url": "https://github.com/kajisho5/ffmpeg-skill"
     },
+    "kalil0321/reverse-api-engineer": {
+      "at": "2026-12-22T01:50:10+00:00",
+      "gained": 341,
+      "intro": "它能把任意网站逆向成带类型定义的 API 客户端，支持 Claude Code、Codex、Cursor 和 OpenCode 等代理工具。",
+      "language": "Python",
+      "topics": [],
+      "total": 6738,
+      "url": "https://github.com/kalil0321/reverse-api-engineer"
+    },
     "karpathy/autoresearch": {
       "at": "2026-12-06T06:01:41+00:00",
       "gained": 277,
@@ -1551,6 +1630,19 @@
       ],
       "total": 34859,
       "url": "https://github.com/lbjlaq/Antigravity-Manager"
+    },
+    "lcy362/agnes-video-generator": {
+      "at": "2026-12-22T01:50:10+00:00",
+      "gained": 73,
+      "intro": "开源自托管的 AI 视频生成器，支持文本或图片生成 4–12 秒 720P 短片，也能拼接多镜头故事，并带免费 TTS 旁白与字幕。无需订阅、水印和 GPU，适合低成本做内容样片，省下商用生成服务的费用。",
+      "language": "Python",
+      "topics": [
+        "agnes",
+        "ai-video-generator",
+        "image-to-video"
+      ],
+      "total": 1254,
+      "url": "https://github.com/lcy362/agnes-video-generator"
     },
     "longbridge/gpui-kit": {
       "at": "2026-12-11T01:08:49+00:00",
@@ -1996,6 +2088,19 @@
       "total": 83175,
       "url": "https://github.com/ruvnet/ruflo"
     },
+    "scenario-labs/skills": {
+      "at": "2026-12-22T01:50:10+00:00",
+      "gained": 115,
+      "intro": "这套技能包让 AI 代理直接生成可用的图像、视频、音频和 3D 素材：自动挑选合适模型，调用前先估算价格，并通过 Scenario MCP 保持角色与品牌一致。适合内容制作时减少反复试错和跨工具搬运。",
+      "language": "Python",
+      "topics": [
+        "agent-skills",
+        "blender",
+        "claude-code"
+      ],
+      "total": 5712,
+      "url": "https://github.com/scenario-labs/skills"
+    },
     "shanraisshan/claude-code-best-practice": {
       "at": "2026-12-17T01:09:56+00:00",
       "gained": 753,
@@ -2257,6 +2362,19 @@
       "total": 6303,
       "url": "https://github.com/weave-os/router"
     },
+    "wilsonfreitas/awesome-quant": {
+      "at": "2026-12-22T01:50:10+00:00",
+      "gained": 143,
+      "intro": "awesome-quant 是量化金融资源清单，汇总交易框架、回测引擎、数据接口、风险与组合优化等开源库和资料。按主题分类并附链接，适合量化从业者快速找工具和补知识，省去在 GitHub 上逐个搜索筛选的时间。",
+      "language": "Python",
+      "topics": [
+        "finance",
+        "financial-data",
+        "stock-data"
+      ],
+      "total": 31613,
+      "url": "https://github.com/wilsonfreitas/awesome-quant"
+    },
     "wshobson/agents": {
       "at": "2026-12-17T01:09:56+00:00",
       "gained": 221,
@@ -2352,9 +2470,11 @@
     "Graphify-Labs/graphify": "2026-12-10T14:58:23+00:00",
     "HKUDS/CLI-Anything": "2026-11-30T05:48:31+00:00",
     "HKUDS/DeepTutor": "2026-12-01T04:56:58+00:00",
+    "HKUDS/Vibe-Trading": "2026-12-22T01:50:10+00:00",
     "HaD0Yun/CozyClay": "2026-12-16T00:03:57+00:00",
     "Hao0321/Editkin": "2026-12-07T09:19:04+00:00",
     "HiveForensics-AI/knolo-core": "2026-12-21T01:05:56+00:00",
+    "HuskerMinion/techo5": "2026-12-22T01:50:10+00:00",
     "Imbad0202/academic-research-skills": "2026-12-01T07:17:17+00:00",
     "Infisical/infisical": "2026-12-05T01:07:46+00:00",
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
@@ -2364,8 +2484,11 @@
     "Kruk2/jasna": "2026-12-12T06:57:01+00:00",
     "Leonxlnx/cinetic": "2026-12-18T01:09:17+00:00",
     "Marker-Inc-Korea/AutoRAG": "2026-12-15T07:20:12+00:00",
+    "MengTo/Skills": "2026-12-22T01:50:10+00:00",
     "MervinPraison/PraisonAI": "2026-12-13T01:08:26+00:00",
     "MiniMax-AI/minimax-code": "2026-12-10T14:58:23+00:00",
+    "NVIDIA/NOCA": "2026-12-22T01:50:10+00:00",
+    "NVIDIA/garak": "2026-12-22T01:50:10+00:00",
     "NVIDIA/physicsnemo": "2026-12-21T01:05:56+00:00",
     "NYLLON-SOFTWARE/SignuDoc": "2026-12-03T01:13:26+00:00",
     "Niko1221/Strata": "2026-12-06T06:01:41+00:00",
@@ -2430,6 +2553,7 @@
     "danieldaeschle/rusty-teams": "2026-12-16T00:03:57+00:00",
     "datawhalechina/hello-agents": "2026-12-09T12:16:20+00:00",
     "debpalash/VoiceStudio": "2026-12-06T06:01:41+00:00",
+    "deepseek-ai/3FS": "2026-12-22T01:50:10+00:00",
     "dream-num/univer": "2026-11-30T09:17:27+00:00",
     "earendil-works/pi": "2026-12-03T01:13:26+00:00",
     "earthtojake/text-to-cad": "2026-12-15T07:20:12+00:00",
@@ -2469,6 +2593,7 @@
     "juspay/hyperswitch": "2026-12-11T01:08:49+00:00",
     "k2-fsa/OmniVoice": "2026-12-15T07:20:12+00:00",
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
+    "kalil0321/reverse-api-engineer": "2026-12-22T01:50:10+00:00",
     "karpathy/autoresearch": "2026-12-06T06:01:41+00:00",
     "koala73/worldmonitor": "2026-12-10T14:58:23+00:00",
     "konvajs/konva": "2026-12-17T01:09:56+00:00",
@@ -2476,6 +2601,7 @@
     "langbot-app/LangBot": "2026-12-08T11:31:30+00:00",
     "langchain-ai/langgraph": "2026-12-12T06:57:01+00:00",
     "lbjlaq/Antigravity-Manager": "2026-12-04T01:38:40+00:00",
+    "lcy362/agnes-video-generator": "2026-12-22T01:50:10+00:00",
     "longbridge/gpui-kit": "2026-12-11T01:08:49+00:00",
     "maboloshi/github-chinese": "2026-12-17T01:09:56+00:00",
     "magnitudedev/magnitude": "2026-12-08T11:31:30+00:00",
@@ -2521,6 +2647,7 @@
     "rtk-ai/rtk": "2026-12-04T01:38:40+00:00",
     "rustdesk/rustdesk": "2026-12-04T01:38:40+00:00",
     "ruvnet/ruflo": "2026-12-08T11:31:30+00:00",
+    "scenario-labs/skills": "2026-12-22T01:50:10+00:00",
     "shanraisshan/claude-code-best-practice": "2026-12-17T01:09:56+00:00",
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
     "shiyu-coder/Kronos": "2026-12-14T01:06:11+00:00",
@@ -2547,6 +2674,7 @@
     "vxcontrol/pentagi": "2026-12-04T01:38:40+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
     "weave-os/router": "2026-12-13T01:08:26+00:00",
+    "wilsonfreitas/awesome-quant": "2026-12-22T01:50:10+00:00",
     "wshobson/agents": "2026-12-17T01:09:56+00:00",
     "xtool-org/xtool": "2026-12-12T06:57:01+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
