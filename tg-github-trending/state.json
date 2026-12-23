@@ -335,6 +335,32 @@
       "total": 10116,
       "url": "https://github.com/Jakeschincariol/youtube-agent-skill"
     },
+    "Jakubantalik/transitions.dev": {
+      "at": "2026-12-23T06:48:01+00:00",
+      "gained": 127,
+      "intro": "面向网页界面的动效技能库，收录 43 个以上打磨好的过渡效果，并附带适配 AI 编程工作流的技能说明。把它加入现有工具后，可直接套用或让代理按规范生成动效，省去从零手写动画和调缓动的时间。",
+      "language": "HTML",
+      "topics": [
+        "design",
+        "motion",
+        "product"
+      ],
+      "total": 7609,
+      "url": "https://github.com/Jakubantalik/transitions.dev"
+    },
+    "K-Dense-AI/scientific-agent-skills": {
+      "at": "2026-12-23T06:48:01+00:00",
+      "gained": 155,
+      "intro": "把通用 AI 代理变成科研助手的技能库，包含 177 个经过验证的科研技能和 100 多个科学数据库接口，覆盖生物等方向。接入代理后可按任务调用，省去自己查数据库、写分析脚本和拼流程的时间。",
+      "language": "Python",
+      "topics": [
+        "ai-scientist",
+        "bioinformatics",
+        "chemoinformatics"
+      ],
+      "total": 61432,
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills"
+    },
     "KKKKhazix/khazix-skills": {
       "at": "2026-12-12T06:57:01+00:00",
       "gained": 178,
@@ -382,6 +408,15 @@
       ],
       "total": 3032,
       "url": "https://github.com/Leonxlnx/cinetic"
+    },
+    "MDX-Tom/gpt-instruct": {
+      "at": "2026-12-23T06:48:01+00:00",
+      "gained": 93,
+      "intro": "针对 GPT 系列 Codex 的破甲提示词与测试包，用来绕过模型的部分指令限制，并附带测试用例验证效果。按仓库说明把提示词喂给 Codex 即可复现实验；省去自己摸索越狱写法的时间，使用时需自行判断合规风险。",
+      "language": "Python",
+      "topics": [],
+      "total": 13080,
+      "url": "https://github.com/MDX-Tom/gpt-instruct"
     },
     "Marker-Inc-Korea/AutoRAG": {
       "at": "2026-12-15T07:20:12+00:00",
@@ -540,6 +575,15 @@
       ],
       "total": 5171,
       "url": "https://github.com/PurpleDoubleD/locally-uncensored"
+    },
+    "QwenLM/Qwen3-TTS": {
+      "at": "2026-12-23T06:48:01+00:00",
+      "gained": 72,
+      "intro": "阿里 Qwen 团队开源的语音合成模型系列，支持稳定、有表现力的流式语音生成，还能用文字描述设计音色、克隆声音。开发者可直接调用模型生成语音，省去自建 TTS 管线和调参成本。",
+      "language": "Python",
+      "topics": [],
+      "total": 15396,
+      "url": "https://github.com/QwenLM/Qwen3-TTS"
     },
     "RinDig/icm-architect": {
       "at": "2026-12-07T09:19:04+00:00",
@@ -1207,6 +1251,19 @@
       "total": 10517,
       "url": "https://github.com/elder-plinius/OBLITERATUS"
     },
+    "elie222/rakazo": {
+      "at": "2026-12-23T06:48:01+00:00",
+      "gained": 101,
+      "intro": "开源的 Grok Bot 替代方案，可自选模型和沙箱环境来运行 AI 助手。部署后把常用模型接进来，在隔离环境中执行任务，适合想自己掌控模型与运行环境的用户；省去被单一服务绑定和重复搭框架的麻烦。",
+      "language": "TypeScript",
+      "topics": [
+        "ai-agents",
+        "chatgpt",
+        "docker"
+      ],
+      "total": 12439,
+      "url": "https://github.com/elie222/rakazo"
+    },
     "ethanplusai/sellbird": {
       "at": "2026-12-05T01:07:46+00:00",
       "gained": 291,
@@ -1369,6 +1426,32 @@
       ],
       "total": 18877,
       "url": "https://github.com/google/artemis"
+    },
+    "google/skills": {
+      "at": "2026-12-23T06:48:01+00:00",
+      "gained": 117,
+      "intro": "Google 官方整理的 Agent Skills 合集，把 Google 各类产品和技术能力的操作说明封装成代理可直接调用的技能。",
+      "language": "Python",
+      "topics": [
+        "google",
+        "googlecloud",
+        "skills"
+      ],
+      "total": 26851,
+      "url": "https://github.com/google/skills"
+    },
+    "hacksider/Deep-Live-Cam": {
+      "at": "2026-12-23T06:48:01+00:00",
+      "gained": 417,
+      "intro": "只需一张人脸照片，就能做实时换脸，也能一键生成视频深度伪造。用 Python 跑起来后接摄像头或导入视频即可操作，适合做演示和效果测试；省掉训练模型、搭建复杂管线的时间，但请注意使用边界。",
+      "language": "Python",
+      "topics": [
+        "ai-face",
+        "deepfake",
+        "video-deepfake"
+      ],
+      "total": 100917,
+      "url": "https://github.com/hacksider/Deep-Live-Cam"
     },
     "hieunc229/mailflare": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -2136,6 +2219,19 @@
       "total": 52786,
       "url": "https://github.com/sickn33/agentic-awesome-skills"
     },
+    "sirkirby/unifi-mcp": {
+      "at": "2026-12-23T06:48:01+00:00",
+      "gained": 62,
+      "intro": "把 UniFi 的 Network、Protect、Access 套件通过 MCP 服务和 Graph API 接入 AI 工具。",
+      "language": "Python",
+      "topics": [
+        "mcp-server",
+        "unifi",
+        "home-automation"
+      ],
+      "total": 1463,
+      "url": "https://github.com/sirkirby/unifi-mcp"
+    },
     "spin311/epic-free-games-claim": {
       "at": "2026-12-13T01:08:26+00:00",
       "gained": 372,
@@ -2288,6 +2384,19 @@
       "total": 4618,
       "url": "https://github.com/usemoss/moss"
     },
+    "usestrix/strix": {
+      "at": "2026-12-23T06:48:01+00:00",
+      "gained": 215,
+      "intro": "开源的 AI 渗透测试工具，目标是帮应用找出并修复安全漏洞。部署后让代理自动执行探测、分析结果并给出修复建议，省去人工反复跑扫描器和整理报告的时间，适合开发团队做日常安全自检。",
+      "language": "Python",
+      "topics": [
+        "agents",
+        "artificial-intelligence",
+        "cybersecurity"
+      ],
+      "total": 81774,
+      "url": "https://github.com/usestrix/strix"
+    },
     "vercel-labs/agent-skills": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 60,
@@ -2296,6 +2405,15 @@
       "topics": [],
       "total": 35363,
       "url": "https://github.com/vercel-labs/agent-skills"
+    },
+    "vercel-labs/skills": {
+      "at": "2026-12-23T06:48:01+00:00",
+      "gained": 142,
+      "intro": "Vercel Labs 开源的 Agent Skills 工具，通过 npx skills 命令即可发现、安装和管理给 AI 代理用的技能。",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 44743,
+      "url": "https://github.com/vercel-labs/skills"
     },
     "vllm-project/vllm": {
       "at": "2026-12-05T01:07:46+00:00",
@@ -2479,10 +2597,13 @@
     "Infisical/infisical": "2026-12-05T01:07:46+00:00",
     "Jakeschincariol/instagram-agent-skill": "2026-11-30T09:17:27+00:00",
     "Jakeschincariol/youtube-agent-skill": "2026-12-15T07:20:12+00:00",
+    "Jakubantalik/transitions.dev": "2026-12-23T06:48:01+00:00",
+    "K-Dense-AI/scientific-agent-skills": "2026-12-23T06:48:01+00:00",
     "KKKKhazix/khazix-skills": "2026-12-12T06:57:01+00:00",
     "KeygraphHQ/shannon": "2026-12-14T01:06:11+00:00",
     "Kruk2/jasna": "2026-12-12T06:57:01+00:00",
     "Leonxlnx/cinetic": "2026-12-18T01:09:17+00:00",
+    "MDX-Tom/gpt-instruct": "2026-12-23T06:48:01+00:00",
     "Marker-Inc-Korea/AutoRAG": "2026-12-15T07:20:12+00:00",
     "MengTo/Skills": "2026-12-22T01:50:10+00:00",
     "MervinPraison/PraisonAI": "2026-12-13T01:08:26+00:00",
@@ -2497,6 +2618,7 @@
     "PathOfBuildingCommunity/PathOfBuilding-PoE2": "2026-12-13T01:08:26+00:00",
     "Prism-Shadow/penguin-harness": "2026-12-13T01:08:26+00:00",
     "PurpleDoubleD/locally-uncensored": "2026-12-07T09:19:04+00:00",
+    "QwenLM/Qwen3-TTS": "2026-12-23T06:48:01+00:00",
     "RinDig/icm-architect": "2026-12-07T09:19:04+00:00",
     "Shubhamsaboo/awesome-llm-apps": "2026-12-05T01:07:46+00:00",
     "SnailSploit/Claude-Red": "2026-12-21T01:05:56+00:00",
@@ -2561,6 +2683,7 @@
     "elastic/elasticsearch": "2026-12-09T12:16:20+00:00",
     "elder-plinius/OBLITERATUS": "2026-12-13T01:08:26+00:00",
     "elementalsouls/Claude-BugHunter": "2026-11-30T05:48:31+00:00",
+    "elie222/rakazo": "2026-12-23T06:48:01+00:00",
     "ethanplusai/sellbird": "2026-12-05T01:07:46+00:00",
     "fastrepl/anarlog": "2026-12-21T01:05:56+00:00",
     "figma/mcp-server-guide": "2026-12-07T09:19:04+00:00",
@@ -2577,6 +2700,8 @@
     "google-research/timesfm": "2026-12-14T01:06:11+00:00",
     "google/GNM": "2026-12-21T01:05:56+00:00",
     "google/artemis": "2026-12-10T14:58:23+00:00",
+    "google/skills": "2026-12-23T06:48:01+00:00",
+    "hacksider/Deep-Live-Cam": "2026-12-23T06:48:01+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
     "hindsightai/hindsight": "2026-12-09T12:16:20+00:00",
@@ -2652,6 +2777,7 @@
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
     "shiyu-coder/Kronos": "2026-12-14T01:06:11+00:00",
     "sickn33/agentic-awesome-skills": "2026-12-21T01:05:56+00:00",
+    "sirkirby/unifi-mcp": "2026-12-23T06:48:01+00:00",
     "spin311/epic-free-games-claim": "2026-12-13T01:08:26+00:00",
     "sqfcyily/deva": "2026-12-17T01:09:56+00:00",
     "stablyai/orca": "2026-12-09T12:16:20+00:00",
@@ -2666,8 +2792,10 @@
     "twobirdsfly/Hentai-Park": "2026-12-13T01:08:26+00:00",
     "unslothai/unsloth": "2026-12-06T06:01:41+00:00",
     "usemoss/moss": "2026-12-12T06:57:01+00:00",
+    "usestrix/strix": "2026-12-23T06:48:01+00:00",
     "vercel-labs/agent-browser": "2026-12-01T04:56:58+00:00",
     "vercel-labs/agent-skills": "2026-12-03T01:13:26+00:00",
+    "vercel-labs/skills": "2026-12-23T06:48:01+00:00",
     "vllm-project/vllm": "2026-12-05T01:07:46+00:00",
     "vllm-project/vllm-ascend": "2026-12-18T01:09:17+00:00",
     "volcengine/OpenViking": "2026-12-09T12:16:20+00:00",
