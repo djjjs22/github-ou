@@ -1133,6 +1133,19 @@
       "total": 64844,
       "url": "https://github.com/commaai/openpilot"
     },
+    "coreyhaines31/marketingskills": {
+      "at": "2026-12-24T01:06:21+00:00",
+      "gained": 276,
+      "intro": "让 AI 编程助手做营销时不再泛泛而谈。marketingskills 给 Claude Code 等 agent 装上现成的营销技能，涵盖转化率优化、文案、SEO、分析和增长工程，按固定方法执行任务。",
+      "language": "JavaScript",
+      "topics": [
+        "claude",
+        "codex",
+        "marketing"
+      ],
+      "total": 68123,
+      "url": "https://github.com/coreyhaines31/marketingskills"
+    },
     "danieldaeschle/rusty-teams": {
       "at": "2026-12-16T00:03:57+00:00",
       "gained": 621,
@@ -1184,6 +1197,19 @@
       ],
       "total": 11634,
       "url": "https://github.com/deepseek-ai/3FS"
+    },
+    "directus/directus": {
+      "at": "2026-12-24T01:06:21+00:00",
+      "gained": 138,
+      "intro": "已有数据库却缺管理后台和 API？Directus 直接接上数据库，自动生成即时 REST/GraphQL 接口、权限和认证，还能自定义管理界面。适合快速给内容或业务数据加后台，省掉从头写增删改查、登录和权限的工作。",
+      "language": "TypeScript",
+      "topics": [
+        "api",
+        "cms",
+        "graphql"
+      ],
+      "total": 39359,
+      "url": "https://github.com/directus/directus"
     },
     "dream-num/univer": {
       "at": "2026-11-30T09:17:27+00:00",
@@ -1440,6 +1466,19 @@
       "total": 26851,
       "url": "https://github.com/google/skills"
     },
+    "greensock/GSAP": {
+      "at": "2026-12-24T01:06:21+00:00",
+      "gained": 71,
+      "intro": "网页动画要顺滑、可控，还得兼容不同浏览器，自己写常常费劲。GSAP 提供高性能的 JavaScript 动画工具，时间线和缓动可精细编排，DOM、SVG、Canvas 都能动，现在全部插件免费，省掉手写补间和兼容处理。",
+      "language": "JavaScript",
+      "topics": [
+        "animation",
+        "gsap",
+        "javascript"
+      ],
+      "total": 32901,
+      "url": "https://github.com/greensock/GSAP"
+    },
     "hacksider/Deep-Live-Cam": {
       "at": "2026-12-23T06:48:01+00:00",
       "gained": 417,
@@ -1491,6 +1530,19 @@
       ],
       "total": 13259,
       "url": "https://github.com/horizon-rust/horizon"
+    },
+    "huggingface/transformers": {
+      "at": "2026-12-24T01:06:21+00:00",
+      "gained": 59,
+      "intro": "想用现成模型做文本、视觉、音频或多模态任务，可以直接用 Transformers 加载预训练权重。统一接口覆盖推理与训练，几行代码就能跑分类、生成或对话，也能接自己的数据微调，省掉重写模型结构和权重加载的麻烦。",
+      "language": "Python",
+      "topics": [
+        "nlp",
+        "natural-language-processing",
+        "pytorch"
+      ],
+      "total": 170181,
+      "url": "https://github.com/huggingface/transformers"
     },
     "immich-app/immich": {
       "at": "2026-12-21T01:05:56+00:00",
@@ -1897,6 +1949,19 @@
       "total": 36676,
       "url": "https://github.com/motiondivision/motion"
     },
+    "mrdoob/three.js": {
+      "at": "2026-12-24T01:06:21+00:00",
+      "gained": 150,
+      "intro": "想在网页里做 3D 展示，又不想直接啃 WebGL，可以用 three.js。它提供场景、相机、网格等常用抽象，几行代码就能把模型和动画放进浏览器，适合产品展示、可视化与交互页面，省掉底层图形接口的适配工作。",
+      "language": "JavaScript",
+      "topics": [
+        "javascript",
+        "3d",
+        "virtual-reality"
+      ],
+      "total": 122284,
+      "url": "https://github.com/mrdoob/three.js"
+    },
     "multica-ai/multica": {
       "at": "2026-12-04T01:38:40+00:00",
       "gained": 164,
@@ -1905,6 +1970,19 @@
       "topics": [],
       "total": 59028,
       "url": "https://github.com/multica-ai/multica"
+    },
+    "n8n-io/n8n": {
+      "at": "2026-12-24T01:06:21+00:00",
+      "gained": 139,
+      "intro": "把重复的跨服务流程串起来，不必逐个写脚本。n8n 用可视化画布拖节点，也能插自定义代码，支持自托管或云部署，内置 400 多个集成。适合把邮件、数据库和 AI 调用接成自动流程，省下搭建和维护胶水代码的时间。",
+      "language": "TypeScript",
+      "topics": [
+        "automation",
+        "ipaas",
+        "n8n"
+      ],
+      "total": 215133,
+      "url": "https://github.com/n8n-io/n8n"
     },
     "nextlevelbuilder/ui-ux-pro-max-skill": {
       "at": "2026-12-07T09:19:04+00:00",
@@ -1970,6 +2048,19 @@
       ],
       "total": 6076,
       "url": "https://github.com/ocsjs/ocsjs"
+    },
+    "onlook-dev/onlook": {
+      "at": "2026-12-24T01:06:21+00:00",
+      "gained": 85,
+      "intro": "设计师想直接改真实界面，不必等开发切图实现。Onlook 是开源的 AI 优先设计工具，在画布上可视化调整样式和布局，改动落到代码里，也能让 AI 辅助编辑。适合快速做原型和迭代页面，省掉设计稿到代码的反复传递。",
+      "language": "TypeScript",
+      "topics": [
+        "react",
+        "typescript",
+        "design"
+      ],
+      "total": 28583,
+      "url": "https://github.com/onlook-dev/onlook"
     },
     "openai/openai-cookbook": {
       "at": "2026-12-15T07:20:12+00:00",
@@ -2158,6 +2249,19 @@
       "total": 133054,
       "url": "https://github.com/rustdesk/rustdesk"
     },
+    "ruvnet/RuView": {
+      "at": "2026-12-24T01:06:21+00:00",
+      "gained": 649,
+      "intro": "不用摄像头，用普通 WiFi 信号感知空间里有没有人、呼吸心率等体征。RuView 用 Rust 实现，把信道变化转成实时空间情报，适合不便装摄像头的房间或隐私敏感场景，省掉多路摄像头和视频存储的部署成本。",
+      "language": "Rust",
+      "topics": [
+        "wifi",
+        "esp32",
+        "monitoring"
+      ],
+      "total": 110057,
+      "url": "https://github.com/ruvnet/RuView"
+    },
     "ruvnet/ruflo": {
       "at": "2026-12-08T11:31:30+00:00",
       "gained": 135,
@@ -2270,6 +2374,19 @@
       ],
       "total": 168344,
       "url": "https://github.com/stablyai/orca"
+    },
+    "supabase/supabase": {
+      "at": "2026-12-24T01:06:21+00:00",
+      "gained": 50,
+      "intro": "要做 Web、移动或 AI 应用，可以直接用 Supabase 的托管 Postgres 起步。它在数据库之上带认证、文件存储、实时订阅和自动 API，前端通过官方库接入即可。",
+      "language": "TypeScript",
+      "topics": [
+        "firebase",
+        "supabase",
+        "realtime"
+      ],
+      "total": 116253,
+      "url": "https://github.com/supabase/supabase"
     },
     "superdesigndev/treg": {
       "at": "2026-12-02T02:09:27+00:00",
@@ -2480,6 +2597,19 @@
       "total": 6303,
       "url": "https://github.com/weave-os/router"
     },
+    "wheresryan22/anatomy": {
+      "at": "2026-12-24T01:06:21+00:00",
+      "gained": 251,
+      "intro": "需要给机器或复杂系统画清晰的等距剖面图，手工做又慢又容易错。anatomy 是一个 agent 技能，描述对象后就能生成精致的 SVG 插画，可选 WebGL 着色和 3D 效果。",
+      "language": "JavaScript",
+      "topics": [
+        "agent-skill",
+        "open-source",
+        "svg"
+      ],
+      "total": 32881,
+      "url": "https://github.com/wheresryan22/anatomy"
+    },
     "wilsonfreitas/awesome-quant": {
       "at": "2026-12-22T01:50:10+00:00",
       "gained": 143,
@@ -2671,11 +2801,13 @@
     "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
     "colbymchenry/codegraph": "2026-12-02T02:09:27+00:00",
     "commaai/openpilot": "2026-12-17T01:09:56+00:00",
+    "coreyhaines31/marketingskills": "2026-12-24T01:06:21+00:00",
     "cursor/plugins": "2026-11-30T05:48:31+00:00",
     "danieldaeschle/rusty-teams": "2026-12-16T00:03:57+00:00",
     "datawhalechina/hello-agents": "2026-12-09T12:16:20+00:00",
     "debpalash/VoiceStudio": "2026-12-06T06:01:41+00:00",
     "deepseek-ai/3FS": "2026-12-22T01:50:10+00:00",
+    "directus/directus": "2026-12-24T01:06:21+00:00",
     "dream-num/univer": "2026-11-30T09:17:27+00:00",
     "earendil-works/pi": "2026-12-03T01:13:26+00:00",
     "earthtojake/text-to-cad": "2026-12-15T07:20:12+00:00",
@@ -2701,11 +2833,13 @@
     "google/GNM": "2026-12-21T01:05:56+00:00",
     "google/artemis": "2026-12-10T14:58:23+00:00",
     "google/skills": "2026-12-23T06:48:01+00:00",
+    "greensock/GSAP": "2026-12-24T01:06:21+00:00",
     "hacksider/Deep-Live-Cam": "2026-12-23T06:48:01+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
     "hindsightai/hindsight": "2026-12-09T12:16:20+00:00",
     "horizon-rust/horizon": "2026-12-15T07:20:12+00:00",
+    "huggingface/transformers": "2026-12-24T01:06:21+00:00",
     "immich-app/immich": "2026-12-21T01:05:56+00:00",
     "is-a-dev/register": "2026-12-13T01:08:26+00:00",
     "jackwener/OpenCLI": "2026-12-08T11:31:30+00:00",
@@ -2743,8 +2877,10 @@
     "morluto/rea": "2026-12-18T01:09:17+00:00",
     "motion-canvas/motion-canvas": "2026-12-16T00:03:57+00:00",
     "motiondivision/motion": "2026-12-16T00:03:57+00:00",
+    "mrdoob/three.js": "2026-12-24T01:06:21+00:00",
     "multica-ai/multica": "2026-12-04T01:38:40+00:00",
     "mvanhorn/last30days-skill": "2026-11-30T05:48:31+00:00",
+    "n8n-io/n8n": "2026-12-24T01:06:21+00:00",
     "n8n-io/nod": "2026-11-30T06:13:55+00:00",
     "nextlevelbuilder/ui-ux-pro-max-skill": "2026-12-07T09:19:04+00:00",
     "nginx/nginx": "2026-11-30T05:48:31+00:00",
@@ -2753,6 +2889,7 @@
     "obra/superpowers": "2026-11-30T05:48:31+00:00",
     "obsidianmd/obsidian-skills": "2026-11-30T09:17:27+00:00",
     "ocsjs/ocsjs": "2026-12-16T00:03:57+00:00",
+    "onlook-dev/onlook": "2026-12-24T01:06:21+00:00",
     "openai/openai-cookbook": "2026-12-15T07:20:12+00:00",
     "openai/plugins": "2026-12-16T00:03:57+00:00",
     "openai/skills": "2026-12-14T01:06:11+00:00",
@@ -2771,6 +2908,7 @@
     "rohitg00/ai-engineering-from-scratch": "2026-12-08T11:31:30+00:00",
     "rtk-ai/rtk": "2026-12-04T01:38:40+00:00",
     "rustdesk/rustdesk": "2026-12-04T01:38:40+00:00",
+    "ruvnet/RuView": "2026-12-24T01:06:21+00:00",
     "ruvnet/ruflo": "2026-12-08T11:31:30+00:00",
     "scenario-labs/skills": "2026-12-22T01:50:10+00:00",
     "shanraisshan/claude-code-best-practice": "2026-12-17T01:09:56+00:00",
@@ -2781,6 +2919,7 @@
     "spin311/epic-free-games-claim": "2026-12-13T01:08:26+00:00",
     "sqfcyily/deva": "2026-12-17T01:09:56+00:00",
     "stablyai/orca": "2026-12-09T12:16:20+00:00",
+    "supabase/supabase": "2026-12-24T01:06:21+00:00",
     "superdesigndev/treg": "2026-12-02T02:09:27+00:00",
     "sveltejs/svelte": "2026-12-03T01:13:26+00:00",
     "t8y2/dbx": "2026-12-03T01:13:26+00:00",
@@ -2802,6 +2941,7 @@
     "vxcontrol/pentagi": "2026-12-04T01:38:40+00:00",
     "we-promise/sure": "2026-11-30T06:13:55+00:00",
     "weave-os/router": "2026-12-13T01:08:26+00:00",
+    "wheresryan22/anatomy": "2026-12-24T01:06:21+00:00",
     "wilsonfreitas/awesome-quant": "2026-12-22T01:50:10+00:00",
     "wshobson/agents": "2026-12-17T01:09:56+00:00",
     "xtool-org/xtool": "2026-12-12T06:57:01+00:00",
