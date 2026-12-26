@@ -1,5 +1,18 @@
 {
   "history": {
+    "0x0funky/agent-sprite-forge": {
+      "at": "2026-12-26T06:53:49+00:00",
+      "gained": 142,
+      "intro": "一组给 AI 编程 Agent 用的技能，能把一句需求做成 2D 游戏美术：角色、动作、地图，现在连整个能在浏览器里玩的小游戏也能出。做原型练手时不用等美术，出图就能看效果再改。",
+      "language": "Python",
+      "topics": [
+        "agent-skills",
+        "codex",
+        "pixel-art"
+      ],
+      "total": 7551,
+      "url": "https://github.com/0x0funky/agent-sprite-forge"
+    },
     "1jehuang/jcode": {
       "at": "2026-12-21T01:05:56+00:00",
       "gained": 180,
@@ -199,6 +212,19 @@
       ],
       "total": 5644,
       "url": "https://github.com/FlashML-org/FreeVideo"
+    },
+    "Gamer92000/echo-dot-assist": {
+      "at": "2026-12-26T06:53:49+00:00",
+      "gained": 281,
+      "intro": "把闲置的 Echo Dot、Echo 变成 Home Assistant 的本地语音卫星。保留亚马逊的麦克风处理和唤醒词，用一个小 C 守护进程替换 Alexa，语音全在本地走；不用买新硬件，也不必把家里的语音交到云端。",
+      "language": "C",
+      "topics": [
+        "assist",
+        "echo-dot",
+        "esphome-api"
+      ],
+      "total": 3848,
+      "url": "https://github.com/Gamer92000/echo-dot-assist"
     },
     "Genymobile/scrcpy": {
       "at": "2026-12-15T07:20:12+00:00",
@@ -986,6 +1012,15 @@
       "total": 20263,
       "url": "https://github.com/apify/apify-mcp-server"
     },
+    "apple-aiml-research/ml-sharp": {
+      "at": "2026-12-26T06:53:49+00:00",
+      "gained": 220,
+      "intro": "苹果 AIML 研究出的单目视图合成方法，一张照片不到一秒生成新视角。做 3D 预览、视频或交互内容时，不用多相机采集和长时间重建，普通照片就能出可转动的立体效果，省掉整套采集流程。",
+      "language": "Python",
+      "topics": [],
+      "total": 9878,
+      "url": "https://github.com/apple-aiml-research/ml-sharp"
+    },
     "appwrite/appwrite": {
       "at": "2026-12-04T01:38:40+00:00",
       "gained": 59,
@@ -1025,6 +1060,19 @@
       "total": 7905,
       "url": "https://github.com/arjun988/blender-skills"
     },
+    "armanlife/arman-vpn-client": {
+      "at": "2026-12-26T06:53:49+00:00",
+      "gained": 340,
+      "intro": "非官方的 Mozilla VPN 客户端，支持 Firefox VPN 的安卓、Windows、macOS、Linux 四端，直接用 Mozilla 账号登录。",
+      "language": "Go",
+      "topics": [
+        "android-vpn",
+        "free-to-use",
+        "vpn-client"
+      ],
+      "total": 2600,
+      "url": "https://github.com/armanlife/arman-vpn-client"
+    },
     "ashishpatel26/500-AI-Agents-Projects": {
       "at": "2026-12-07T09:19:04+00:00",
       "gained": 77,
@@ -1036,6 +1084,15 @@
       ],
       "total": 41155,
       "url": "https://github.com/ashishpatel26/500-AI-Agents-Projects"
+    },
+    "awslabs/aidlc-workflows": {
+      "at": "2026-12-26T06:53:49+00:00",
+      "gained": 114,
+      "intro": "AWS Labs 出的 AI-DLC 自适应工作流规则，用来引导 AI 编程 Agent。把需求、设计、实现、测试按阶段串起来，让 Agent 按规矩推进而不是随手写代码，帮团队统一做法、减少来回返工。",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 7466,
+      "url": "https://github.com/awslabs/aidlc-workflows"
     },
     "ayghri/i-have-adhd": {
       "at": "2026-12-08T11:31:30+00:00",
@@ -1123,6 +1180,32 @@
       ],
       "total": 15229,
       "url": "https://github.com/cactus-compute/cactus"
+    },
+    "ccch1mneyyy/dsh-Go": {
+      "at": "2026-12-26T06:53:49+00:00",
+      "gained": 2375,
+      "intro": "把 DeepSeek Harness、Claude Code、Codex 等 Agent 装进手机：既能本机运行，也能远程接管电脑上的任务。",
+      "language": "Dart",
+      "topics": [
+        "ai-agent",
+        "android",
+        "android-app"
+      ],
+      "total": 78363,
+      "url": "https://github.com/ccch1mneyyy/dsh-Go"
+    },
+    "ccch1mneyyy/dsh-TUI": {
+      "at": "2026-12-26T06:53:49+00:00",
+      "gained": 83,
+      "intro": "DSH 的终端界面插件，官方首推。占用低、响应快，带像素鲸鱼和鼠标交互，npm 一行命令就能装。在终端里直接操作 Agent 会话，比开图形界面更省资源，远程 SSH 场景下也能顺手用。",
+      "language": "TypeScript",
+      "topics": [
+        "claude-code",
+        "coding-agent",
+        "deepseek"
+      ],
+      "total": 9740,
+      "url": "https://github.com/ccch1mneyyy/dsh-TUI"
     },
     "cheaper-inference/OmniRoute": {
       "at": "2026-12-07T09:19:04+00:00",
@@ -1395,6 +1478,19 @@
       "total": 1553,
       "url": "https://github.com/forcedotcom/sf-skills"
     },
+    "future-agi/future-agi": {
+      "at": "2026-12-26T06:53:49+00:00",
+      "gained": 1180,
+      "intro": "开源端到端平台，给 LLM 和 Agent 应用做评估、观测和改进。链路追踪、评测、模拟、数据集、网关和护栏放在一处，可自托管、Apache 2.0。上线前压测、上线后看效果，不用自己拼多套工具。",
+      "language": "Python",
+      "topics": [
+        "ai-gateway",
+        "observability",
+        "simulation"
+      ],
+      "total": 5939,
+      "url": "https://github.com/future-agi/future-agi"
+    },
     "genspark-ai/genoffice": {
       "at": "2026-12-10T14:58:23+00:00",
       "gained": 260,
@@ -1535,6 +1631,15 @@
       ],
       "total": 26851,
       "url": "https://github.com/google/skills"
+    },
+    "googlecolab/google-colab-cli": {
+      "at": "2026-12-26T06:53:49+00:00",
+      "gained": 91,
+      "intro": "谷歌官方的 Colab 命令行工具，用来和 Colab 运行时打交道。在终端里就能连接、管理远端运行时，把本地脚本和数据送上去跑，不用每次开浏览器点笔记本，适合自动化和反复跑实验。",
+      "language": "Python",
+      "topics": [],
+      "total": 5150,
+      "url": "https://github.com/googlecolab/google-colab-cli"
     },
     "greensock/GSAP": {
       "at": "2026-12-24T01:06:21+00:00",
@@ -2018,6 +2123,19 @@
       ],
       "total": 35216,
       "url": "https://github.com/mksglu/context-mode"
+    },
+    "mlflow/mlflow": {
+      "at": "2026-12-26T06:53:49+00:00",
+      "gained": 69,
+      "intro": "开源 AI 工程平台，既管模型也管 Agent 和 LLM 应用。团队用它记录实验、追踪调用、跑评估、盯线上效果，把调试和优化串成一条线；自建或云端都能跑，省得自己拼一堆监控脚本。",
+      "language": "Python",
+      "topics": [
+        "machine-learning",
+        "ai",
+        "mlflow"
+      ],
+      "total": 30400,
+      "url": "https://github.com/mlflow/mlflow"
     },
     "morluto/rea": {
       "at": "2026-12-18T01:09:17+00:00",
@@ -2816,6 +2934,7 @@
     "weekly": 430
   },
   "posted": {
+    "0x0funky/agent-sprite-forge": "2026-12-26T06:53:49+00:00",
     "1jehuang/jcode": "2026-12-21T01:05:56+00:00",
     "AgnesAI-Labs/agnes-harness": "2026-12-16T00:03:57+00:00",
     "AgriciDaniel/claude-seo": "2026-12-01T04:56:58+00:00",
@@ -2835,6 +2954,7 @@
     "Ebony-Vinyl/dsh-our-free-model": "2026-12-01T04:56:58+00:00",
     "Fission-AI/OpenSpec": "2026-12-03T01:13:26+00:00",
     "FlashML-org/FreeVideo": "2026-12-02T02:09:27+00:00",
+    "Gamer92000/echo-dot-assist": "2026-12-26T06:53:49+00:00",
     "Genymobile/scrcpy": "2026-12-15T07:20:12+00:00",
     "GeorgeXie2333/usque-app": "2026-12-11T01:08:49+00:00",
     "GoogleChrome/modern-web-guidance-src": "2026-11-30T06:13:55+00:00",
@@ -2909,10 +3029,13 @@
     "antirez/ds4": "2026-12-21T01:05:56+00:00",
     "antoniaci/blackbird": "2026-12-14T01:06:11+00:00",
     "apify/apify-mcp-server": "2026-12-11T01:08:49+00:00",
+    "apple-aiml-research/ml-sharp": "2026-12-26T06:53:49+00:00",
     "appwrite/appwrite": "2026-12-04T01:38:40+00:00",
     "aquasecurity/trivy": "2026-12-18T01:09:17+00:00",
     "arjun988/blender-skills": "2026-12-15T07:20:12+00:00",
+    "armanlife/arman-vpn-client": "2026-12-26T06:53:49+00:00",
     "ashishpatel26/500-AI-Agents-Projects": "2026-12-07T09:19:04+00:00",
+    "awslabs/aidlc-workflows": "2026-12-26T06:53:49+00:00",
     "ayghri/i-have-adhd": "2026-12-08T11:31:30+00:00",
     "backnotprop/plannotator": "2026-11-30T06:13:55+00:00",
     "beenuar/AiSOC": "2026-12-16T00:03:57+00:00",
@@ -2922,6 +3045,8 @@
     "browser-use/video-use": "2026-12-12T06:57:01+00:00",
     "cactus-compute/cactus": "2026-12-08T11:31:30+00:00",
     "cathrynlavery/diagram-design": "2026-11-30T05:48:31+00:00",
+    "ccch1mneyyy/dsh-Go": "2026-12-26T06:53:49+00:00",
+    "ccch1mneyyy/dsh-TUI": "2026-12-26T06:53:49+00:00",
     "cheaper-inference/OmniRoute": "2026-12-07T09:19:04+00:00",
     "clash-verge-rev/clash-verge-rev": "2026-12-18T01:09:17+00:00",
     "cloudflare/security-audit-skill": "2026-11-30T09:17:27+00:00",
@@ -2948,6 +3073,7 @@
     "figma/mcp-server-guide": "2026-12-07T09:19:04+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
     "forcedotcom/sf-skills": "2026-12-12T06:57:01+00:00",
+    "future-agi/future-agi": "2026-12-26T06:53:49+00:00",
     "genspark-ai/genoffice": "2026-12-10T14:58:23+00:00",
     "ggml-org/llama.cpp": "2026-12-06T06:01:41+00:00",
     "github/spec-kit": "2026-12-02T02:09:27+00:00",
@@ -2961,6 +3087,7 @@
     "google/GNM": "2026-12-21T01:05:56+00:00",
     "google/artemis": "2026-12-10T14:58:23+00:00",
     "google/skills": "2026-12-23T06:48:01+00:00",
+    "googlecolab/google-colab-cli": "2026-12-26T06:53:49+00:00",
     "greensock/GSAP": "2026-12-24T01:06:21+00:00",
     "hacksider/Deep-Live-Cam": "2026-12-23T06:48:01+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
@@ -3005,6 +3132,7 @@
     "mitmproxy/mitmproxy": "2026-12-25T01:05:51+00:00",
     "mjmirza/app-store-compliance": "2026-11-29T08:10:51+00:00",
     "mksglu/context-mode": "2026-12-09T12:16:20+00:00",
+    "mlflow/mlflow": "2026-12-26T06:53:49+00:00",
     "morluto/rea": "2026-12-18T01:09:17+00:00",
     "motion-canvas/motion-canvas": "2026-12-16T00:03:57+00:00",
     "motiondivision/motion": "2026-12-16T00:03:57+00:00",
