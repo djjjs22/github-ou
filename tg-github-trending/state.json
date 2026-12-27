@@ -96,6 +96,19 @@
       "total": 39240,
       "url": "https://github.com/BaaRai/ARTEX"
     },
+    "Bennettxai/FounderOS": {
+      "at": "2026-12-27T01:31:05+00:00",
+      "gained": 106,
+      "intro": "给单人公司用的开源经营控制台，把沟通、获客漏斗、社交发布、财务、AI 代理和知识图谱放进一个实时看板。由 AI 分担各部门的日常事务，适合独立创始人统一管理业务，省去在多个工具间切换和手工汇总数据。",
+      "language": "TypeScript",
+      "topics": [
+        "ai-agents",
+        "dashboard",
+        "founder-os"
+      ],
+      "total": 2427,
+      "url": "https://github.com/Bennettxai/FounderOS"
+    },
     "BerriAI/litellm": {
       "at": "2026-12-25T01:05:51+00:00",
       "gained": 75,
@@ -646,6 +659,19 @@
       "total": 7758,
       "url": "https://github.com/RinDig/icm-architect"
     },
+    "RxinnotRstar/Rxinns-video-museum": {
+      "at": "2026-12-27T01:31:05+00:00",
+      "gained": 930,
+      "intro": "一个收录奇怪视频的 JavaScript 小项目，把散落各处、画风清奇的视频链接集中整理成可浏览的页面。适合想找点猎奇内容消遣时翻一翻，省去在多个平台来回搜索和收藏的麻烦。",
+      "language": "JavaScript",
+      "topics": [
+        "bilibili",
+        "video",
+        "collection"
+      ],
+      "total": 6329,
+      "url": "https://github.com/RxinnotRstar/Rxinns-video-museum"
+    },
     "Shubhamsaboo/awesome-llm-apps": {
       "at": "2026-12-05T01:07:46+00:00",
       "gained": 143,
@@ -873,6 +899,15 @@
       "total": 315333,
       "url": "https://github.com/affaan-m/ECC"
     },
+    "agegr/pi-web": {
+      "at": "2026-12-27T01:31:05+00:00",
+      "gained": 157,
+      "intro": "为 pi 编程代理提供一个 Web 界面，在浏览器里发起任务、查看对话和代码改动，不用一直守在终端前。适合本地或服务器部署，方便远程访问和整理会话，省去在命令行里来回切换、复制输出的麻烦。",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 9314,
+      "url": "https://github.com/agegr/pi-web"
+    },
     "agentscope-ai/agentscope": {
       "at": "2026-12-02T02:09:27+00:00",
       "gained": 77,
@@ -925,6 +960,15 @@
       "topics": [],
       "total": 158792,
       "url": "https://github.com/anthropics/claude-code"
+    },
+    "anthropics/claude-code-action": {
+      "at": "2026-12-27T01:31:05+00:00",
+      "gained": 253,
+      "intro": "把 Claude Code 接进 GitHub Actions 的官方 Action。在 issue、PR 里 @claude 或配置触发条件，就能让它在 CI 中读代码、改文件、提 PR 或做评审；",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 11027,
+      "url": "https://github.com/anthropics/claude-code-action"
     },
     "anthropics/claude-plugins-official": {
       "at": "2026-12-16T00:03:57+00:00",
@@ -1619,6 +1663,19 @@
       "total": 18877,
       "url": "https://github.com/google/artemis"
     },
+    "google/or-tools": {
+      "at": "2026-12-27T01:31:05+00:00",
+      "gained": 207,
+      "intro": "Google 开源的运筹优化工具集，覆盖路径规划、排班调度、网络流和整数规划等常见问题。可在 C++、Python、Java、.NET 中建模并调用 CP-SAT、GLOP 等求解器，省去自己实现算法和求解器的时间。",
+      "language": "C++",
+      "topics": [
+        "combinatorial-optimization",
+        "linear-programming",
+        "operations-research"
+      ],
+      "total": 15331,
+      "url": "https://github.com/google/or-tools"
+    },
     "google/skills": {
       "at": "2026-12-23T06:48:01+00:00",
       "gained": 117,
@@ -2046,6 +2103,15 @@
       "total": 339543,
       "url": "https://github.com/mattpocock/skills"
     },
+    "mattprusak/autoresearch-genealogy": {
+      "at": "2026-12-27T01:31:05+00:00",
+      "gained": 51,
+      "intro": "面向家谱与族谱研究的 Claude Code 工具包，提供结构化提示词、资料库模板和档案馆检索指南。把零散线索、人物关系和来源引用整理成可复用的研究笔记，让 AI 协助梳理与核对，省去手工搭资料体系和反复写提示的功夫。",
+      "language": "Python",
+      "topics": [],
+      "total": 1695,
+      "url": "https://github.com/mattprusak/autoresearch-genealogy"
+    },
     "michael-denyer/pstack-claude": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 51,
@@ -2071,6 +2137,19 @@
       ],
       "total": 9218,
       "url": "https://github.com/microsoft/TokenEconomizer"
+    },
+    "microsoft/graphrag": {
+      "at": "2026-12-27T01:31:05+00:00",
+      "gained": 239,
+      "intro": "微软开源的图增强检索方案：先从文本中抽取实体和关系构建知识图谱，再结合社区摘要做检索与问答，适合处理需要跨文档汇总的问题。以模块化 Python 流水线提供，省去自己搭图构建、索引和查询流程。",
+      "language": "Python",
+      "topics": [
+        "graphrag",
+        "rag",
+        "llm"
+      ],
+      "total": 37502,
+      "url": "https://github.com/microsoft/graphrag"
     },
     "microsoft/markitdown": {
       "at": "2026-12-01T07:17:17+00:00",
@@ -2333,6 +2412,19 @@
       "total": 395754,
       "url": "https://github.com/openclaw/openclaw"
     },
+    "opendatalab/MinerU": {
+      "at": "2026-12-27T01:31:05+00:00",
+      "gained": 71,
+      "intro": "把 PDF、Word 等复杂文档转成适合大模型使用的 Markdown 或 JSON，保留标题、表格、公式和版面结构。提供命令行与 Python 接口，可批量处理并接入 RAG/Agent 流程，省去自己写解析、OCR…",
+      "language": "Python",
+      "topics": [
+        "extract-data",
+        "layout-analysis",
+        "ocr"
+      ],
+      "total": 86346,
+      "url": "https://github.com/opendatalab/MinerU"
+    },
     "openhackai/OpenHack": {
       "at": "2026-12-21T01:05:56+00:00",
       "gained": 511,
@@ -2527,6 +2619,19 @@
       ],
       "total": 5712,
       "url": "https://github.com/scenario-labs/skills"
+    },
+    "sergebulaev/linkedin-skills": {
+      "at": "2026-12-27T01:31:05+00:00",
+      "gained": 71,
+      "intro": "给 Claude Code 和 Codex 用的 12 个 LinkedIn 技能，帮你写出更像真人写的帖子、留下容易被注意的评论、分析信息流并安排发布节奏。",
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "ai-content",
+        "ai-marketing"
+      ],
+      "total": 7300,
+      "url": "https://github.com/sergebulaev/linkedin-skills"
     },
     "shanraisshan/claude-code-best-practice": {
       "at": "2026-12-17T01:09:56+00:00",
@@ -2902,6 +3007,19 @@
       "total": 29911,
       "url": "https://github.com/yikart/AiToEarn"
     },
+    "yushui2022/Moltskin-Browser": {
+      "at": "2026-12-27T01:31:05+00:00",
+      "gained": 370,
+      "intro": "基于修改版 Chromium 的开源防关联指纹浏览器，为每个账号提供隔离环境和独立代理，并内置供 Claude、GPT/Codex 等 AI 代理调用的本地运行时。",
+      "language": "Python",
+      "topics": [
+        "ai-agent",
+        "fingerprint-browser",
+        "anti-detect-browser"
+      ],
+      "total": 844,
+      "url": "https://github.com/yushui2022/Moltskin-Browser"
+    },
     "zed-industries/gpui": {
       "at": "2026-12-10T14:58:23+00:00",
       "gained": 918,
@@ -2943,6 +3061,7 @@
     "Anjok07/ultimatevocalremovergui": "2026-12-14T01:06:11+00:00",
     "ArnasDon/wacrm": "2026-12-06T06:01:41+00:00",
     "BaaRai/ARTEX": "2026-12-13T01:08:26+00:00",
+    "Bennettxai/FounderOS": "2026-12-27T01:31:05+00:00",
     "BerriAI/litellm": "2026-12-25T01:05:51+00:00",
     "BitterSecurity/Decepticon": "2026-12-07T09:19:04+00:00",
     "ChromeDevTools/chrome-devtools-mcp": "2026-11-30T06:13:55+00:00",
@@ -2994,6 +3113,7 @@
     "PurpleDoubleD/locally-uncensored": "2026-12-07T09:19:04+00:00",
     "QwenLM/Qwen3-TTS": "2026-12-23T06:48:01+00:00",
     "RinDig/icm-architect": "2026-12-07T09:19:04+00:00",
+    "RxinnotRstar/Rxinns-video-museum": "2026-12-27T01:31:05+00:00",
     "Shubhamsaboo/awesome-llm-apps": "2026-12-05T01:07:46+00:00",
     "SnailSploit/Claude-Red": "2026-12-21T01:05:56+00:00",
     "THU-MAIC/OpenMAIC": "2026-12-11T01:08:49+00:00",
@@ -3015,12 +3135,14 @@
     "addyosmani/agent-skills": "2026-12-11T01:08:49+00:00",
     "affaan-m/ECC": "2026-12-03T01:13:26+00:00",
     "ag-ui-protocol/ag-ui": "2026-11-30T06:13:55+00:00",
+    "agegr/pi-web": "2026-12-27T01:31:05+00:00",
     "agentscope-ai/agentscope": "2026-12-02T02:09:27+00:00",
     "ahmedkhaleel2004/gitdiagram": "2026-12-09T12:16:20+00:00",
     "alibaba/open-code-review": "2026-11-30T06:13:55+00:00",
     "andrewyng/openworker": "2026-12-05T01:07:46+00:00",
     "anomalyco/opencode": "2026-12-03T01:13:26+00:00",
     "anthropics/claude-code": "2026-12-10T14:58:23+00:00",
+    "anthropics/claude-code-action": "2026-12-27T01:31:05+00:00",
     "anthropics/claude-plugins-official": "2026-12-16T00:03:57+00:00",
     "anthropics/claude-quickstarts": "2026-12-10T14:58:23+00:00",
     "anthropics/knowledge-work-plugins": "2026-12-17T01:09:56+00:00",
@@ -3086,6 +3208,7 @@
     "google-research/timesfm": "2026-12-14T01:06:11+00:00",
     "google/GNM": "2026-12-21T01:05:56+00:00",
     "google/artemis": "2026-12-10T14:58:23+00:00",
+    "google/or-tools": "2026-12-27T01:31:05+00:00",
     "google/skills": "2026-12-23T06:48:01+00:00",
     "googlecolab/google-colab-cli": "2026-12-26T06:53:49+00:00",
     "greensock/GSAP": "2026-12-24T01:06:21+00:00",
@@ -3124,9 +3247,11 @@
     "makecindy/cindy": "2026-12-25T01:05:51+00:00",
     "martin-olivier/airgorah": "2026-12-11T01:08:49+00:00",
     "mattpocock/skills": "2026-12-05T01:07:46+00:00",
+    "mattprusak/autoresearch-genealogy": "2026-12-27T01:31:05+00:00",
     "meta/astryx": "2026-11-30T06:13:55+00:00",
     "michael-denyer/pstack-claude": "2026-12-03T01:13:26+00:00",
     "microsoft/TokenEconomizer": "2026-12-15T07:20:12+00:00",
+    "microsoft/graphrag": "2026-12-27T01:31:05+00:00",
     "microsoft/markitdown": "2026-12-01T07:17:17+00:00",
     "milind-soni/OpenMausBot": "2026-11-30T09:17:27+00:00",
     "mitmproxy/mitmproxy": "2026-12-25T01:05:51+00:00",
@@ -3153,6 +3278,7 @@
     "openai/plugins": "2026-12-16T00:03:57+00:00",
     "openai/skills": "2026-12-14T01:06:11+00:00",
     "openclaw/openclaw": "2026-12-07T09:19:04+00:00",
+    "opendatalab/MinerU": "2026-12-27T01:31:05+00:00",
     "openhackai/OpenHack": "2026-12-21T01:05:56+00:00",
     "openvinotoolkit/openvino": "2026-11-30T05:48:31+00:00",
     "p-e-w/heretic": "2026-12-02T02:09:27+00:00",
@@ -3171,6 +3297,7 @@
     "ruvnet/RuView": "2026-12-24T01:06:21+00:00",
     "ruvnet/ruflo": "2026-12-08T11:31:30+00:00",
     "scenario-labs/skills": "2026-12-22T01:50:10+00:00",
+    "sergebulaev/linkedin-skills": "2026-12-27T01:31:05+00:00",
     "shanraisshan/claude-code-best-practice": "2026-12-17T01:09:56+00:00",
     "sherlock-project/sherlock": "2026-12-01T04:56:58+00:00",
     "shiyu-coder/Kronos": "2026-12-14T01:06:11+00:00",
@@ -3207,6 +3334,7 @@
     "xtool-org/xtool": "2026-12-12T06:57:01+00:00",
     "yetone/magpie": "2026-12-01T04:56:58+00:00",
     "yikart/AiToEarn": "2026-12-18T01:09:17+00:00",
+    "yushui2022/Moltskin-Browser": "2026-12-27T01:31:05+00:00",
     "zed-industries/gpui": "2026-12-10T14:58:23+00:00",
     "zeux/meshoptimizer": "2026-12-08T11:31:30+00:00",
     "zhouxiaoka/autoclip": "2026-11-29T08:10:51+00:00"
