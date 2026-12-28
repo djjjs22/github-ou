@@ -187,6 +187,19 @@
       "total": 109098,
       "url": "https://github.com/D4Vinci/Scrapling"
     },
+    "DenisSergeevitch/ex-ussr-kinship-research": {
+      "at": "2026-12-28T07:37:39+00:00",
+      "gained": 88,
+      "intro": "面向 AI agent 的前苏联家谱研究技能包，覆盖教会簿、民事、军队、流放和镇压档案等来源，回答用你的语言。让 Codex 或 Claude Code 帮你检索、交叉验证并给出带出处的结论，省了翻俄文档案和比对记录的时…",
+      "language": "Python",
+      "topics": [
+        "agent-skills",
+        "archives",
+        "claude-code"
+      ],
+      "total": 3655,
+      "url": "https://github.com/DenisSergeevitch/ex-ussr-kinship-research"
+    },
     "DietrichGebert/ponytail": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 772,
@@ -316,6 +329,19 @@
       ],
       "total": 1262,
       "url": "https://github.com/Hao0321/Editkin"
+    },
+    "HeyPuter/everything": {
+      "at": "2026-12-28T07:37:39+00:00",
+      "gained": 1529,
+      "intro": "Puter 发起的一个激进项目：把世界上常用的软件从零重写并开源，全部放在同一个仓库里。想参与的人可以按模块贡献代码，也能直接部署来替代商业 SaaS。目前仍在早期，适合关注开源替代方案的人围观或加入。",
+      "language": "JavaScript",
+      "topics": [
+        "adobe",
+        "office",
+        "photoshop"
+      ],
+      "total": 15340,
+      "url": "https://github.com/HeyPuter/everything"
     },
     "HiveForensics-AI/knolo-core": {
       "at": "2026-12-21T01:05:56+00:00",
@@ -553,6 +579,19 @@
       "total": 4322,
       "url": "https://github.com/NVIDIA/physicsnemo"
     },
+    "NVIDIA/warp": {
+      "at": "2026-12-28T07:37:39+00:00",
+      "gained": 230,
+      "intro": "NVIDIA 出品的 Python 框架，用来写 GPU 加速的物理仿真、机器人和机器学习程序。用 Python 写计算内核就能编译到 GPU 上运行，不必手写 CUDA，适合仿真、接触力学和强化学习等场景。",
+      "language": "Python",
+      "topics": [
+        "differentiable-programming",
+        "python",
+        "gpu-acceleration"
+      ],
+      "total": 8338,
+      "url": "https://github.com/NVIDIA/warp"
+    },
     "NYLLON-SOFTWARE/SignuDoc": {
       "at": "2026-12-03T01:13:26+00:00",
       "gained": 53,
@@ -605,6 +644,19 @@
       ],
       "total": 44615,
       "url": "https://github.com/OpenBMB/VoxCPM"
+    },
+    "Panniantong/Agent-Reach": {
+      "at": "2026-12-28T07:37:39+00:00",
+      "gained": 1913,
+      "intro": "一个命令行工具，让 AI 智能体能读取和搜索 Twitter、Reddit、YouTube、GitHub、B 站、小红书等平台的公开内容。",
+      "language": "Python",
+      "topics": [
+        "agent-infrastructure",
+        "ai-agent",
+        "ai-search"
+      ],
+      "total": 127536,
+      "url": "https://github.com/Panniantong/Agent-Reach"
     },
     "PathOfBuildingCommunity/PathOfBuilding-PoE2": {
       "at": "2026-12-13T01:08:26+00:00",
@@ -942,6 +994,19 @@
       "topics": [],
       "total": 20418,
       "url": "https://github.com/andrewyng/openworker"
+    },
+    "anhao/ai-pose-gallery-zh": {
+      "at": "2026-12-28T07:37:39+00:00",
+      "gained": 492,
+      "intro": "一个开源的 AI 角色参考工作台和 ComfyUI 插件，内含 1000 份原创角色设定图（三视图、服装拆解）、姿势深度图和头像素材，可以直接输入给 GPT Image、Gemini 等模型生成图片。",
+      "language": "TypeScript",
+      "topics": [
+        "ai-art",
+        "chinese",
+        "cloudflare-pages"
+      ],
+      "total": 12307,
+      "url": "https://github.com/anhao/ai-pose-gallery-zh"
     },
     "anomalyco/opencode": {
       "at": "2026-12-03T01:13:26+00:00",
@@ -1491,6 +1556,19 @@
       "total": 181118,
       "url": "https://github.com/f/prompts.chat"
     },
+    "fastapi/fastapi": {
+      "at": "2026-12-28T07:37:39+00:00",
+      "gained": 65,
+      "intro": "Python 的现代 Web 框架，用类型注解定义接口，自动生成文档和请求校验。写法接近 Flask 但原生支持异步，性能接近 Node 和 Go，很多团队拿它直接上线 AI 服务和内部 API，省了写样板代码和调试参数…",
+      "language": "Python",
+      "topics": [
+        "python",
+        "json",
+        "openapi"
+      ],
+      "total": 105816,
+      "url": "https://github.com/fastapi/fastapi"
+    },
     "fastrepl/anarlog": {
       "at": "2026-12-21T01:05:56+00:00",
       "gained": 533,
@@ -1584,6 +1662,19 @@
       ],
       "total": 40975,
       "url": "https://github.com/gofiber/fiber"
+    },
+    "goldmansachs/gs-quant": {
+      "at": "2026-12-28T07:37:39+00:00",
+      "gained": 156,
+      "intro": "高盛开源的 Python 量化金融工具包，提供证券定价、风险指标、回测和日期处理等常用功能模块。做研究或搭建投资策略时可以直接调用，不用自己从头实现一堆金融公式，也能对接高盛的数据和交易系统。",
+      "language": "Python",
+      "topics": [
+        "gs-quant",
+        "goldman-sachs",
+        "risk-management"
+      ],
+      "total": 15203,
+      "url": "https://github.com/goldmansachs/gs-quant"
     },
     "google-gemini/demolab": {
       "at": "2026-12-25T01:05:51+00:00",
@@ -2037,6 +2128,19 @@
       "total": 22252,
       "url": "https://github.com/longbridge/gpui-kit"
     },
+    "lusor-ai/lusor": {
+      "at": "2026-12-28T07:37:39+00:00",
+      "gained": 58,
+      "intro": "让 AI 智能体真正跑到手机上：在云端批量部署真实的 iPhone 和 Android 设备，并提供 TypeScript 接口供 agent 操作。",
+      "language": "TypeScript",
+      "topics": [
+        "android",
+        "android-automation",
+        "ios-automation"
+      ],
+      "total": 2050,
+      "url": "https://github.com/lusor-ai/lusor"
+    },
     "maboloshi/github-chinese": {
       "at": "2026-12-17T01:09:56+00:00",
       "gained": 148,
@@ -2137,6 +2241,19 @@
       ],
       "total": 9218,
       "url": "https://github.com/microsoft/TokenEconomizer"
+    },
+    "microsoft/agent-lightning": {
+      "at": "2026-12-28T07:37:39+00:00",
+      "gained": 68,
+      "intro": "微软开源的 AI agent 训练框架。已有的 agent（比如基于 LangChain、AutoGen 的工作流）几乎不用改代码就能接入训练循环，靠强化学习或偏好优化让模型从执行结果里学习，省了搭建 rollout 和…",
+      "language": "Python",
+      "topics": [
+        "agent",
+        "agentic-ai",
+        "llm"
+      ],
+      "total": 19358,
+      "url": "https://github.com/microsoft/agent-lightning"
     },
     "microsoft/graphrag": {
       "at": "2026-12-27T01:31:05+00:00",
@@ -2398,6 +2515,15 @@
       "topics": [],
       "total": 29594,
       "url": "https://github.com/openai/skills"
+    },
+    "openai/whisper": {
+      "at": "2026-12-28T07:37:39+00:00",
+      "gained": 204,
+      "intro": "OpenAI 开源的语音识别模型与工具：输入音频或视频，直接输出带时间戳的文字，支持多语言识别和翻译。用 Python 写几行代码就能在本地运行，中文效果也够用，省了自己标注数据、从头训练模型的开销。",
+      "language": "Python",
+      "topics": [],
+      "total": 116532,
+      "url": "https://github.com/openai/whisper"
     },
     "openclaw/openclaw": {
       "at": "2026-12-07T09:19:04+00:00",
@@ -3069,6 +3195,7 @@
     "ComposioHQ/awesome-claude-skills": "2026-12-12T06:57:01+00:00",
     "CopilotKit/OpenBot": "2026-12-13T01:08:26+00:00",
     "D4Vinci/Scrapling": "2026-12-12T06:57:01+00:00",
+    "DenisSergeevitch/ex-ussr-kinship-research": "2026-12-28T07:37:39+00:00",
     "DietrichGebert/ponytail": "2026-12-03T01:13:26+00:00",
     "Ebony-Vinyl/dsh-our-free-model": "2026-12-01T04:56:58+00:00",
     "Fission-AI/OpenSpec": "2026-12-03T01:13:26+00:00",
@@ -3083,6 +3210,7 @@
     "HKUDS/Vibe-Trading": "2026-12-22T01:50:10+00:00",
     "HaD0Yun/CozyClay": "2026-12-16T00:03:57+00:00",
     "Hao0321/Editkin": "2026-12-07T09:19:04+00:00",
+    "HeyPuter/everything": "2026-12-28T07:37:39+00:00",
     "HiveForensics-AI/knolo-core": "2026-12-21T01:05:56+00:00",
     "HuskerMinion/techo5": "2026-12-22T01:50:10+00:00",
     "Imbad0202/academic-research-skills": "2026-12-01T07:17:17+00:00",
@@ -3103,11 +3231,13 @@
     "NVIDIA/NOCA": "2026-12-22T01:50:10+00:00",
     "NVIDIA/garak": "2026-12-22T01:50:10+00:00",
     "NVIDIA/physicsnemo": "2026-12-21T01:05:56+00:00",
+    "NVIDIA/warp": "2026-12-28T07:37:39+00:00",
     "NYLLON-SOFTWARE/SignuDoc": "2026-12-03T01:13:26+00:00",
     "Niko1221/Strata": "2026-12-06T06:01:41+00:00",
     "NousResearch/hermes-agent": "2026-12-10T14:58:23+00:00",
     "Nutlope/hallmark": "2026-11-30T09:17:27+00:00",
     "OpenBMB/VoxCPM": "2026-12-25T01:05:51+00:00",
+    "Panniantong/Agent-Reach": "2026-12-28T07:37:39+00:00",
     "PathOfBuildingCommunity/PathOfBuilding-PoE2": "2026-12-13T01:08:26+00:00",
     "Prism-Shadow/penguin-harness": "2026-12-13T01:08:26+00:00",
     "PurpleDoubleD/locally-uncensored": "2026-12-07T09:19:04+00:00",
@@ -3140,6 +3270,7 @@
     "ahmedkhaleel2004/gitdiagram": "2026-12-09T12:16:20+00:00",
     "alibaba/open-code-review": "2026-11-30T06:13:55+00:00",
     "andrewyng/openworker": "2026-12-05T01:07:46+00:00",
+    "anhao/ai-pose-gallery-zh": "2026-12-28T07:37:39+00:00",
     "anomalyco/opencode": "2026-12-03T01:13:26+00:00",
     "anthropics/claude-code": "2026-12-10T14:58:23+00:00",
     "anthropics/claude-code-action": "2026-12-27T01:31:05+00:00",
@@ -3191,6 +3322,7 @@
     "elie222/rakazo": "2026-12-23T06:48:01+00:00",
     "ethanplusai/sellbird": "2026-12-05T01:07:46+00:00",
     "f/prompts.chat": "2026-12-25T01:05:51+00:00",
+    "fastapi/fastapi": "2026-12-28T07:37:39+00:00",
     "fastrepl/anarlog": "2026-12-21T01:05:56+00:00",
     "figma/mcp-server-guide": "2026-12-07T09:19:04+00:00",
     "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
@@ -3200,6 +3332,7 @@
     "ggml-org/llama.cpp": "2026-12-06T06:01:41+00:00",
     "github/spec-kit": "2026-12-02T02:09:27+00:00",
     "gofiber/fiber": "2026-12-18T01:09:17+00:00",
+    "goldmansachs/gs-quant": "2026-12-28T07:37:39+00:00",
     "google-gemini/demolab": "2026-12-25T01:05:51+00:00",
     "google-gemini/gemini-skills": "2026-12-18T01:09:17+00:00",
     "google-labs-code/stitch-skills": "2026-11-29T08:10:51+00:00",
@@ -3241,6 +3374,7 @@
     "lbjlaq/Antigravity-Manager": "2026-12-04T01:38:40+00:00",
     "lcy362/agnes-video-generator": "2026-12-22T01:50:10+00:00",
     "longbridge/gpui-kit": "2026-12-11T01:08:49+00:00",
+    "lusor-ai/lusor": "2026-12-28T07:37:39+00:00",
     "maboloshi/github-chinese": "2026-12-17T01:09:56+00:00",
     "magnitudedev/magnitude": "2026-12-08T11:31:30+00:00",
     "majidmanzarpour/threejs-game-skills": "2026-12-10T14:58:23+00:00",
@@ -3251,6 +3385,7 @@
     "meta/astryx": "2026-11-30T06:13:55+00:00",
     "michael-denyer/pstack-claude": "2026-12-03T01:13:26+00:00",
     "microsoft/TokenEconomizer": "2026-12-15T07:20:12+00:00",
+    "microsoft/agent-lightning": "2026-12-28T07:37:39+00:00",
     "microsoft/graphrag": "2026-12-27T01:31:05+00:00",
     "microsoft/markitdown": "2026-12-01T07:17:17+00:00",
     "milind-soni/OpenMausBot": "2026-11-30T09:17:27+00:00",
@@ -3277,6 +3412,7 @@
     "openai/openai-cookbook": "2026-12-15T07:20:12+00:00",
     "openai/plugins": "2026-12-16T00:03:57+00:00",
     "openai/skills": "2026-12-14T01:06:11+00:00",
+    "openai/whisper": "2026-12-28T07:37:39+00:00",
     "openclaw/openclaw": "2026-12-07T09:19:04+00:00",
     "opendatalab/MinerU": "2026-12-27T01:31:05+00:00",
     "openhackai/OpenHack": "2026-12-21T01:05:56+00:00",
