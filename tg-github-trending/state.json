@@ -447,15 +447,6 @@
       "total": 31361,
       "url": "https://github.com/Infisical/infisical"
     },
-    "Jakeschincariol/instagram-agent-skill": {
-      "at": "2026-11-30T09:17:27+00:00",
-      "gained": 6697,
-      "intro": "",
-      "language": "Python",
-      "topics": [],
-      "total": 10507,
-      "url": "https://github.com/Jakeschincariol/instagram-agent-skill"
-    },
     "Jakeschincariol/youtube-agent-skill": {
       "at": "2026-12-15T07:20:12+00:00",
       "gained": 175,
@@ -674,15 +665,6 @@
       ],
       "total": 269974,
       "url": "https://github.com/NousResearch/hermes-agent"
-    },
-    "Nutlope/hallmark": {
-      "at": "2026-11-30T09:17:27+00:00",
-      "gained": 21544,
-      "intro": "",
-      "language": "CSS",
-      "topics": [],
-      "total": 63232,
-      "url": "https://github.com/Nutlope/hallmark"
     },
     "OpenBMB/VoxCPM": {
       "at": "2026-12-25T01:05:51+00:00",
@@ -1140,17 +1122,6 @@
       "total": 8367,
       "url": "https://github.com/anthropics/sandbox-runtime"
     },
-    "anthropics/skills": {
-      "at": "2026-11-30T09:17:27+00:00",
-      "gained": 18120,
-      "intro": "用于存放智能体技能的公开仓库",
-      "language": "Python",
-      "topics": [
-        "agent-skills"
-      ],
-      "total": 202511,
-      "url": "https://github.com/anthropics/skills"
-    },
     "antirez/ds4": {
       "at": "2026-12-21T01:05:56+00:00",
       "gained": 202,
@@ -1407,15 +1378,6 @@
       "total": 165442,
       "url": "https://github.com/clash-verge-rev/clash-verge-rev"
     },
-    "cloudflare/security-audit-skill": {
-      "at": "2026-11-30T09:17:27+00:00",
-      "gained": 27928,
-      "intro": "多阶段安全审计的编码智能体技能，产出可独立验证的机器可读结果",
-      "language": "JavaScript",
-      "topics": [],
-      "total": 80277,
-      "url": "https://github.com/cloudflare/security-audit-skill"
-    },
     "colbymchenry/codegraph": {
       "at": "2026-12-02T02:09:27+00:00",
       "gained": 104,
@@ -1463,6 +1425,15 @@
       ],
       "total": 6825,
       "url": "https://github.com/crmne/zapfast"
+    },
+    "cursor/plugins": {
+      "at": "2026-12-30T11:40:06+00:00",
+      "gained": 2631,
+      "intro": "Cursor 官方维护的插件规范与示例仓库。想给 Cursor 写扩展、或者想搞清楚它的插件体系怎么设计，可以从这里的接口定义和官方插件读起，比自己翻源码快得多，也更容易对齐官方推荐的写法。",
+      "language": "TypeScript",
+      "topics": [],
+      "total": 31553,
+      "url": "https://github.com/cursor/plugins"
     },
     "danieldaeschle/rusty-teams": {
       "at": "2026-12-16T00:03:57+00:00",
@@ -1528,19 +1499,6 @@
       ],
       "total": 39359,
       "url": "https://github.com/directus/directus"
-    },
-    "dream-num/univer": {
-      "at": "2026-11-30T09:17:27+00:00",
-      "gained": 1068,
-      "intro": "",
-      "language": "TypeScript",
-      "topics": [
-        "excel",
-        "spreadsheet",
-        "xlsx"
-      ],
-      "total": 32195,
-      "url": "https://github.com/dream-num/univer"
     },
     "earendil-works/pi": {
       "at": "2026-12-03T01:13:26+00:00",
@@ -1668,6 +1626,19 @@
       "topics": [],
       "total": 2484,
       "url": "https://github.com/figma/mcp-server-guide"
+    },
+    "firecrawl/firecrawl": {
+      "at": "2026-12-30T11:40:06+00:00",
+      "gained": 504,
+      "intro": "把网页变成 Agent 能直接使用的结构化数据。Firecrawl 用一套统一 API 负责搜索、抓取和解析，并接入五百多个数据源，交给模型的是干净内容而不是原始 HTML。",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "crawler",
+        "markdown"
+      ],
+      "total": 225753,
+      "url": "https://github.com/firecrawl/firecrawl"
     },
     "flectar/mail": {
       "at": "2026-12-29T07:52:16+00:00",
@@ -2098,19 +2069,6 @@
       "total": 18442,
       "url": "https://github.com/k2-fsa/OmniVoice"
     },
-    "kajisho5/ffmpeg-skill": {
-      "at": "2026-11-30T09:17:27+00:00",
-      "gained": 3016,
-      "intro": "",
-      "language": "Python",
-      "topics": [
-        "audio-processing",
-        "captions",
-        "ffmpeg"
-      ],
-      "total": 12816,
-      "url": "https://github.com/kajisho5/ffmpeg-skill"
-    },
     "kalil0321/reverse-api-engineer": {
       "at": "2026-12-22T01:50:10+00:00",
       "gained": 341,
@@ -2420,19 +2378,6 @@
       "total": 199198,
       "url": "https://github.com/microsoft/markitdown"
     },
-    "milind-soni/OpenMausBot": {
-      "at": "2026-11-30T09:17:27+00:00",
-      "gained": 22104,
-      "intro": "",
-      "language": "TypeScript",
-      "topics": [
-        "ai-agents",
-        "claude-code",
-        "codex"
-      ],
-      "total": 29194,
-      "url": "https://github.com/milind-soni/OpenMausBot"
-    },
     "mitmproxy/mitmproxy": {
       "at": "2026-12-25T01:05:51+00:00",
       "gained": 93,
@@ -2585,18 +2530,18 @@
       "total": 123672,
       "url": "https://github.com/nodejs/node"
     },
-    "obsidianmd/obsidian-skills": {
-      "at": "2026-11-30T09:17:27+00:00",
-      "gained": 1465,
-      "intro": "",
+    "obra/superpowers": {
+      "at": "2026-12-30T11:40:06+00:00",
+      "gained": 584,
+      "intro": "一套给 AI 编程代理用的技能框架和开发方法论。装上之后，Agent 会按固定流程拆任务、写测试、做代码评审，而不是每次即兴发挥。适合想把 AI 写代码变成稳定流水线的个人和团队，减少反复返工。",
       "language": "Shell",
       "topics": [
-        "claude",
-        "codex",
-        "obsidian"
+        "ai",
+        "brainstorming",
+        "coding"
       ],
-      "total": 55170,
-      "url": "https://github.com/obsidianmd/obsidian-skills"
+      "total": 345806,
+      "url": "https://github.com/obra/superpowers"
     },
     "ocsjs/ocsjs": {
       "at": "2026-12-16T00:03:57+00:00",
@@ -2741,19 +2686,6 @@
       ],
       "total": 6583,
       "url": "https://github.com/phone-harness/phone-harness"
-    },
-    "pingdotgg/t3code": {
-      "at": "2026-11-30T09:17:27+00:00",
-      "gained": 52556,
-      "intro": "",
-      "language": "TypeScript",
-      "topics": [
-        "agent-orchestration",
-        "agents",
-        "ai"
-      ],
-      "total": 84409,
-      "url": "https://github.com/pingdotgg/t3code"
     },
     "promptfoo/promptfoo": {
       "at": "2026-12-17T01:09:56+00:00",
@@ -3045,19 +2977,6 @@
       "topics": [],
       "total": 70207,
       "url": "https://github.com/tashfeenahmed/freellmapi"
-    },
-    "thedotmack/claude-mem": {
-      "at": "2026-11-30T09:17:27+00:00",
-      "gained": 16982,
-      "intro": "它让 AI 助手记住上次会话做过的事，并在下次自动补上相关背景，避免每次重新交代上下文。",
-      "language": "TypeScript",
-      "topics": [
-        "ai",
-        "ai-agents",
-        "ai-memory"
-      ],
-      "total": 120736,
-      "url": "https://github.com/thedotmack/claude-mem"
     },
     "thesysdev/openui": {
       "at": "2026-12-05T01:07:46+00:00",
@@ -3469,7 +3388,7 @@
     "commaai/openpilot": "2026-12-17T01:09:56+00:00",
     "coreyhaines31/marketingskills": "2026-12-24T01:06:21+00:00",
     "crmne/zapfast": "2026-12-29T07:52:16+00:00",
-    "cursor/plugins": "2026-11-30T05:48:31+00:00",
+    "cursor/plugins": "2026-12-30T11:40:06+00:00",
     "danieldaeschle/rusty-teams": "2026-12-16T00:03:57+00:00",
     "datawhalechina/hello-agents": "2026-12-09T12:16:20+00:00",
     "debpalash/VoiceStudio": "2026-12-06T06:01:41+00:00",
@@ -3488,7 +3407,7 @@
     "fastapi/fastapi": "2026-12-28T07:37:39+00:00",
     "fastrepl/anarlog": "2026-12-21T01:05:56+00:00",
     "figma/mcp-server-guide": "2026-12-07T09:19:04+00:00",
-    "firecrawl/firecrawl": "2026-11-30T05:48:31+00:00",
+    "firecrawl/firecrawl": "2026-12-30T11:40:06+00:00",
     "flectar/mail": "2026-12-29T07:52:16+00:00",
     "forcedotcom/sf-skills": "2026-12-12T06:57:01+00:00",
     "future-agi/future-agi": "2026-12-26T06:53:49+00:00",
@@ -3573,7 +3492,7 @@
     "nginx/nginx": "2026-11-30T05:48:31+00:00",
     "nightly-labs/openbot": "2026-12-11T01:08:49+00:00",
     "nodejs/node": "2026-12-08T11:31:30+00:00",
-    "obra/superpowers": "2026-11-30T05:48:31+00:00",
+    "obra/superpowers": "2026-12-30T11:40:06+00:00",
     "obsidianmd/obsidian-skills": "2026-11-30T09:17:27+00:00",
     "ocsjs/ocsjs": "2026-12-16T00:03:57+00:00",
     "onlook-dev/onlook": "2026-12-24T01:06:21+00:00",
