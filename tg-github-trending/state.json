@@ -135,6 +135,19 @@
       "total": 8119,
       "url": "https://github.com/BitterSecurity/Decepticon"
     },
+    "BytePioneer-AI/codex-host": {
+      "at": "2026-12-30T07:37:50+00:00",
+      "gained": 77,
+      "intro": "Codex-grade GUI for multi-agent coding — seamless cross-harness delegation, multi-agent group chats, and cross…",
+      "language": "TypeScript",
+      "topics": [
+        "claude-code",
+        "codex",
+        "codex-desktop"
+      ],
+      "total": 4686,
+      "url": "https://github.com/BytePioneer-AI/codex-host"
+    },
     "CodeWithCJ/SparkyFitness": {
       "at": "2026-12-18T01:09:17+00:00",
       "gained": 151,
@@ -238,6 +251,19 @@
       ],
       "total": 203669,
       "url": "https://github.com/DietrichGebert/ponytail"
+    },
+    "EthanYoQ/Pagekin": {
+      "at": "2026-12-30T07:37:50+00:00",
+      "gained": 128,
+      "intro": "书童 Pagekin，免费 AI 小说写作软件，适合长篇小说和网文写作。Free, open-source AI novel writing software for Windows and macOS.",
+      "language": "TypeScript",
+      "topics": [
+        "ai-writing",
+        "electron",
+        "fiction-writing"
+      ],
+      "total": 3984,
+      "url": "https://github.com/EthanYoQ/Pagekin"
     },
     "Fission-AI/OpenSpec": {
       "at": "2026-12-03T01:13:26+00:00",
@@ -2103,6 +2129,19 @@
       "total": 101449,
       "url": "https://github.com/karpathy/autoresearch"
     },
+    "kingcharleslzy-ai/dsh-purge": {
+      "at": "2026-12-30T07:37:50+00:00",
+      "gained": 331,
+      "intro": "dsh-purge Community · DeepSeek Harness 社区维护版：宿主兼容、状态诊断、提示词管理、更新与本机备份回滚。基于小杨 / YuJunZhiXue 的 dsh-purge。",
+      "language": "JavaScript",
+      "topics": [
+        "agent-tools",
+        "backup",
+        "deepseek"
+      ],
+      "total": 23195,
+      "url": "https://github.com/kingcharleslzy-ai/dsh-purge"
+    },
     "koala73/worldmonitor": {
       "at": "2026-12-10T14:58:23+00:00",
       "gained": 104,
@@ -3308,6 +3347,7 @@
     "Bennettxai/FounderOS": "2026-12-27T01:31:05+00:00",
     "BerriAI/litellm": "2026-12-25T01:05:51+00:00",
     "BitterSecurity/Decepticon": "2026-12-07T09:19:04+00:00",
+    "BytePioneer-AI/codex-host": "2026-12-30T07:37:50+00:00",
     "ChromeDevTools/chrome-devtools-mcp": "2026-11-30T06:13:55+00:00",
     "CodeWithCJ/SparkyFitness": "2026-12-18T01:09:17+00:00",
     "Companion-Inc/feynman": "2026-12-29T07:52:16+00:00",
@@ -3318,6 +3358,7 @@
     "DenisSergeevitch/ex-ussr-kinship-research": "2026-12-28T07:37:39+00:00",
     "DietrichGebert/ponytail": "2026-12-03T01:13:26+00:00",
     "Ebony-Vinyl/dsh-our-free-model": "2026-12-01T04:56:58+00:00",
+    "EthanYoQ/Pagekin": "2026-12-30T07:37:50+00:00",
     "Fission-AI/OpenSpec": "2026-12-03T01:13:26+00:00",
     "FlashML-org/FreeVideo": "2026-12-02T02:09:27+00:00",
     "Gamer92000/echo-dot-assist": "2026-12-26T06:53:49+00:00",
@@ -3490,6 +3531,7 @@
     "kajisho5/ffmpeg-skill": "2026-11-30T09:17:27+00:00",
     "kalil0321/reverse-api-engineer": "2026-12-22T01:50:10+00:00",
     "karpathy/autoresearch": "2026-12-06T06:01:41+00:00",
+    "kingcharleslzy-ai/dsh-purge": "2026-12-30T07:37:50+00:00",
     "koala73/worldmonitor": "2026-12-10T14:58:23+00:00",
     "konvajs/konva": "2026-12-17T01:09:56+00:00",
     "koush/scrypted": "2026-12-16T00:03:57+00:00",
