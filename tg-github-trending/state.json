@@ -421,19 +421,6 @@
       "total": 1746,
       "url": "https://github.com/HuskerMinion/techo5"
     },
-    "Imbad0202/academic-research-skills": {
-      "at": "2026-12-01T07:17:17+00:00",
-      "gained": 127,
-      "intro": "这是一套给 Claude Code 用的学术研究技能包，把查资料、写作、评审、修改到定稿串成可调用流程；上手时按步骤触发对应技能，不用自己拼提示词和整理研究步骤，省下反复搭流程的时间。",
-      "language": "Python",
-      "topics": [
-        "academic-writing",
-        "ai-research",
-        "claude"
-      ],
-      "total": 59179,
-      "url": "https://github.com/Imbad0202/academic-research-skills"
-    },
     "Infisical/infisical": {
       "at": "2026-12-05T01:07:46+00:00",
       "gained": 66,
@@ -1653,6 +1640,19 @@
       "total": 5891,
       "url": "https://github.com/flectar/mail"
     },
+    "flyhero/antumi": {
+      "at": "2026-12-31T07:42:49+00:00",
+      "gained": 73,
+      "intro": "多Agent工作台，额度看得见、用完不断档、多个Agent相互协作，多任务并行开发。| Multi-agent workbench for Claude Code, Codex, Cursor and more.",
+      "language": "TypeScript",
+      "topics": [
+        "acp",
+        "agent-orchestration",
+        "ai-agents"
+      ],
+      "total": 1665,
+      "url": "https://github.com/flyhero/antumi"
+    },
     "forcedotcom/sf-skills": {
       "at": "2026-12-12T06:57:01+00:00",
       "gained": 213,
@@ -2364,19 +2364,6 @@
       ],
       "total": 37502,
       "url": "https://github.com/microsoft/graphrag"
-    },
-    "microsoft/markitdown": {
-      "at": "2026-12-01T07:17:17+00:00",
-      "gained": 149,
-      "intro": "MarkItDown 是一个 Python 工具，能把各种文件和办公文档转成 Markdown，方便直接交给大模型或文档系统；用命令行或几行代码就能调用，省去为不同格式分别写解析器的麻烦。",
-      "language": "Python",
-      "topics": [
-        "langchain",
-        "openai",
-        "autogen-extension"
-      ],
-      "total": 199198,
-      "url": "https://github.com/microsoft/markitdown"
     },
     "mitmproxy/mitmproxy": {
       "at": "2026-12-25T01:05:51+00:00",
@@ -3409,6 +3396,7 @@
     "figma/mcp-server-guide": "2026-12-07T09:19:04+00:00",
     "firecrawl/firecrawl": "2026-12-30T11:40:06+00:00",
     "flectar/mail": "2026-12-29T07:52:16+00:00",
+    "flyhero/antumi": "2026-12-31T07:42:49+00:00",
     "forcedotcom/sf-skills": "2026-12-12T06:57:01+00:00",
     "future-agi/future-agi": "2026-12-26T06:53:49+00:00",
     "garrytan/gbrain": "2026-12-29T07:52:16+00:00",
