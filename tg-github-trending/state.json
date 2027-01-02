@@ -213,6 +213,19 @@
       "total": 109098,
       "url": "https://github.com/D4Vinci/Scrapling"
     },
+    "DavidHDev/react-bits": {
+      "at": "2027-01-02T07:24:13+00:00",
+      "gained": 397,
+      "intro": "开源的React与Next.js动效交互组件库，提供大量可定制的动画组件，拿来就能拼出有表现力的页面。适合做产品官网、落地页和演示界面，也方便AI代理直接调用，省去自己写复杂动画和交互的时间。",
+      "language": "JavaScript",
+      "topics": [
+        "animations",
+        "components",
+        "components-library"
+      ],
+      "total": 56953,
+      "url": "https://github.com/DavidHDev/react-bits"
+    },
     "DaxPerera/after-effects-mcp": {
       "at": "2026-12-29T07:52:16+00:00",
       "gained": 297,
@@ -239,19 +252,6 @@
       "total": 3655,
       "url": "https://github.com/DenisSergeevitch/ex-ussr-kinship-research"
     },
-    "DietrichGebert/ponytail": {
-      "at": "2026-12-03T01:13:26+00:00",
-      "gained": 772,
-      "intro": "让 AI 助手像「最懒的资深工程师」那样思考：先问这段代码是否真有必要写，能复用现有方案就不新增。用来压制过度设计和无谓抽象，最终改动更小、更好维护，省掉日后清理冗余代码的功夫。",
-      "language": "JavaScript",
-      "topics": [
-        "agent-skills",
-        "ai-agents",
-        "claude"
-      ],
-      "total": 203669,
-      "url": "https://github.com/DietrichGebert/ponytail"
-    },
     "EthanYoQ/Pagekin": {
       "at": "2026-12-30T07:37:50+00:00",
       "gained": 128,
@@ -264,32 +264,6 @@
       ],
       "total": 3984,
       "url": "https://github.com/EthanYoQ/Pagekin"
-    },
-    "Fission-AI/OpenSpec": {
-      "at": "2026-12-03T01:13:26+00:00",
-      "gained": 113,
-      "intro": "面向 AI 编程助手的规格驱动开发方案：先写清需求规格，再让 AI 按规格实现，避免它自行发挥、改出跑偏的代码。接入 Claude Code 等工具后，团队能共享同一份上下文，减少反复解释和返工。",
-      "language": "TypeScript",
-      "topics": [
-        "spec",
-        "ai",
-        "context-engineering"
-      ],
-      "total": 76292,
-      "url": "https://github.com/Fission-AI/OpenSpec"
-    },
-    "FlashML-org/FreeVideo": {
-      "at": "2026-12-02T02:09:27+00:00",
-      "gained": 97,
-      "intro": "",
-      "language": "Python",
-      "topics": [
-        "diffusion-models",
-        "inference",
-        "minimax-h3"
-      ],
-      "total": 5644,
-      "url": "https://github.com/FlashML-org/FreeVideo"
     },
     "Gamer92000/echo-dot-assist": {
       "at": "2026-12-26T06:53:49+00:00",
@@ -504,6 +478,18 @@
       "total": 6346,
       "url": "https://github.com/Kruk2/jasna"
     },
+    "LadybirdBrowser/ladybird": {
+      "at": "2027-01-02T07:24:13+00:00",
+      "gained": 161,
+      "intro": "不依赖Chromium、Gecko等现成内核的独立浏览器项目，用Rust从零实现浏览器引擎和界面。目标是提供真正独立的Web平台实现，适合想参与浏览器内核开发或研究渲染、JS引擎的人，也为网页兼容性提供另一个参照。",
+      "language": "Rust",
+      "topics": [
+        "browser",
+        "browser-engine"
+      ],
+      "total": 73715,
+      "url": "https://github.com/LadybirdBrowser/ladybird"
+    },
     "Leonxlnx/cinetic": {
       "at": "2026-12-18T01:09:17+00:00",
       "gained": 812,
@@ -583,6 +569,19 @@
       "total": 6417,
       "url": "https://github.com/NVIDIA/NOCA"
     },
+    "NVIDIA/SkillEvaluator": {
+      "at": "2027-01-02T07:24:13+00:00",
+      "gained": 177,
+      "intro": "NVIDIA开源的多层评估框架，用来检查AI代理技能和插件的质量、安全性、运行框架兼容性以及语义重复，还能生成合成评测数据集。适合在技能上架前做自动把关，减少人工审查和重复测试。",
+      "language": "Python",
+      "topics": [
+        "agentic-ai",
+        "evaluation",
+        "agent-evaluation"
+      ],
+      "total": 6062,
+      "url": "https://github.com/NVIDIA/SkillEvaluator"
+    },
     "NVIDIA/garak": {
       "at": "2026-12-22T01:50:10+00:00",
       "gained": 678,
@@ -622,15 +621,6 @@
       "total": 8338,
       "url": "https://github.com/NVIDIA/warp"
     },
-    "NYLLON-SOFTWARE/SignuDoc": {
-      "at": "2026-12-03T01:13:26+00:00",
-      "gained": 53,
-      "intro": "开源的电子签名平台，自己部署就能发起签署、收集签名并留存记录，不必按份付费买商业服务。适合需要处理合同、审批单的小团队，文件留在自己服务器上，省下订阅开销，也少一层数据外流顾虑。",
-      "language": "TypeScript",
-      "topics": [],
-      "total": 3971,
-      "url": "https://github.com/NYLLON-SOFTWARE/SignuDoc"
-    },
     "Niko1221/Strata": {
       "at": "2026-12-06T06:01:41+00:00",
       "gained": 804,
@@ -652,6 +642,19 @@
       ],
       "total": 269974,
       "url": "https://github.com/NousResearch/hermes-agent"
+    },
+    "OpenBMB/MiniCPM-o": {
+      "at": "2027-01-02T07:24:13+00:00",
+      "gained": 362,
+      "intro": "OpenBMB开源的端侧多模态模型，让模型能边看、边听、边说，并在理解的同时执行动作。适合搭建实时语音和视觉交互应用，用Python调用即可，省去自己拼接视觉、语音识别和语音合成等多套组件。",
+      "language": "Python",
+      "topics": [
+        "minicpm",
+        "minicpm-v",
+        "multi-modal"
+      ],
+      "total": 28445,
+      "url": "https://github.com/OpenBMB/MiniCPM-o"
     },
     "OpenBMB/VoxCPM": {
       "at": "2026-12-25T01:05:51+00:00",
@@ -972,19 +975,6 @@
       "total": 124012,
       "url": "https://github.com/addyosmani/agent-skills"
     },
-    "affaan-m/ECC": {
-      "at": "2026-12-03T01:13:26+00:00",
-      "gained": 845,
-      "intro": "给 Claude Code、Codex、Cursor 等编码智能体加装的优化层：用技能、记忆和安全约束规范它的行为，并让它先查证再动手。装好后智能体更少乱改文件、重复犯错，省下盯梢和收拾烂摊子的时间。",
-      "language": "JavaScript",
-      "topics": [
-        "ai-agents",
-        "anthropic",
-        "claude"
-      ],
-      "total": 315333,
-      "url": "https://github.com/affaan-m/ECC"
-    },
     "agegr/pi-web": {
       "at": "2026-12-27T01:31:05+00:00",
       "gained": 157,
@@ -993,19 +983,6 @@
       "topics": [],
       "total": 9314,
       "url": "https://github.com/agegr/pi-web"
-    },
-    "agentscope-ai/agentscope": {
-      "at": "2026-12-02T02:09:27+00:00",
-      "gained": 77,
-      "intro": "",
-      "language": "Python",
-      "topics": [
-        "agent",
-        "chatbot",
-        "large-language-models"
-      ],
-      "total": 37009,
-      "url": "https://github.com/agentscope-ai/agentscope"
     },
     "ahmedkhaleel2004/gitdiagram": {
       "at": "2026-12-09T12:16:20+00:00",
@@ -1041,15 +1018,6 @@
       ],
       "total": 12307,
       "url": "https://github.com/anhao/ai-pose-gallery-zh"
-    },
-    "anomalyco/opencode": {
-      "at": "2026-12-03T01:13:26+00:00",
-      "gained": 253,
-      "intro": "开源编码智能体，在终端里读你的代码库、改文件、跑命令，把「提需求—实现—验证」这一串交给它。不绑定单一模型厂商，可自行接 API 或本地模型，省下商业订阅费用，也方便按自己习惯定制。",
-      "language": "TypeScript",
-      "topics": [],
-      "total": 230693,
-      "url": "https://github.com/anomalyco/opencode"
     },
     "anthropics/claude-code": {
       "at": "2026-12-10T14:58:23+00:00",
@@ -1365,15 +1333,6 @@
       "total": 165442,
       "url": "https://github.com/clash-verge-rev/clash-verge-rev"
     },
-    "colbymchenry/codegraph": {
-      "at": "2026-12-02T02:09:27+00:00",
-      "gained": 104,
-      "intro": "",
-      "language": "TypeScript",
-      "topics": [],
-      "total": 79366,
-      "url": "https://github.com/colbymchenry/codegraph"
-    },
     "commaai/openpilot": {
       "at": "2026-12-17T01:09:56+00:00",
       "gained": 359,
@@ -1486,15 +1445,6 @@
       ],
       "total": 39359,
       "url": "https://github.com/directus/directus"
-    },
-    "earendil-works/pi": {
-      "at": "2026-12-03T01:13:26+00:00",
-      "gained": 216,
-      "intro": "一套搭建 AI 智能体的工具箱：统一各家大模型的调用接口，附带智能体循环、终端界面和可直接用的编码命令行。想自己做 agent 时不用从零拼装底层，接上模型就能跑起来，省掉大量胶水代码。",
-      "language": "TypeScript",
-      "topics": [],
-      "total": 125304,
-      "url": "https://github.com/earendil-works/pi"
     },
     "earthtojake/text-to-cad": {
       "at": "2026-12-15T07:20:12+00:00",
@@ -1708,19 +1658,6 @@
       "total": 137721,
       "url": "https://github.com/ggml-org/llama.cpp"
     },
-    "github/spec-kit": {
-      "at": "2026-12-02T02:09:27+00:00",
-      "gained": 210,
-      "intro": "",
-      "language": "Python",
-      "topics": [
-        "ai",
-        "copilot",
-        "development"
-      ],
-      "total": 153348,
-      "url": "https://github.com/github/spec-kit"
-    },
     "gofiber/fiber": {
       "at": "2026-12-18T01:09:17+00:00",
       "gained": 385,
@@ -1778,18 +1715,6 @@
       "total": 28109,
       "url": "https://github.com/google-research/harness2"
     },
-    "google-research/paper-orchestra": {
-      "at": "2026-12-02T02:09:27+00:00",
-      "gained": 105,
-      "intro": "",
-      "language": "Python",
-      "topics": [
-        "ai-research-assistant",
-        "multi-agent-systems"
-      ],
-      "total": 7096,
-      "url": "https://github.com/google-research/paper-orchestra"
-    },
     "google-research/timesfm": {
       "at": "2026-12-14T01:06:11+00:00",
       "gained": 69,
@@ -1837,6 +1762,19 @@
       ],
       "total": 15331,
       "url": "https://github.com/google/or-tools"
+    },
+    "google/osv-scanner": {
+      "at": "2027-01-02T07:24:13+00:00",
+      "gained": 144,
+      "intro": "Google开源的漏洞扫描器，用Go编写，基于osv.dev的漏洞数据检查项目依赖中的已知安全问题。可扫描源码目录、锁文件和容器镜像，支持多种语言生态，适合接入CI做持续检查，省去自己维护漏洞库和比对版本。",
+      "language": "Go",
+      "topics": [
+        "scanner",
+        "security-audit",
+        "security-tools"
+      ],
+      "total": 12743,
+      "url": "https://github.com/google/osv-scanner"
     },
     "google/skills": {
       "at": "2026-12-23T06:48:01+00:00",
@@ -1886,18 +1824,18 @@
       "total": 100917,
       "url": "https://github.com/hacksider/Deep-Live-Cam"
     },
-    "hieunc229/mailflare": {
-      "at": "2026-12-02T02:09:27+00:00",
-      "gained": 103,
-      "intro": "",
-      "language": "TypeScript",
+    "hatchet-dev/hatchet": {
+      "at": "2027-01-02T07:24:13+00:00",
+      "gained": 309,
+      "intro": "面向后台任务、AI代理和持久化工作流的编排引擎，用Go编写。它把任务排队、重试、定时和失败恢复交给引擎处理，开发者只需定义任务和流程，适合替换自建队列与调度脚本，少写大量基础设施代码。",
+      "language": "Go",
       "topics": [
-        "cloudflare",
-        "cloudflare-workers",
-        "email"
+        "event-driven",
+        "golang",
+        "workflow-engine"
       ],
-      "total": 8286,
-      "url": "https://github.com/hieunc229/mailflare"
+      "total": 9231,
+      "url": "https://github.com/hatchet-dev/hatchet"
     },
     "hindsightai/hindsight": {
       "at": "2026-12-09T12:16:20+00:00",
@@ -1924,6 +1862,19 @@
       ],
       "total": 13259,
       "url": "https://github.com/horizon-rust/horizon"
+    },
+    "huggingface/speech-to-speech": {
+      "at": "2027-01-02T07:24:13+00:00",
+      "gained": 195,
+      "intro": "Hugging Face开源的语音对话项目，用一组开源模型把语音识别、对话和语音合成串成实时语音代理。开发者可按需替换模型并在Python环境里运行，适合快速试验语音助手，省去从零搭建整条语音交互流水线。",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "assistant",
+        "language-model"
+      ],
+      "total": 14896,
+      "url": "https://github.com/huggingface/speech-to-speech"
     },
     "huggingface/transformers": {
       "at": "2026-12-24T01:06:21+00:00",
@@ -2313,19 +2264,6 @@
       "total": 1695,
       "url": "https://github.com/mattprusak/autoresearch-genealogy"
     },
-    "michael-denyer/pstack-claude": {
-      "at": "2026-12-03T01:13:26+00:00",
-      "gained": 51,
-      "intro": "把严谨的智能体工作流程打包成可复用配置，覆盖 Claude Code、Codex、Gemini 等十几种工具。按步骤推进需求分析、实现与检查，让 AI 不跳步，适合想让自动化开发过程更可控、少出隐性问题的团队。",
-      "language": "JavaScript",
-      "topics": [
-        "agent-skills",
-        "agentic-ai",
-        "anthropic"
-      ],
-      "total": 5151,
-      "url": "https://github.com/michael-denyer/pstack-claude"
-    },
     "microsoft/TokenEconomizer": {
       "at": "2026-12-15T07:20:12+00:00",
       "gained": 82,
@@ -2648,19 +2586,6 @@
       "total": 2961,
       "url": "https://github.com/openhackai/OpenHack"
     },
-    "p-e-w/heretic": {
-      "at": "2026-12-02T02:09:27+00:00",
-      "gained": 520,
-      "intro": "",
-      "language": "Python",
-      "topics": [
-        "abliteration",
-        "llm",
-        "transformer"
-      ],
-      "total": 44757,
-      "url": "https://github.com/p-e-w/heretic"
-    },
     "paperclipai/paperclip": {
       "at": "2026-12-15T07:20:12+00:00",
       "gained": 391,
@@ -2674,18 +2599,18 @@
       "total": 121991,
       "url": "https://github.com/paperclipai/paperclip"
     },
-    "phone-harness/phone-harness": {
-      "at": "2026-12-02T02:09:27+00:00",
-      "gained": 60,
-      "intro": "",
-      "language": "Python",
+    "physicsdolphin/nv-uefi-unlocker": {
+      "at": "2027-01-02T07:24:13+00:00",
+      "gained": 1564,
+      "intro": "面向Windows、Linux和黑苹果等EFI启动系统的NVIDIA显卡解锁工具，在驱动加载前改写UEFI配置，启用Resizable BAR、GPC/TPC等受限能力，用Rust实现。想免硬改释放显卡潜能的用户可用。",
+      "language": "Rust",
       "topics": [
-        "agent",
-        "ai",
-        "automation"
+        "ada",
+        "ampere",
+        "gpu-unlock"
       ],
-      "total": 6583,
-      "url": "https://github.com/phone-harness/phone-harness"
+      "total": 10042,
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker"
     },
     "promptfoo/promptfoo": {
       "at": "2026-12-17T01:09:56+00:00",
@@ -2878,6 +2803,19 @@
       "total": 1463,
       "url": "https://github.com/sirkirby/unifi-mcp"
     },
+    "soxoj/maigret": {
+      "at": "2027-01-02T07:24:13+00:00",
+      "gained": 684,
+      "intro": "只需输入一个用户名，就能在约三万个网站中查找对应账号并整理成人物档案的开源工具。适合做公开信息核查、溯源和账号自查，自动汇总昵称、链接等线索，省去逐站手动搜索和核对的时间。",
+      "language": "Python",
+      "topics": [
+        "osint",
+        "social-network",
+        "identification"
+      ],
+      "total": 43958,
+      "url": "https://github.com/soxoj/maigret"
+    },
     "spin311/epic-free-games-claim": {
       "at": "2026-12-13T01:08:26+00:00",
       "gained": 372,
@@ -2930,44 +2868,18 @@
       "total": 116253,
       "url": "https://github.com/supabase/supabase"
     },
-    "superdesigndev/treg": {
-      "at": "2026-12-02T02:09:27+00:00",
-      "gained": 85,
-      "intro": "",
-      "language": "Python",
+    "t8y2/motty": {
+      "at": "2027-01-02T07:24:13+00:00",
+      "gained": 124,
+      "intro": "把SSH、SFTP、端口转发、VNC/RDP、AI助手和MCP放进同一个原生窗口的远程工具，基于Go和Viva构建，不依赖WebView。桌面端直接使用，也可用Docker在浏览器里运行，省去在多个客户端之间来回切换。",
+      "language": "Go",
       "topics": [
-        "dsh-plugin",
-        "agents",
-        "api-keys"
+        "golang",
+        "native",
+        "rdp"
       ],
-      "total": 10048,
-      "url": "https://github.com/superdesigndev/treg"
-    },
-    "sveltejs/svelte": {
-      "at": "2026-12-03T01:13:26+00:00",
-      "gained": 57,
-      "intro": "把组件在构建时编译成精简的原生 JS，运行时几乎不带框架负担，页面更小更快。写起来接近普通 HTML、CSS 和 JS，状态更新不用手动操作 DOM，适合想少写样板代码、又在意加载性能的前端项目。",
-      "language": "JavaScript",
-      "topics": [
-        "template",
-        "ui",
-        "compiler"
-      ],
-      "total": 90163,
-      "url": "https://github.com/sveltejs/svelte"
-    },
-    "t8y2/dbx": {
-      "at": "2026-12-03T01:13:26+00:00",
-      "gained": 130,
-      "intro": "轻量跨平台数据库客户端，一个工具连 MySQL、PostgreSQL、SQLite、Redis、MongoDB 等上百种库。",
-      "language": "Rust",
-      "topics": [
-        "clickhouse",
-        "database",
-        "database-client"
-      ],
-      "total": 32218,
-      "url": "https://github.com/t8y2/dbx"
+      "total": 7102,
+      "url": "https://github.com/t8y2/motty"
     },
     "tashfeenahmed/freellmapi": {
       "at": "2026-12-29T07:52:16+00:00",
@@ -2999,19 +2911,6 @@
       "topics": [],
       "total": 4370,
       "url": "https://github.com/thisnick/agent-wechat"
-    },
-    "twentyhq/twenty": {
-      "at": "2026-12-02T02:09:27+00:00",
-      "gained": 64,
-      "intro": "",
-      "language": "TypeScript",
-      "topics": [
-        "crm",
-        "customer",
-        "graphql"
-      ],
-      "total": 61777,
-      "url": "https://github.com/twentyhq/twenty"
     },
     "twobirdsfly/Hentai-Park": {
       "at": "2026-12-13T01:08:26+00:00",
@@ -3060,15 +2959,6 @@
       ],
       "total": 81774,
       "url": "https://github.com/usestrix/strix"
-    },
-    "vercel-labs/agent-skills": {
-      "at": "2026-12-03T01:13:26+00:00",
-      "gained": 60,
-      "intro": "Vercel 官方整理的智能体技能合集，把部署、框架用法等常见操作写成 AI 能直接调用的说明文件。放进项目后，编码助手按官方推荐做法动手，不用每次口述背景，减少配置出错和来回查文档。",
-      "language": "JavaScript",
-      "topics": [],
-      "total": 35363,
-      "url": "https://github.com/vercel-labs/agent-skills"
     },
     "vercel-labs/skills": {
       "at": "2026-12-23T06:48:01+00:00",
@@ -3273,6 +3163,7 @@
     "ComposioHQ/awesome-claude-skills": "2026-12-12T06:57:01+00:00",
     "CopilotKit/OpenBot": "2026-12-13T01:08:26+00:00",
     "D4Vinci/Scrapling": "2026-12-12T06:57:01+00:00",
+    "DavidHDev/react-bits": "2027-01-02T07:24:13+00:00",
     "DaxPerera/after-effects-mcp": "2026-12-29T07:52:16+00:00",
     "DenisSergeevitch/ex-ussr-kinship-research": "2026-12-28T07:37:39+00:00",
     "DietrichGebert/ponytail": "2026-12-03T01:13:26+00:00",
@@ -3302,6 +3193,7 @@
     "KKKKhazix/khazix-skills": "2026-12-12T06:57:01+00:00",
     "KeygraphHQ/shannon": "2026-12-14T01:06:11+00:00",
     "Kruk2/jasna": "2026-12-12T06:57:01+00:00",
+    "LadybirdBrowser/ladybird": "2027-01-02T07:24:13+00:00",
     "Leonxlnx/cinetic": "2026-12-18T01:09:17+00:00",
     "MDX-Tom/gpt-instruct": "2026-12-23T06:48:01+00:00",
     "Marker-Inc-Korea/AutoRAG": "2026-12-15T07:20:12+00:00",
@@ -3309,6 +3201,7 @@
     "MervinPraison/PraisonAI": "2026-12-13T01:08:26+00:00",
     "MiniMax-AI/minimax-code": "2026-12-10T14:58:23+00:00",
     "NVIDIA/NOCA": "2026-12-22T01:50:10+00:00",
+    "NVIDIA/SkillEvaluator": "2027-01-02T07:24:13+00:00",
     "NVIDIA/garak": "2026-12-22T01:50:10+00:00",
     "NVIDIA/physicsnemo": "2026-12-21T01:05:56+00:00",
     "NVIDIA/warp": "2026-12-28T07:37:39+00:00",
@@ -3316,6 +3209,7 @@
     "Niko1221/Strata": "2026-12-06T06:01:41+00:00",
     "NousResearch/hermes-agent": "2026-12-10T14:58:23+00:00",
     "Nutlope/hallmark": "2026-11-30T09:17:27+00:00",
+    "OpenBMB/MiniCPM-o": "2027-01-02T07:24:13+00:00",
     "OpenBMB/VoxCPM": "2026-12-25T01:05:51+00:00",
     "Panniantong/Agent-Reach": "2026-12-28T07:37:39+00:00",
     "PathOfBuildingCommunity/PathOfBuilding-PoE2": "2026-12-13T01:08:26+00:00",
@@ -3427,14 +3321,17 @@
     "google/GNM": "2026-12-21T01:05:56+00:00",
     "google/artemis": "2026-12-10T14:58:23+00:00",
     "google/or-tools": "2026-12-27T01:31:05+00:00",
+    "google/osv-scanner": "2027-01-02T07:24:13+00:00",
     "google/skills": "2026-12-23T06:48:01+00:00",
     "googlecolab/google-colab-cli": "2026-12-26T06:53:49+00:00",
     "greensock/GSAP": "2026-12-24T01:06:21+00:00",
     "hacksider/Deep-Live-Cam": "2026-12-23T06:48:01+00:00",
+    "hatchet-dev/hatchet": "2027-01-02T07:24:13+00:00",
     "heygen-com/hyperframes": "2026-12-01T04:56:58+00:00",
     "hieunc229/mailflare": "2026-12-02T02:09:27+00:00",
     "hindsightai/hindsight": "2026-12-09T12:16:20+00:00",
     "horizon-rust/horizon": "2026-12-15T07:20:12+00:00",
+    "huggingface/speech-to-speech": "2027-01-02T07:24:13+00:00",
     "huggingface/transformers": "2026-12-24T01:06:21+00:00",
     "immich-app/immich": "2026-12-21T01:05:56+00:00",
     "iptv-org/iptv": "2026-12-29T07:52:16+00:00",
@@ -3509,6 +3406,7 @@
     "paperclipai/paperclip": "2026-12-15T07:20:12+00:00",
     "pbakaus/impeccable": "2026-12-01T04:56:58+00:00",
     "phone-harness/phone-harness": "2026-12-02T02:09:27+00:00",
+    "physicsdolphin/nv-uefi-unlocker": "2027-01-02T07:24:13+00:00",
     "pingdotgg/t3code": "2026-11-30T09:17:27+00:00",
     "pookjw/HermesEnabler": "2026-11-30T06:13:55+00:00",
     "promptfoo/promptfoo": "2026-12-17T01:09:56+00:00",
@@ -3527,6 +3425,7 @@
     "shiyu-coder/Kronos": "2026-12-14T01:06:11+00:00",
     "sickn33/agentic-awesome-skills": "2026-12-21T01:05:56+00:00",
     "sirkirby/unifi-mcp": "2026-12-23T06:48:01+00:00",
+    "soxoj/maigret": "2027-01-02T07:24:13+00:00",
     "spin311/epic-free-games-claim": "2026-12-13T01:08:26+00:00",
     "sqfcyily/deva": "2026-12-17T01:09:56+00:00",
     "stablyai/orca": "2026-12-09T12:16:20+00:00",
@@ -3534,6 +3433,7 @@
     "superdesigndev/treg": "2026-12-02T02:09:27+00:00",
     "sveltejs/svelte": "2026-12-03T01:13:26+00:00",
     "t8y2/dbx": "2026-12-03T01:13:26+00:00",
+    "t8y2/motty": "2027-01-02T07:24:13+00:00",
     "tashfeenahmed/freellmapi": "2026-12-29T07:52:16+00:00",
     "thedotmack/claude-mem": "2026-11-30T09:17:27+00:00",
     "thesysdev/openui": "2026-12-05T01:07:46+00:00",
